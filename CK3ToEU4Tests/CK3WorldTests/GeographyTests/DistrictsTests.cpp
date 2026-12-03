@@ -47,14 +47,14 @@ TEST(CK3World_DistrictsTests, districtsAndBuildingsCanBeLoaded)
 TEST(CK3World_DistrictsTests, holdingsGetBuildingsFromTheirDistricts)
 {
 	std::stringstream input;
-	input << "15={ holding={ type=castle_holding districts={ 0 1 2 4294967295 } holding_district=0 } province_size_value=100 }\n";
+	input << "15={ holding={ type=castle_holding districts={ 1 2 4294967295 } holding_district=0 } province_size_value=100 }\n";
 	const CK3::ProvinceHoldings baronies(input);
 
 	baronies.linkDistricts(loadSampleDistricts());
 	const auto& barony = baronies.getProvinceHoldings().at(15);
 
 	EXPECT_EQ("castle_holding", barony->getHoldingType());
-	EXPECT_THAT(barony->getDistricts(), testing::ElementsAre(0, 1, 2));
+	EXPECT_THAT(barony->getDistricts(), testing::ElementsAre(1, 2, 0));
 	EXPECT_EQ(3, barony->getBuildings().size());
 	EXPECT_EQ("generic_university", barony->getSpecialBuilding());
 	// castle 2 + bailiffs 1 + villages 3 + university 1

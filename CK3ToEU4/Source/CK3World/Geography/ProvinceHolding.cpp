@@ -25,6 +25,13 @@ void CK3::ProvinceHolding::registerKeys()
 			if (districtID != 4294967295) // empty district slot
 				districts.emplace_back(districtID);
 	});
+	// The holding itself and the specialized districts sit outside the regular districts={} list.
+	registerRegex(R"(holding_district|resource_district|special_district|great_district|entrepot_district|trade_post_district|duchy_capital_district)",
+		 [this](const std::string& unused, std::istream& theStream) {
+			 const auto districtID = commonItems::singleLlong(theStream).getLlong();
+			 if (districtID != 4294967295)
+				 districts.emplace_back(districtID);
+		 });
 	registerKeyword("type", [this](const std::string& unused, std::istream& theStream) {
 		holdingType = commonItems::singleString(theStream).getString();
 	});
