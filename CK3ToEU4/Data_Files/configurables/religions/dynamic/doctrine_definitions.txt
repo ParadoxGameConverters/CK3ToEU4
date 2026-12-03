@@ -1506,6 +1506,15 @@ doctrine_imperial_anointment = {
 	}
 }
 
+######### 1.20 - flavor only, no EU4 effect for now
+doctrine_usury_accepted = {}
+doctrine_usury_discouraged = {}
+doctrine_usury_outsiders_only = {}
+doctrine_usury_forbidden = {}
+doctrine_alcohol_permitted = {}
+doctrine_alcohol_highborn_only = {}
+doctrine_diet_unrestricted = {}
+
 ##Mod: More Bookmarks Plus
 #DOCTRINES
 doctrine_right_to_rule_divine = {

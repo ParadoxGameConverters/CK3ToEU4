@@ -122,7 +122,7 @@ TEST(CK3World_FaithsTests, ck3_120RitesInheritFromTheirFaith)
 	std::stringstream input;
 	input << "database = {\n";
 	input << "  14 = { faith_type=catholic religion=8 tag=\"catholic\" religious_head=7 }\n";
-	input << "  41 = { faith_type=norse_pagan religion=14 tag=\"norse_pagan\" variables={ data={ { flag=has_been_reformed } } } }\n";
+	input << "  41 = { faith_type=norse_pagan religion=14 tag=\"norse_pagan\" icon=\"norse\" variables={ data={ { flag=has_been_reformed } } } }\n";
 	input << "}\n";
 	const CK3::Faiths faiths(input);
 
@@ -145,6 +145,7 @@ TEST(CK3World_FaithsTests, ck3_120RitesInheritFromTheirFaith)
 	ASSERT_FALSE(roman->getReformedFlag());
 	ASSERT_EQ(14, norse->getReligion().first);
 	ASSERT_TRUE(norse->getReformedFlag());
+	ASSERT_EQ("norse", norse->getIconPath());
 	ASSERT_EQ("catholic", dynamic->getTemplate());
 }
 

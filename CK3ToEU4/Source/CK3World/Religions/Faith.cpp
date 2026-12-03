@@ -73,4 +73,6 @@ void CK3::Faith::loadParentFaith(const std::pair<long long, std::shared_ptr<Fait
 		reformedFlag = true;
 	if (religionTemplate.empty()) // dynamic rites have no rite_type.
 		religionTemplate = theFaith.second->getTemplate();
+	if (iconPath.empty()) // most rites have no icon of their own.
+		iconPath = theFaith.second->getIconPath();
 }
