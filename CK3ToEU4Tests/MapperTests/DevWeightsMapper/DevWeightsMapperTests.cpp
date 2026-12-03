@@ -40,40 +40,34 @@ TEST(Mappers_DevWeightsMapperTests, devFromHoldingCanBeSet)
 	ASSERT_NEAR(0.7, theMapper.getDevFromHolding(), 0.001);
 }
 
-TEST(Mappers_DevWeightsMapperTests, devFromDevelopmentDefaultsToZero)
+TEST(Mappers_DevWeightsMapperTests, devFromSizeDefaultsToZero)
 {
 	std::stringstream input;
 
 	const mappers::DevWeightsMapper theMapper(input);
 
-	ASSERT_NEAR(0, theMapper.getDevFromDev(), 0.001);
+	EXPECT_NEAR(0, theMapper.getDevFromSize(), 0.001);
 }
 
-TEST(Mappers_DevWeightsMapperTests, devFromDevelopmentCanBeSet)
+TEST(Mappers_DevWeightsMapperTests, devFromSizeCanBeSet)
 {
 	std::stringstream input;
-	input << "dev_from_development = 0.7\n";
+	input << "dev_from_size = 0.7\n";
 
 	const mappers::DevWeightsMapper theMapper(input);
 
-	ASSERT_NEAR(0.7, theMapper.getDevFromDev(), 0.001);
+	EXPECT_NEAR(0.7, theMapper.getDevFromSize(), 0.001);
 }
 
-TEST(Mappers_DevWeightsMapperTests, devTresholdDefaultsToZero)
+TEST(Mappers_DevWeightsMapperTests, oldDevelopmentSettingsAreIgnored)
 {
 	std::stringstream input;
+	input << "dev_from_development = 0.15\n";
+	input << "dev_treshold = 70.0\n";
+	input << "dev_from_holding = 1\n";
 
 	const mappers::DevWeightsMapper theMapper(input);
 
-	EXPECT_NEAR(0, theMapper.getDevTreshold(), 0.001);
-}
-
-TEST(Mappers_DevWeightsMapperTests, devTresholdCanBeSet)
-{
-	std::stringstream input;
-	input << "dev_treshold = 50.0\n";
-
-	const mappers::DevWeightsMapper theMapper(input);
-
-	EXPECT_NEAR(50.0, theMapper.getDevTreshold(), 0.001);
+	EXPECT_NEAR(0, theMapper.getDevFromSize(), 0.001);
+	EXPECT_NEAR(1, theMapper.getDevFromHolding(), 0.001);
 }

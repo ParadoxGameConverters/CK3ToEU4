@@ -3,6 +3,7 @@
 #include "../CK3World/Cultures/Culture.h"
 #include "../CK3World/World.h"
 #include "../Mappers/AfricanPassesMapper/AfricanPassesMapper.h"
+#include "../Mappers/BuildingFocusMapper/BuildingFocusMapper.h"
 #include "../Mappers/CultureDefinitionsMapper/CultureDefinitionsMapper.h"
 #include "../Mappers/CultureMapper/CultureMapper.h"
 #include "../Mappers/DevWeightsMapper/DevWeightsMapper.h"
@@ -134,6 +135,7 @@ class World
 	mappers::TitleTagMapper titleTagMapper;
 	mappers::RulerPersonalitiesMapper rulerPersonalitiesMapper;
 	mappers::DevWeightsMapper devWeightsMapper;
+	mappers::BuildingFocusMapper buildingFocusMapper;
 	mappers::ReligionDefinitionMapper religionDefinitionMapper;
 	mappers::ReligionGroupScraper religionGroupScraper;
 	mappers::IslamOverrideMapper islamOverrideMapper;

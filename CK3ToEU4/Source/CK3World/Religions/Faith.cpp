@@ -18,13 +18,25 @@ void CK3::Faith::registerKeys()
 	registerKeyword("doctrine", [this](const std::string& unused, std::istream& theStream) {
 		doctrines.emplace_back(commonItems::singleString(theStream).getString());
 	});
+	registerKeyword("tenet", [this](const std::string& unused, std::istream& theStream) {
+		// CK3 1.20+ lists tenets separately, before the doctrines. Older saves had them as doctrines.
+		doctrines.emplace_back(commonItems::singleString(theStream).getString());
+	});
+	registerKeyword("data", [this](const std::string& unused, std::istream& theStream) {
+		// CK3 1.20+ rites keep their faith-like definition one level deeper.
+		parseStream(theStream);
+	});
+	registerKeyword("faith", [this](const std::string& unused, std::istream& theStream) {
+		// CK3 1.20+ rites point to the faith they belong to.
+		parentFaith = std::make_pair(commonItems::singleLlong(theStream).getLlong(), nullptr);
+	});
 	registerKeyword("religion", [this](const std::string& unused, std::istream& theStream) {
 		religion = std::make_pair(commonItems::singleLlong(theStream).getLlong(), nullptr);
 	});
 	registerKeyword("color", [this](const std::string& unused, std::istream& theStream) {
 		color = laFabricaDeColor.getColor(theStream);
 	});
-	registerKeyword("template", [this](const std::string& unused, std::istream& theStream) {
+	registerRegex(R"(template|faith_type|rite_type)", [this](const std::string& unused, std::istream& theStream) {
 		religionTemplate = commonItems::singleString(theStream).getString();
 	});
 	registerKeyword("name", [this](const std::string& unused, std::istream& theStream) {
@@ -47,4 +59,20 @@ void CK3::Faith::registerKeys()
 			reformedFlag = true;
 	});
 	registerRegex(commonItems::catchallRegex, commonItems::ignoreItem);
+}
+
+void CK3::Faith::loadParentFaith(const std::pair<long long, std::shared_ptr<Faith>>& theFaith)
+{
+	// A rite is what characters and counties follow, but religion, religious head and reformation live on its faith.
+	parentFaith = theFaith;
+	if (!theFaith.second)
+		return;
+	religion = std::make_pair(theFaith.second->getReligion().first, nullptr);
+	religiousHead = theFaith.second->getReligiousHead();
+	if (theFaith.second->getReformedFlag())
+		reformedFlag = true;
+	if (religionTemplate.empty()) // dynamic rites have no rite_type.
+		religionTemplate = theFaith.second->getTemplate();
+	if (iconPath.empty()) // most rites have no icon of their own.
+		iconPath = theFaith.second->getIconPath();
 }

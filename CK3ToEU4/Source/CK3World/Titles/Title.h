@@ -20,6 +20,18 @@ class Character;
 class CoatOfArms;
 class LandedTitles;
 
+// Virtual county-level titles with no land of their own: noble families (c_nf_) and CK3 1.20+ merchant families (c_merchant_).
+inline bool isVirtualCounty(const std::string& titleName)
+{
+	return titleName.starts_with("c_nf_") || titleName.starts_with("c_merchant_");
+}
+
+// CK3 1.20+ cardinal titles (d_cd_) are landless duchies held next to the cardinal's actual land.
+inline bool isCardinalTitle(const std::string& titleName)
+{
+	return titleName.starts_with("d_cd_");
+}
+
 enum class LEVEL
 {
 	BARONY,

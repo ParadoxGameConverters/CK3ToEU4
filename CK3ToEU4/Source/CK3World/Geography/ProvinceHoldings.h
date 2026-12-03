@@ -4,6 +4,7 @@
 
 namespace CK3
 {
+class Districts;
 class ProvinceHolding;
 class ProvinceHoldings: commonItems::parser
 {
@@ -12,6 +13,8 @@ class ProvinceHoldings: commonItems::parser
 	explicit ProvinceHoldings(std::istream& theStream);
 
 	[[nodiscard]] const auto& getProvinceHoldings() const { return provinceHoldings; }
+
+	void linkDistricts(const Districts& districts) const;
 
   private:
 	void registerKeys();

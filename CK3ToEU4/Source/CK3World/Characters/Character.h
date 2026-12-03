@@ -62,6 +62,8 @@ class Character: commonItems::parser
 	void loadEmployer(const std::pair<long long, std::shared_ptr<Character>>& theEmployer) { employer = theEmployer; }
 	void loadSpouse(const std::pair<long long, std::shared_ptr<Character>>& theSpouse) { spouse = theSpouse; }
 	void loadSuzerain(const std::pair<long long, std::shared_ptr<Character>>& theSuzerain) { suzerain = theSuzerain; }
+	void resetCulture() { culture.reset(); }
+	void resetFaith() { faith.reset(); }
 	void resetSpouse() { spouse.reset(); }
 	void resetEmployer() { employer.reset(); }
 	void resetSuzerain() { suzerain.reset(); }

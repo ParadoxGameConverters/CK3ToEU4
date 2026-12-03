@@ -1,12 +1,14 @@
-# This file defines how buildings/building upgrades are weighted against EU4's dev.
-# Provided defaults are reasonable for a standard 250-year game. If shorter, you may want to increase the numbers ever so slightly,
+# This file defines how CK3 holdings, buildings and province size are weighted against EU4's dev.
+# Provided defaults aim at vanilla EU4 development for a nearly finished CK3 game. If shorter, you may want to increase the numbers ever so slightly,
 # or reduce them if you've been playing longer.
 
-dev_from_building = 0.1
+dev_from_building = 0.03
 dev_from_holding = 1
-dev_from_development = 0.15
-dev_treshold = 70.0
+dev_from_size = 1
 
-# formula is: (sum of all building upgrades) * dev_from_building + (sum of holdings) * dev_from_holding + max(0, (dev - dev_treshold)) * dev_from_development
+# formula per barony is: dev_from_holding + (province_size_level - 1) * dev_from_size + (sum of building levels) * dev_from_building
+# Holding and size go to tax/production/manpower by holding type (castle 1/4 adm + 3/4 mil, city dip, temple adm, tribal/nomad mil).
+# Buildings go where configurables/building_focus.txt says, or follow the holding.
+# CK3 1.21 replaced county development with prosperity, which swings with devastation, so it no longer counts.
 
-# If the world seems underdeveloped, try with dev_from_building = 0.2 or 0.3. dev_from_holding is usually fine as is, as well as dev from development.
+# If the world seems underdeveloped, try with dev_from_building = 0.05 or 0.1. dev_from_holding is usually fine as is.

@@ -254,6 +254,8 @@ link = { eu4 = dalmatian ck3 = italian ck3 = cisalpine ck3 = sicilian tech = wes
 link = { eu4 = dalmatian ck3 = dalmatian_ce ck3 = romano_illyrian tech = western gfx = westerngfx }
 link = { eu4 = oltremare ck3 = oltremare tech = western gfx = westerngfx }
 link = { eu4 = sicilian ck3 = sicilian tech = western gfx = westerngfx } #Fallback
+link = { eu4 = neapolitan ck3 = italo_norman tech = western gfx = westerngfx region = naples_area region = apulia_area region = calabria_area } # CK3 1.20+
+link = { eu4 = sicilian ck3 = italo_norman tech = western gfx = westerngfx } #Fallback
 link = { eu4 = italian ck3 = italian ck3 = cisalpine ck3 = sicilian ck3 = lombard tech = western gfx = westerngfx } #Fallback
 
 # Old Italian
@@ -328,8 +330,8 @@ link = { eu4 = alexandrine ck3 = indogreek tech = eastern gfx = easterngfx }
 # Celtic
 link = { eu4 = pictish ck3 = pictish tech = western gfx = westerngfx }
 link = { eu4 = highland_scottish ck3 = gaelic ck3 = manx tech = western gfx = westerngfx }
-link = { eu4 = highland_scottish ck3 = irish tech = western gfx = westerngfx region = kingdom_of_the_isles_area region = highlands_area region = lowlands_area region = scottish_marches_area }
-link = { eu4 = irish ck3 = irish tech = western gfx = westerngfx }
+link = { eu4 = highland_scottish ck3 = irish ck3 = norse_gael tech = western gfx = westerngfx region = kingdom_of_the_isles_area region = highlands_area region = lowlands_area region = scottish_marches_area }
+link = { eu4 = irish ck3 = irish ck3 = norse_gael tech = western gfx = westerngfx }
 link = { eu4 = welsh ck3 = welsh ck3 = wylish ck3 = cumbrian ck3 = brythonic ck3 = old_brythonic ck3 = briton ck3 = dumnonian tech = western gfx = westerngfx }
 link = { eu4 = coigriche ck3 = coigriche tech = western gfx = westerngfx }
 link = { eu4 = breton ck3 = breton tech = western gfx = westerngfx }
@@ -407,7 +409,7 @@ link = { eu4 = uyghur ck3 = karluk tech = nomad_group gfx = asiangfx region = mo
 link = { eu4 = uzbehk ck3 = karluk ck3 = basmyl tech = nomad_group gfx = muslimgfx }
 link = { eu4 = uyghur ck3 = uyghur ck3 = yughur tech = nomad_group gfx = muslimgfx }
 link = { eu4 = chahar ck3 = shiwei tech = nomad_group gfx = asiangfx region = chahar_area region = eastern_mongolia region = cicigar_area }
-link = { eu4 = khitan ck3 = khitan tech = nomad_group gfx = asiangfx }
+link = { eu4 = khitan ck3 = khitan ck3 = serbi tech = nomad_group gfx = asiangfx }
 link = { eu4 = sogdian ck3 = sogdian tech = muslim gfx = asiangfx }
 link = { eu4 = tocharian ck3 = tocharian ck3 = khotanese ck3 = gushi tech = chinese gfx = asiangfx }
 link = { eu4 = manchu ck3 = jurchen ck3 = mohe tech = chinese gfx = asiangfx }
@@ -786,8 +788,8 @@ link = { eu4 = vandal ck3 = vandal ck3 = vandalic ck3 = vandale ck3=vandilian ck
 link = { eu4 = anglosaxon ck3=angle ck3 = old_anglian ck3 = gewisse ck3 = hwiccian tech=western gfx=westerngfx } # ImperatorToCK3
 
 ##Old Mashriqi
-link = { eu4 = aramaic ck3 = aramaic ck3 = helleno_aramaean ck3 = romano_aramaean ck3 = aramaean ck3 = mandaic tech = eastern gfx = muslimgfx }
-link = { eu4 = coptic ck3 = coptic ck3 = old_egyptian ck3 = coptic_egyptian ck3 = ce_copt tech = eastern gfx = easterngfx }
+link = { eu4 = aramaic ck3 = aramaic ck3 = helleno_aramaean ck3 = romano_aramaean ck3 = aramaean ck3 = mandaic ck3 = mandaean tech = eastern gfx = muslimgfx }
+link = { eu4 = coptic ck3 = coptic ck3 = old_egyptian ck3 = coptic_egyptian ck3 = ce_copt ck3 = remenkimi tech = eastern gfx = easterngfx }
 link = { eu4 = phoenician ck3 = phoenician ck3 = nabatean tech = eastern gfx = muslimgfx }
 
 ## Steppes
@@ -1078,7 +1080,7 @@ link = { eu4 = chin ck3 = manipur tech = chinese gfx = asiangfx }
 link = { eu4 = chin ck3 = naga ck3 = khasi tech = indian gfx = indiangfx }
 link = { eu4 = dayak ck3 = dayak ck3 = kayan ck3 = punan ck3 = ot_danum ck3 = murut ck3 = iban ck3 = bidayuh ck3 = ngaju ck3 = kadazan tech = chinese gfx = asiangfx } 
 link = { eu4 = polynesian ck3 = atayal ck3 = bunun ck3 = paiwan ck3 = pepo ck3 = siraya ck3 = amis ck3 = kavalan tech = polynesian_tech gfx = polynesiangfx } #Taiwan island in EU4 has Polynesian culture (Austronesian), could classify as Formosan/Taiwanese Aborigines 
-link = { eu4 = miao ck3 = hmong ck3 = yao ck3 = sheren tech = chinese gfx = asiangfx }
+link = { eu4 = miao ck3 = hmong ck3 = hmongic ck3 = yao ck3 = sheren tech = chinese gfx = asiangfx }
 link = { eu4 = kyushuan ck3 = ryukyu ck3 = kyushu ck3 = hayato tech = chinese gfx = asiangfx } #Ryukyu islands has Kyushuan in EU4
 link = { eu4 = japanese ck3 = oshu tech = chinese gfx = asiangfx }
 link = { eu4 = katuic ck3 = kuy ck3 = dega tech = chinese gfx = asiangfx }

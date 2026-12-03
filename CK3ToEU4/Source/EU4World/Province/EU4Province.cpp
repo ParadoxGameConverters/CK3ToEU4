@@ -65,8 +65,13 @@ void EU4::Province::initializeFromCK3Title(const std::shared_ptr<CK3::Title>& or
 
 	// Religion first.
 	auto religionSet = false;
-	auto baseReligion = srcProvince->getClay()->getCounty()->second->getFaith().second->getName();
-	auto baseReligiousHead = srcProvince->getClay()->getCounty()->second->getFaith().second->getReligiousHead();
+	std::string baseReligion;
+	std::string baseReligiousHead;
+	if (const auto& countyFaith = srcProvince->getClay()->getCounty()->second->getFaith().second; countyFaith) // can be missing in broken saves
+	{
+		baseReligion = countyFaith->getName();
+		baseReligiousHead = countyFaith->getReligiousHead();
+	}
 	auto religionMatch = religionMapper.getEU4ReligionForCK3Religion(baseReligion, baseReligiousHead);
 	if (religionMatch)
 	{
@@ -108,7 +113,9 @@ void EU4::Province::initializeFromCK3Title(const std::shared_ptr<CK3::Title>& or
 
 	auto cultureSet = false;
 	// do we even have a base culture?
-	auto baseCulture = srcProvince->getClay()->getCounty()->second->getCulture().second->getName();
+	std::string baseCulture;
+	if (const auto& countyCulture = srcProvince->getClay()->getCounty()->second->getCulture().second; countyCulture) // can be missing in broken saves
+		baseCulture = countyCulture->getName();
 	auto cultureMatch = cultureMapper.cultureMatch(baseCulture, details.religion, provID, tagCountry.first);
 	if (cultureMatch)
 	{

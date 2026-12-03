@@ -57,3 +57,29 @@ TEST(Mappers_NamedColorsTests, ColorsCanBeOverriddenByMods)
 
 	laFabricaDeColor.clear();
 }
+
+TEST(Mappers_NamedColorsTests, ck3_120ColorsAfterKhitanAreLoaded)
+{
+	laFabricaDeColor.clear();
+	std::stringstream input;
+	input << "colors = {\n";
+	input << "\talbanian = { 0.8 0.75 0.83 }\n";
+	input << "\tkhitan = { 0.00 0.00 0.00 }\n";
+	input << "\ttungusic = { 0.00 0.00 0.00 }\n";
+	input << "\tgoryeo = { 0.2 0.4 0.6 }\n";
+	input << "}\n";
+
+	std::stringstream log;
+	auto* const stdOutBuf = std::cout.rdbuf();
+	std::cout.rdbuf(log.rdbuf());
+	mappers::NamedColors colors;
+	colors.loadColors(input);
+	std::cout.rdbuf(stdOutBuf);
+
+	EXPECT_EQ(4, laFabricaDeColor.getRegisteredColors().size());
+	EXPECT_EQ("= rgb { 0 0 0 }", laFabricaDeColor.getColor("khitan").outputRgb());
+	EXPECT_EQ("= rgb { 51 102 153 }", laFabricaDeColor.getColor("goryeo").outputRgb());
+	EXPECT_TRUE(log.str().empty());
+
+	laFabricaDeColor.clear();
+}

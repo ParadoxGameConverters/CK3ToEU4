@@ -404,6 +404,25 @@ TEST(CK3World_TitlesTests, charactersLinkMissingHolderRelinksTitleWithDFLiege)
 	ASSERT_EQ("Bob", county->getHolder()->second->getName());
 }
 
+TEST(CK3World_TitlesTests, charactersLinkMissingHolderWithUnusableDFLiegeBricksTitle)
+{
+	std::stringstream input;
+	input << "13 = { key= c_county holder = 9 de_facto_liege = 15 }\n"; // missing 9
+	input << "15 = { key = d_duchy holder = 8 }\n";							  // missing 8 too, so liege can't help
+	CK3::Titles titles(input);
+
+	std::stringstream input2;
+	input2 << "1 = { first_name = Alice }\n";
+	CK3::Characters characters;
+	characters.loadCharacters(input2);
+
+	titles.linkCharacters(characters);
+
+	// Neither title may keep a holder without a linked character, or later stages would dereference null.
+	EXPECT_EQ(std::nullopt, titles.getTitles().find("c_county")->second->getHolder());
+	EXPECT_EQ(std::nullopt, titles.getTitles().find("d_duchy")->second->getHolder());
+}
+
 TEST(CK3World_TitlesTests, charactersLinkMissingClaimantIgnoresClaimant)
 {
 	std::stringstream input;
@@ -464,6 +483,35 @@ TEST(CK3World_TitlesTests, landedTitlesCanBeLinked)
 	ASSERT_TRUE(t1->second->getClay()->isLandless());
 	ASSERT_EQ(12, t2->second->getClay()->getProvince()->first);
 	ASSERT_FALSE(t3->second->getClay());
+}
+
+TEST(CK3World_TitlesTests, familyTitlesFromNewerCK3PatchAreSkippedQuietly)
+{
+	// The save (an older patch) knows only c_county, while CK3 files also define new family titles and a regular duchy.
+	std::stringstream input;
+	input << "13 = { key = c_county }\n";
+	CK3::Titles titles(input);
+
+	std::stringstream input2;
+	input2 << "c_county = { landless = yes }\n";
+	input2 << "c_nf_new_family = { landless = yes }\n";
+	input2 << "c_merchant_new_family = { landless = yes }\n";
+	input2 << "d_new_duchy = { }\n";
+	CK3::LandedTitles clay;
+	clay.loadTitles(input2);
+
+	std::stringstream log;
+	auto* const stdOutBuf = std::cout.rdbuf();
+	std::cout.rdbuf(log.rdbuf());
+	titles.linkLandedTitles(clay);
+	std::cout.rdbuf(stdOutBuf);
+
+	EXPECT_EQ(1, titles.getTitles().size());
+	EXPECT_TRUE(titles.getTitles().at("c_county")->getClay());
+	EXPECT_THAT(log.str(),
+		 testing::HasSubstr("[INFO] <> 2 family titles from CK3 files aren't in the save (older patch?), skipping: c_merchant_new_family c_nf_new_family"));
+	EXPECT_THAT(log.str(), testing::HasSubstr("[WARNING] Clay for d_new_duchy has no title definition!"));
+	EXPECT_THAT(log.str(), testing::Not(testing::HasSubstr("[ERROR]")));
 }
 
 TEST(CK3World_TitlesTests, titlesCanBeCoalesced)

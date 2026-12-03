@@ -175,8 +175,7 @@ TEST(CK3World_TitleTests, buildingWeightIsCalculated)
 	std::stringstream devWeightMapperStream;
 	devWeightMapperStream << "dev_from_building = 0.1\n";
 	devWeightMapperStream << "dev_from_holding = 0.2\n";
-	devWeightMapperStream << "dev_from_development = 0.5\n";
-	devWeightMapperStream << "dev_treshold = 4.0\n";
+	devWeightMapperStream << "dev_from_size = 0.5\n";
 	auto devWeightMapper = mappers::DevWeightsMapper(devWeightMapperStream);
 
 	std::stringstream landedStream;
@@ -202,7 +201,8 @@ TEST(CK3World_TitleTests, buildingWeightIsCalculated)
 	provinceHolding2Stream << "holding={type=\"city_holding\"\n}\n";
 	auto pb2 = std::pair(13, std::make_shared<CK3::ProvinceHolding>(provinceHolding2Stream));
 	std::stringstream provinceHolding3Stream;
-	provinceHolding3Stream << "holding={type=\"castle_holding\"\nbuildings={ {type=\"hunting_grounds_01\"} {} {} {type=\"hill_farms_01\"} {} {}}\n";
+	provinceHolding3Stream << "holding={type=\"castle_holding\"\nbuildings={ {type=\"hunting_grounds_01\"} {} {} {type=\"hill_farms_01\"} {} {}}}\n";
+	provinceHolding3Stream << "province_size_level=4\n"; // a large province, 3 levels above default
 	auto pb3 = std::pair(14, std::make_shared<CK3::ProvinceHolding>(provinceHolding3Stream));
 
 	std::stringstream titleB1Stream;
@@ -234,7 +234,7 @@ TEST(CK3World_TitleTests, buildingWeightIsCalculated)
 	// buildings: 2 * 0.1 = 0.2
 	// total: 7.1
 
-	EXPECT_NEAR(7.1, c.second->getBuildingWeight(devWeightMapper), 0.001);
+	EXPECT_NEAR(2.1, c.second->getBuildingWeight(devWeightMapper), 0.001);
 }
 
 TEST(CK3World_TitleTests, buildingWeighWithoutCountyfulClayThrowsExceptions)
@@ -326,7 +326,7 @@ TEST(CK3World_TitleTests, buildingWeighIgnoresProvincelessBaronyClays)
 	c.second->loadClay(lc);
 
 	auto test = c.second->getBuildingWeight(devWeightMapper);
-	EXPECT_NEAR(3.5, test, 0.001); // 7 developmenmt inherent to county * 0.5/dev.
+	EXPECT_NEAR(0, test, 0.001); // provinceless baronies add nothing, and county development (prosperity) no longer counts.
 
 	std::stringstream landedStream2;
 	landedStream2 << "b_barony1 = { province = 12 } \n";
@@ -341,7 +341,7 @@ TEST(CK3World_TitleTests, buildingWeighIgnoresProvincelessBaronyClays)
 	b3.second->loadClay(lb3);
 
 	test = c.second->getBuildingWeight(devWeightMapper);
-	EXPECT_NEAR(3.5, test, 0.001); // 7 developmenmt inherent to county * 0.5/dev.
+	EXPECT_NEAR(0, test, 0.001); // provinceless baronies add nothing, and county development (prosperity) no longer counts.
 }
 
 TEST(CK3World_TitleTests, dfVassalsCanBeRelinked)
@@ -522,4 +522,19 @@ TEST(CK3World_TitleTests, dynamicTitleRankCanBeAssigned)
 	theTitle.setDynamicLevel(CK3::LEVEL::DUCHY);
 
 	ASSERT_EQ(CK3::LEVEL::DUCHY, theTitle.getLevel());
+}
+
+TEST(CK3World_TitleTests, nobleAndMerchantFamiliesAreVirtualCounties)
+{
+	ASSERT_TRUE(CK3::isVirtualCounty("c_nf_minamoto"));
+	ASSERT_TRUE(CK3::isVirtualCounty("c_merchant_doria"));
+	ASSERT_FALSE(CK3::isVirtualCounty("c_genoa"));
+	ASSERT_FALSE(CK3::isVirtualCounty("d_merchant_something"));
+}
+
+TEST(CK3World_TitleTests, cardinalTitlesAreRecognized)
+{
+	ASSERT_TRUE(CK3::isCardinalTitle("d_cd_sabina"));
+	ASSERT_FALSE(CK3::isCardinalTitle("d_et_salzburg"));
+	ASSERT_FALSE(CK3::isCardinalTitle("d_saxony"));
 }

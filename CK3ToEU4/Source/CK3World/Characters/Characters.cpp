@@ -47,8 +47,10 @@ void CK3::Characters::linkCultures(const Cultures& cultures)
 		}
 		else
 		{
-			throw std::runtime_error("Character " + std::to_string(character.first) + " has culture " + std::to_string(character.second->getCulture()->first) +
-											 " which has no definition!");
+			// Broken or modded save. Drop the culture so linkHouses() can sideload it from the house head.
+			Log(LogLevel::Warning) << "Character " << character.first << " has culture " << character.second->getCulture()->first
+										  << " which has no definition! Dropping it.";
+			character.second->resetCulture();
 		}
 	}
 	Log(LogLevel::Info) << "<> " << counter << " characters updated.";
@@ -73,8 +75,10 @@ void CK3::Characters::linkFaiths(const Faiths& faiths)
 		}
 		else
 		{
-			throw std::runtime_error("Character " + std::to_string(character.first) + " has faith " + std::to_string(character.second->getFaith()->first) +
-											 " which has no definition!");
+			// Broken or modded save. Drop the faith so linkHouses() can sideload it from the house head.
+			Log(LogLevel::Warning) << "Character " << character.first << " has faith " << character.second->getFaith()->first
+										  << " which has no definition! Dropping it.";
+			character.second->resetFaith();
 		}
 	}
 	Log(LogLevel::Info) << "<> " << counter << " characters updated.";

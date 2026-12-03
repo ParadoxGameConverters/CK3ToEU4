@@ -82,6 +82,7 @@
     <ClCompile Include="CK3WorldTests\DynastyTests\HouseTests.cpp" />
     <ClCompile Include="CK3WorldTests\FlagTests\FlagTests.cpp" />
     <ClCompile Include="CK3WorldTests\GeographyTests\ProvinceHoldingsTests.cpp" />
+    <ClCompile Include="CK3WorldTests\GeographyTests\DistrictsTests.cpp" />
     <ClCompile Include="CK3WorldTests\GeographyTests\ProvinceHoldingTests.cpp" />
     <ClCompile Include="CK3WorldTests\GeographyTests\CountyDetailsTests.cpp" />
     <ClCompile Include="CK3WorldTests\GeographyTests\CountyDetailTests.cpp" />
@@ -104,6 +105,7 @@
     <ClCompile Include="MapperTests\CultureDefinitionsMapper\CultureGroupDefinitionTests.cpp" />
     <ClCompile Include="MapperTests\CultureMapper\CultureMapperTests.cpp" />
     <ClCompile Include="MapperTests\CultureMapper\CultureMappingRuleTests.cpp" />
+    <ClCompile Include="MapperTests\BuildingFocusMapper\BuildingFocusMapperTests.cpp" />
     <ClCompile Include="MapperTests\DevWeightsMapper\DevWeightsMapperTests.cpp" />
     <ClCompile Include="MapperTests\DynamicIdeasMapperTests\DynamicIdeasLinkTests.cpp" />
     <ClCompile Include="MapperTests\DynamicIdeasMapperTests\DynamicIdeasMapperTests.cpp" />

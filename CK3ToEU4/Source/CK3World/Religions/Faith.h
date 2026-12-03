@@ -27,9 +27,11 @@ class Faith: commonItems::parser
 	[[nodiscard]] const auto& getTemplate() const { return religionTemplate; }
 	[[nodiscard]] const auto& getIconPath() const { return iconPath; }
 	[[nodiscard]] const auto& getReformedFlag() const { return reformedFlag; }
+	[[nodiscard]] const auto& getParentFaith() const { return parentFaith; } // Only rites (CK3 1.20+) have a parent faith.
 
 	void setReligiousHead(const auto& newHead) { religiousHead = newHead; }
 	void loadReligion(const std::pair<long long, std::shared_ptr<Religion>>& theReligion) { religion = theReligion; }
+	void loadParentFaith(const std::pair<long long, std::shared_ptr<Faith>>& theFaith);
 
   private:
 	void registerKeys();
@@ -47,6 +49,7 @@ class Faith: commonItems::parser
 	std::vector<std::string>
 		 doctrines; // This is a vector in order to keep order consistent. We want the first things read (tenets) to be the first things output, ALWAYS
 	std::pair<long long, std::shared_ptr<Religion>> religion;
+	std::optional<std::pair<long long, std::shared_ptr<Faith>>> parentFaith;
 };
 } // namespace CK3
 

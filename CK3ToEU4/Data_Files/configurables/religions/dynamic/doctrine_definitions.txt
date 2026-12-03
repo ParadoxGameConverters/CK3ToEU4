@@ -494,6 +494,23 @@ tenet_eastern_syncretism = {
 	}
 }
 
+tenet_sinitic_syncretism = { # CK3 1.20+
+	allowed_conversion = {
+		confucianism
+		mahayana
+		shinto
+	}
+	country = {
+		tolerance_heathen = 1
+	}
+	country_as_secondary = {
+		tolerance_heathen = 1
+	}
+	unique_modifiers = {
+		uses_harmony = yes
+	}
+}
+
 tenet_unreformed_syncretism = {
 	allowed_conversion = {
 		animism
@@ -1488,6 +1505,27 @@ doctrine_imperial_anointment = {
 		republican_tradition = 0.5
 	}
 }
+
+######### 1.20 - flavor only, no EU4 effect for now
+doctrine_usury_accepted = {}
+doctrine_usury_discouraged = {}
+doctrine_usury_outsiders_only = {}
+doctrine_usury_forbidden = {}
+doctrine_alcohol_permitted = {}
+doctrine_alcohol_highborn_only = {}
+doctrine_diet_unrestricted = {}
+special_doctrine_alcohol_forbidden = {}
+special_doctrine_meat_only = {}
+special_doctrine_meat_forbidden = {}
+special_doctrine_meat_forbidden_fish = {}
+special_doctrine_meat_forbidden_temples = {}
+special_doctrine_meat_forbidden_temples_fish = {}
+
+######### Older special doctrines without an EU4 effect, listed so they don't warn
+special_doctrine_ahimsa = {}
+special_doctrine_is_yazidi_faith = {}
+special_doctrine_jizya = {}
+special_doctrine_nothing_of_the_slain = {}
 
 ##Mod: More Bookmarks Plus
 #DOCTRINES

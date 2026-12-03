@@ -11,6 +11,7 @@
 #include "../../CK3ToEU4/Source/CK3World/Titles/Titles.h"
 #include "../../CK3ToEU4/Source/Mappers/TraitScraper/TraitScraper.h"
 #include "gtest/gtest.h"
+#include <gmock/gmock-matchers.h>
 #include <sstream>
 
 TEST(CK3World_CharactersTests, CharactersDefaultToEmpty)
@@ -61,7 +62,7 @@ TEST(CK3World_CharactersTests, culturesCanBeLinked)
 	ASSERT_EQ("akan", *c2->second->getCulture()->second->getTemplate());
 }
 
-TEST(CK3World_CharactersTests, linkingMissingCultureThrowsException)
+TEST(CK3World_CharactersTests, linkingMissingCultureDropsCultureAndWarns)
 {
 	std::stringstream input;
 	input << "13={culture_template=\"akan\"}\n";
@@ -69,11 +70,22 @@ TEST(CK3World_CharactersTests, linkingMissingCultureThrowsException)
 
 	std::stringstream input2;
 	input2 << "1={culture = 13}\n";
-	input2 << "2={culture = 15}\n";
+	input2 << "2={culture = 15}\n"; // culture 15 does not exist (broken or modded save)
 	CK3::Characters characters;
 	characters.loadCharacters(input2);
 
-	ASSERT_THROW(characters.linkCultures(cultures), std::runtime_error);
+	std::stringstream log;
+	auto* const stdOutBuf = std::cout.rdbuf();
+	std::cout.rdbuf(log.rdbuf());
+	characters.linkCultures(cultures);
+	std::cout.rdbuf(stdOutBuf);
+
+	const auto& c1 = characters.getCharacters().find(1);
+	const auto& c2 = characters.getCharacters().find(2);
+
+	EXPECT_EQ("akan", *c1->second->getCulture()->second->getTemplate());
+	EXPECT_FALSE(c2->second->getCulture()); // left empty so it can be sideloaded from the house head
+	EXPECT_THAT(log.str(), testing::HasSubstr("[WARNING] Character 2 has culture 15 which has no definition! Dropping it."));
 }
 
 TEST(CK3World_CharactersTests, faithsCanBeLinked)
@@ -97,7 +109,7 @@ TEST(CK3World_CharactersTests, faithsCanBeLinked)
 	ASSERT_EQ("old_bon", c2->second->getFaith()->second->getName());
 }
 
-TEST(CK3World_CharactersTests, linkingMissingFaithThrowsException)
+TEST(CK3World_CharactersTests, linkingMissingFaithDropsFaithAndWarns)
 {
 	std::stringstream input;
 	input << "15={tag=\"theravada\"}\n";
@@ -105,11 +117,22 @@ TEST(CK3World_CharactersTests, linkingMissingFaithThrowsException)
 
 	std::stringstream input2;
 	input2 << "1 = { faith = 15 }\n";
-	input2 << "2 = { faith = 13 }\n";
+	input2 << "2 = { faith = 13 }\n"; // faith 13 does not exist (broken or modded save)
 	CK3::Characters characters;
 	characters.loadCharacters(input2);
 
-	ASSERT_THROW(characters.linkFaiths(faiths), std::runtime_error);
+	std::stringstream log;
+	auto* const stdOutBuf = std::cout.rdbuf();
+	std::cout.rdbuf(log.rdbuf());
+	characters.linkFaiths(faiths);
+	std::cout.rdbuf(stdOutBuf);
+
+	const auto& c1 = characters.getCharacters().find(1);
+	const auto& c2 = characters.getCharacters().find(2);
+
+	EXPECT_EQ("theravada", c1->second->getFaith()->second->getName());
+	EXPECT_FALSE(c2->second->getFaith()); // left empty so it can be sideloaded from the house head
+	EXPECT_THAT(log.str(), testing::HasSubstr("[WARNING] Character 2 has faith 13 which has no definition! Dropping it."));
 }
 
 TEST(CK3World_CharactersTests, housesCanBeLinked)

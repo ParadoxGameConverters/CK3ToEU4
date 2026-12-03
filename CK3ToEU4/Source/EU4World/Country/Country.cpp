@@ -136,9 +136,9 @@ void EU4::Country::populateHistory(const mappers::GovernmentsMapper& governments
 		Log(LogLevel::Warning) << tag << " has no match for base faith: " << baseReligion;
 		details.religion.clear();
 	}
-	// Change capitals for anyone not aztec or using c_nf_ title.
+	// Change capitals for anyone not aztec or using c_nf_ (or c_merchant_) title.
 	auto capitalMatchFound = false;
-	if (tag != "AZT" && !title->first.starts_with("c_nf_"))
+	if (tag != "AZT" && !CK3::isVirtualCounty(title->first))
 	{
 		if (details.holder->getCharacterDomain() && details.holder->getCharacterDomain()->getRealmCapital().second)
 		{
@@ -159,7 +159,7 @@ void EU4::Country::populateHistory(const mappers::GovernmentsMapper& governments
 		}
 	}
 
-	if (!capitalMatchFound && tag != "AZT" && !title->first.starts_with("c_nf_"))
+	if (!capitalMatchFound && tag != "AZT" && !CK3::isVirtualCounty(title->first))
 	{
 		Log(LogLevel::Warning) << "No match for capital or missing capital for: " << tag;
 		details.capital = 0;
@@ -169,11 +169,20 @@ void EU4::Country::populateHistory(const mappers::GovernmentsMapper& governments
 	std::string baseCulture;
 	if (title->second->isThePope())
 	{
-		// This is getting absurd.
-		baseCulture =
-			 details.holder->getCharacterDomain()->getRealmCapital().second->getDJLiege()->second->getClay()->getCounty()->second->getCulture().second->getName();
+		// This is getting absurd. Every link in this chain can be missing in a broken/modded save, or with a landless pope.
+		const auto& domain = details.holder->getCharacterDomain();
+		std::shared_ptr<CK3::Title> capitalLiege;
+		if (domain && domain->getRealmCapital().second && domain->getRealmCapital().second->getDJLiege())
+			capitalLiege = domain->getRealmCapital().second->getDJLiege()->second;
+		std::shared_ptr<CK3::CountyDetail> capitalCounty;
+		if (capitalLiege && capitalLiege->getClay() && capitalLiege->getClay()->getCounty())
+			capitalCounty = capitalLiege->getClay()->getCounty()->second;
+		if (capitalCounty && capitalCounty->getCulture().second)
+			baseCulture = capitalCounty->getCulture().second->getName();
+		else
+			Log(LogLevel::Warning) << tag << " pope has no usable capital county culture, falling back to holder's culture.";
 	}
-	else
+	if (baseCulture.empty())
 	{
 		if (details.holder->getCulture())
 			baseCulture = details.holder->getCulture()->second->getName();

@@ -40,8 +40,8 @@ void CK3::CountyDetails::linkCultures(const Cultures& cultures)
 		}
 		else
 		{
-			throw std::runtime_error(
-				 "County " + countyDetail.first + " has culture " + std::to_string(countyDetail.second->getCulture().first) + " which has no definition!");
+			// Broken or modded save. Leave it unlinked, provinces will substitute the holder's culture.
+			Log(LogLevel::Warning) << "County " << countyDetail.first << " has culture " << countyDetail.second->getCulture().first << " which has no definition!";
 		}
 	}
 	Log(LogLevel::Info) << "<> " << counter << " counties updated.";
@@ -61,8 +61,8 @@ void CK3::CountyDetails::linkFaiths(const Faiths& faiths)
 		}
 		else
 		{
-			throw std::runtime_error(
-				 "County " + countyDetail.first + " has faith " + std::to_string(countyDetail.second->getFaith().first) + " which has no definition!");
+			// Broken or modded save. Leave it unlinked, provinces will substitute the holder's faith.
+			Log(LogLevel::Warning) << "County " << countyDetail.first << " has faith " << countyDetail.second->getFaith().first << " which has no definition!";
 		}
 	}
 	Log(LogLevel::Info) << "<> " << counter << " counties updated.";

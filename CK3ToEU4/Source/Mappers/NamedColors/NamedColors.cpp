@@ -23,8 +23,8 @@ void mappers::NamedColors::registerKeys()
 		auto loadedColors = NamedColors();
 		loadedColors.loadColors(theStream);
 	});
-	registerRegex(R"(khitan|tungusic|0.00)", [](const std::string& junk, std::istream& theStream) {
-		// Ignoring very specific junk.
+	registerRegex(R"(0.00)", [](const std::string& junk, std::istream& theStream) {
+		// Ignoring very specific junk. CK3 1.20+ defines khitan and tungusic properly, so they load as colors.
 	});
 	registerRegex(commonItems::catchallRegex, [](const std::string& colorName, std::istream& theStream) {
 		try

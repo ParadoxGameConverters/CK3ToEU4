@@ -75,6 +75,13 @@ void mappers::ReligionMapper::importCK3Faiths(const CK3::Faiths& faiths,
 	{
 		if (!getEU4ReligionForCK3Religion(faith.second->getName(), faith.second->getReligiousHead()))
 		{
+			// Unmapped CK3 1.20+ rite (dynamic or modded) of a mapped faith goes where its faith goes.
+			if (const auto& parentFaith = faith.second->getParentFaith(); parentFaith && parentFaith->second)
+				if (const auto& mapping = CK3ToEU4ReligionMap.find(parentFaith->second->getName()); mapping != CK3ToEU4ReligionMap.end())
+				{
+					CK3ToEU4ReligionMap.emplace(faith.second->getName(), mapping->second);
+					continue;
+				}
 			// This is a new faith.
 			importCK3Faith(*faith.second, religionDefinitionMapper, religionGroupScraper, localizationMapper);
 		}

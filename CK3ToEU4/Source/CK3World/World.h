@@ -18,6 +18,7 @@
 #include "Flags/Flags.h"
 #include "GameVersion.h"
 #include "Geography/CountyDetails.h"
+#include "Geography/Districts.h"
 #include "Geography/ProvinceHoldings.h"
 #include "ModLoader/ModLoader.h"
 #include "Parser.h"
@@ -96,11 +97,13 @@ class World: commonItems::parser
 	GameVersion CK3Version;
 	Titles titles;
 	ProvinceHoldings provinceHoldings;
+	Districts districts;
 	Characters characters;
 	Dynasties dynasties;
 	Houses houses;
 	Religions religions;
-	Faiths faiths;
+	Faiths faiths;			// Before CK3 1.20 these are faiths, since then rites.
+	Faiths parentFaiths; // CK3 1.20+ faiths the rites belong to.
 	CoatsOfArms coats;
 	LandedTitles landedTitles;
 	Mods mods;

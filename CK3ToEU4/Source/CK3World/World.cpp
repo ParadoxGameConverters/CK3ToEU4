@@ -182,6 +182,16 @@ void CK3::World::registerKeys(const std::shared_ptr<Configuration>& theConfigura
 		provinceHoldings = ProvinceHoldings(theStream);
 		Log(LogLevel::Info) << "<> Loaded " << provinceHoldings.getProvinceHoldings().size() << " provinces.";
 	});
+	registerKeyword("districts", [this](const std::string& unused, std::istream& theStream) {
+		Log(LogLevel::Info) << "-> Loading districts.";
+		districts.loadDistricts(theStream);
+		Log(LogLevel::Info) << "<> Loaded " << districts.getDistrictCount() << " districts.";
+	});
+	registerKeyword("buildings", [this](const std::string& unused, std::istream& theStream) {
+		Log(LogLevel::Info) << "-> Loading buildings.";
+		districts.loadBuildings(theStream);
+		Log(LogLevel::Info) << "<> Loaded " << districts.getBuildingCount() << " buildings.";
+	});
 	registerKeyword("living", [this](std::istream& theStream) {
 		Log(LogLevel::Info) << "-> Loading potentially alive human beings.";
 		characters.loadCharacters(theStream);
@@ -203,6 +213,16 @@ void CK3::World::registerKeys(const std::shared_ptr<Configuration>& theConfigura
 		religions = Religions(theStream);
 		faiths = religions.getFaiths(); // Do not access faiths in religions after this - there are none and will crash.
 		Log(LogLevel::Info) << "<> Loaded " << religions.getReligions().size() << " religions and " << faiths.getFaiths().size() << " faiths.";
+	});
+	registerKeyword("faiths", [this](const std::string& unused, std::istream& theStream) {
+		Log(LogLevel::Info) << "-> Loading faiths.";
+		parentFaiths = Faiths(theStream);
+		Log(LogLevel::Info) << "<> Loaded " << parentFaiths.getFaiths().size() << " faiths.";
+	});
+	registerKeyword("rites", [this](const std::string& unused, std::istream& theStream) {
+		Log(LogLevel::Info) << "-> Loading rites.";
+		faiths = Faiths(theStream); // Since CK3 1.20 characters and counties follow rites, so these are our faiths now.
+		Log(LogLevel::Info) << "<> Loaded " << faiths.getFaiths().size() << " rites.";
 	});
 	registerKeyword("coat_of_arms", [this](const std::string& unused, std::istream& theStream) {
 		Log(LogLevel::Info) << "-> Loading garments of limbs.";
@@ -404,12 +424,20 @@ void CK3::World::crosslinkDatabases()
 	countyDetails.linkCultures(cultures);
 	Log(LogLevel::Info) << "-> Loading Cultures into Characters.";
 	characters.linkCultures(cultures);
+	if (!parentFaiths.getFaiths().empty())
+	{
+		Log(LogLevel::Info) << "-> Loading Faiths into Rites.";
+		faiths.linkParentFaiths(parentFaiths);
+	}
 	Log(LogLevel::Info) << "-> Loading Faiths into Counties.";
 	countyDetails.linkFaiths(faiths);
 	Log(LogLevel::Info) << "-> Loading Faiths into Characters.";
 	characters.linkFaiths(faiths);
 	Log(LogLevel::Info) << "-> Loading Faiths into Religions.";
-	religions.linkFaiths(faiths);
+	if (!parentFaiths.getFaiths().empty())
+		religions.linkFaiths(parentFaiths); // religions list faiths, not rites.
+	else
+		religions.linkFaiths(faiths);
 	Log(LogLevel::Info) << "-> Loading Religions into Faiths.";
 	faiths.linkReligions(religions, titles);
 	Log(LogLevel::Info) << "-> Loading Titles into Coats.";
@@ -418,6 +446,8 @@ void CK3::World::crosslinkDatabases()
 	dynasties.linkCoats(coats);
 	Log(LogLevel::Info) << "-> Loading Coats into Titles.";
 	titles.linkCoats(coats);
+	Log(LogLevel::Info) << "-> Loading Districts into Holdings.";
+	provinceHoldings.linkDistricts(districts);
 	Log(LogLevel::Info) << "-> Loading Holdings into Clay.";
 	landedTitles.linkProvinceHoldings(provinceHoldings);
 	Log(LogLevel::Info) << "-> Loading Counties into Clay.";
@@ -566,7 +596,8 @@ void CK3::World::shatterHRE(const Configuration& theConfiguration) const
 					hreMembers.insert(vassalvassal);
 				}
 				// Bricking the kingdom.
-				brickedPeople.insert(*vassal.second->getHolder());
+				if (vassal.second->getHolder())
+					brickedPeople.insert(*vassal.second->getHolder());
 				brickList.insert(vassal);
 			}
 		}
@@ -581,24 +612,24 @@ void CK3::World::shatterHRE(const Configuration& theConfiguration) const
 
 	// Locating HRE emperor. Unlike CK2, we'll using first non-hreTitle non-landless title from hreHolder's domain.
 	if (!hreHolder->second->getCharacterDomain())
-		throw std::runtime_error("HREmperor has no Character Domain!");
-
-	for (const auto& hreHolderTitle: hreHolder->second->getCharacterDomain()->getDomain())
-	{
-		if (hreHolderTitle.second->getName() == hreTitle->first) // this is what we're breaking, ignore it.
-			continue;
-		if (hreHolderTitle.second->getLevel() == LEVEL::BARONY) // Absolutely ignore baronies.
-			continue;
-		if (hreHolderTitle.second->getLevel() == LEVEL::KINGDOM && theConfiguration.getShatterHRELevel() == Configuration::SHATTER_HRE_LEVEL::DUTCHY)
-			continue; // This is bricked.
-		if (hreHolderTitle.second->getClay() && !hreHolderTitle.second->getClay()->isLandless())
-		{ // looks solid.
-			hreHolderTitle.second->setHREEmperor();
-			Log(LogLevel::Info) << "Flagging " << hreHolderTitle.second->getName() << " as His HREship.";
-			emperorSet = true;
-			break;
+		Log(LogLevel::Warning) << "HREmperor " << hreHolder->first << " has no Character Domain!";
+	else
+		for (const auto& hreHolderTitle: hreHolder->second->getCharacterDomain()->getDomain())
+		{
+			if (hreHolderTitle.second->getName() == hreTitle->first) // this is what we're breaking, ignore it.
+				continue;
+			if (hreHolderTitle.second->getLevel() == LEVEL::BARONY) // Absolutely ignore baronies.
+				continue;
+			if (hreHolderTitle.second->getLevel() == LEVEL::KINGDOM && theConfiguration.getShatterHRELevel() == Configuration::SHATTER_HRE_LEVEL::DUTCHY)
+				continue; // This is bricked.
+			if (hreHolderTitle.second->getClay() && !hreHolderTitle.second->getClay()->isLandless())
+			{ // looks solid.
+				hreHolderTitle.second->setHREEmperor();
+				Log(LogLevel::Info) << "Flagging " << hreHolderTitle.second->getName() << " as His HREship.";
+				emperorSet = true;
+				break;
+			}
 		}
-	}
 
 	if (!emperorSet)
 		Log(LogLevel::Warning) << "Couldn't flag His HREship as emperor does not own any viable titles!";
@@ -620,6 +651,8 @@ void CK3::World::shatterHRE(const Configuration& theConfiguration) const
 
 	for (const auto& afflictedPerson: brickedPeople)
 	{
+		if (!afflictedPerson.second->getCharacterDomain())
+			continue; // Nothing to fix for someone without a domain.
 		const auto& holderDomain = afflictedPerson.second->getCharacterDomain()->getDomain();
 		const auto holderTitles = std::map(holderDomain.begin(), holderDomain.end());
 
@@ -739,7 +772,7 @@ int CK3::World::shatterEmpire(const Configuration& theConfiguration,
 						members.insert(vassalVassal);
 				}
 				// Bricking the kingdom
-				if (!vassal.second->getHolder()->second)
+				if (!vassal.second->getHolder() || !vassal.second->getHolder()->second)
 				{
 					Log(LogLevel::Warning) << "Vassal " << vassal.second->getName() << " has no holder linked!";
 				}
@@ -825,6 +858,8 @@ void CK3::World::filterIndependentTitles()
 	{
 		if (!title.second->getHolder())
 			continue; // don't bother with titles without holders.
+		if (isVirtualCounty(title.first) || isCardinalTitle(title.first))
+			continue; // family and cardinal titles are never countries.
 		if (!title.second->getDFLiege())
 		{
 			// this is a potential indep.
@@ -833,6 +868,13 @@ void CK3::World::filterIndependentTitles()
 		if (title.second->getDFLiege() && !title.second->getDFLiege()->second->getHolder()) // yes, we can have a dfliege that's destroyed, apparently.
 		{
 			// this is also potential indep.
+			potentialIndeps.insert(title);
+			// And do fix it.
+			title.second->grantIndependence();
+		}
+		else if (title.second->getDFLiege() && title.second->getDFLiege()->second && isCardinalTitle(title.second->getDFLiege()->second->getName()))
+		{
+			// Cardinal titles aren't countries, so their vassals (eg. prince-provosts) stand on their own.
 			potentialIndeps.insert(title);
 			// And do fix it.
 			title.second->grantIndependence();
@@ -851,7 +893,7 @@ void CK3::World::filterIndependentTitles()
 	{
 		if (title.second->getHolder())
 		{
-			if (title.second->getLevel() == LEVEL::COUNTY)
+			if (title.second->getLevel() == LEVEL::COUNTY && !isVirtualCounty(title.first))
 				countyHolders.insert(title.second->getHolder()->first);
 			allTitleHolders[title.second->getHolder()->first].insert(title);
 		}

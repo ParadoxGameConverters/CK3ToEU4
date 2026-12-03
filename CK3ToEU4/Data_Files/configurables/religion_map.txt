@@ -12,41 +12,44 @@ link = { eu4 = baltic_pagan ck3 = baltic_pagan  }
 # Basque
 link = { eu4 = iberian_pagan ck3 = basque_pagan  } #Temp
 # Bön
-link = { eu4 = bon_reformed ck3 = bon  }
+link = { eu4 = bon_reformed ck3 = bon ck3 = bon_faith }
 link = { eu4 = bon ck3 = old_bon }
 # Buddhism
-link = { eu4 = buddhism ck3 = theravada ck3 = ari ck3 = pundarika ck3 = dhyana ck3 = maitreya ck3 = vinaya }
-link = { eu4 = mahayana ck3 = mahayana ck3 = sukhavati ck3 = avatamsaka ck3 = yogacara }
-link = { eu4 = vajrayana ck3 = vajrayana ck3 = lamaism ck3 = mantrayana ck3 = acharya }
+link = { eu4 = buddhism ck3 = theravada ck3 = ari ck3 = pundarika ck3 = dhyana ck3 = maitreya ck3 = vinaya ck3 = theravada_faith ck3 = maitreya_faith }
+link = { eu4 = mahayana ck3 = mahayana ck3 = sukhavati ck3 = avatamsaka ck3 = yogacara ck3 = mahayana_faith }
+link = { eu4 = vajrayana ck3 = vajrayana ck3 = lamaism ck3 = mantrayana ck3 = acharya ck3 = vajrayana_faith }
 # Christianity
 link = { eu4 = catholic religious_head = k_papal_state }
 link = { eu4 = catholic ck3 = conversos ck3 = catholic ck3 = mozarabic_church } # Fallback for old saves (pre 1.6.1.2)
+link = { eu4 = catholic ck3 = christian_faith ck3 = roman_rite ck3 = carolingian_christianity ck3 = ambrosian_rite ck3 = beneventan_rite } # CK3 1.20+ faith (main rite roman_rite) and western rites
 link = { eu4 = orthodox religious_head = k_orthodox }
-link = { eu4 = orthodox ck3 = orthodox }
+link = { eu4 = orthodox ck3 = orthodox ck3 = byzantine_rite ck3 = georgian_rite ck3 = slavic_rite } # CK3 1.20+ eastern rites
 link = { eu4 = coptic religious_head = d_coptic_papacy }
 link = { eu4 = coptic religious_head = d_apostolic_church }
 link = { eu4 = coptic ck3 = armenian_apostolic }
-link = { eu4 = coptic ck3 = coptic }
+link = { eu4 = coptic ck3 = coptic ck3 = miaphysitism ck3 = coptic_rite ck3 = antiochian_rite ck3 = ethiopian_rite ck3 = armenian_rite } # CK3 1.20+ miaphysite faith and rites
 link = { eu4 = iconoclast religious_head = d_iconoclast }
-link = { eu4 = iconoclast ck3 = iconoclast }
+link = { eu4 = iconoclast ck3 = iconoclast ck3 = iconoclast_rite }
 link = { eu4 = nestorian religious_head = d_patriarchate_in_the_east }
 link = { eu4 = nestorian ck3 = nestorian }
-link = { eu4 = cathar ck3 = cathar }
-link = { eu4 = waldensian ck3 = waldensian }
-link = { eu4 = lollard ck3 = lollard }
-link = { eu4 = bogomilist ck3 = bogomilist }
-link = { eu4 = paulician ck3 = paulician }
-link = { eu4 = messalian ck3 = messalian }
+link = { eu4 = cathar ck3 = cathar ck3 = cathar_rite }
+link = { eu4 = waldensian ck3 = waldensian ck3 = waldensian_rite }
+link = { eu4 = waldensian ck3 = joachimite ck3 = joachimite_rite } # CK3 1.20+ Spiritual Franciscan poverty heresy
+link = { eu4 = lollard ck3 = lollard ck3 = lollard_rite }
+link = { eu4 = bogomilist ck3 = bogomilist ck3 = bogomilist_rite }
+link = { eu4 = paulician ck3 = paulician ck3 = paulician_rite }
+link = { eu4 = messalian ck3 = messalian ck3 = messalian_rite }
 link = { eu4 = adamites ck3 = adamites }
 link = { eu4 = bosnian_church ck3 = bosnian_church }
-link = { eu4 = adoptianist ck3 = adoptionist }
+link = { eu4 = adoptianist ck3 = adoptionist ck3 = adoptionist_rite }
+link = { eu4 = hussite ck3 = hussite ck3 = hussite_rite } # CK3 1.20+
 link = { eu4 = insular_celtic ck3 = insular_celtic } # Fallback, it is already defined so let use it 
 # Tani
 link = { eu4 = animism ck3 = donyipoloism ck3 = sedism }
 # Dualism
-link = { eu4 = manichean ck3 = manichean ck3 = mingism ck3 = chinese_manichean } #same religious head in ck3
-link = { eu4 = mandeaism ck3 = mandeaism ck3 = sabianism }
-link = { eu4 = valentinianism ck3 = valentinianism }
+link = { eu4 = manichean ck3 = manichean ck3 = mingism ck3 = chinese_manichean ck3 = manichaean_faith } #same religious head in ck3
+link = { eu4 = mandeaism ck3 = mandeaism ck3 = sabianism ck3 = mandaean_faith }
+link = { eu4 = valentinianism ck3 = valentinianism ck3 = gnostic_faith }
 link = { eu4 = sethianism ck3 = sethianism }
 link = { eu4 = priscillianism ck3 = priscillianism }
 link = { eu4 = cainitism ck3 = cainitism }
@@ -61,15 +64,20 @@ link = { eu4 = anglo_pagan ck3 = anglo_pagan }
 # Hellenism
 link = { eu4 = hellenic_pagan ck3 = hellenic_pagan ck3 = eleusinian_mysteries }
 # Hinduism
-link = { eu4 = hinduism ck3 = vaishnavism ck3 = advaitism ck3 = shaivism ck3 = srikula_shaktism ck3 = kalikula_shaktism ck3 = smartism ck3 = krishnaism ck3 = munda_pagan ck3 = saura }
+link = { eu4 = hinduism ck3 = vaishnavism ck3 = advaitism ck3 = shaivism ck3 = srikula_shaktism ck3 = kalikula_shaktism ck3 = smartism ck3 = krishnaism ck3 = munda_pagan ck3 = saura ck3 = vaishnava_faith ck3 = shaiva_faith ck3 = shakta_faith }
 # Islam
+link = { eu4 = sunni ck3 = hanafi school = hanafi_school } # CK3 1.20+ sunni rites
+link = { eu4 = sunni ck3 = hanbali school = hanbali_school }
+link = { eu4 = sunni ck3 = maliki school = maliki_school }
+link = { eu4 = sunni ck3 = shafii school = shafii_school }
+link = { eu4 = sunni ck3 = sahabah ck3 = tabiun ck3 = nabi ck3 = sadr_al_islam }
 link = { eu4 = sunni ck3 = ashari school = hanbali_school }
 link = { eu4 = sunni ck3 = muwalladi school = maliki_school }
 link = { eu4 = sunni ck3 = maturidi school = hanafi_school }
 link = { eu4 = shiite ck3 = ismaili ck3 = hafizi school = ismaili_school } #Seveners
 link = { eu4 = shiite ck3 = zayidi school = zaidi_school }
 link = { eu4 = shiite ck3 = nizari ck3 = imami ck3 = ghulat ck3 = alevi }
-link = { eu4 = ibadi ck3 = ibadi }
+link = { eu4 = ibadi ck3 = ibadi ck3 = kharijite } # CK3 1.20+ kharijite faith has ibadi as main rite
 link = { eu4 = masmudi ck3 = masmudi school = shafii_school }
 link = { eu4 = mutazila ck3 = mutazila }
 link = { eu4 = quranist ck3 = quranist }
@@ -78,9 +86,9 @@ link = { eu4 = alawite ck3 = alawite }
 link = { eu4 = druze ck3 = druze }
 link = { eu4 = kharijite ck3 = azariqa ck3 = najdat ck3 = sufri }
 # Jainism
-link = { eu4 = jain ck3 = digambara ck3 = svetambara ck3 = yapaniya }
+link = { eu4 = jain ck3 = digambara ck3 = svetambara ck3 = yapaniya ck3 = jain_faith }
 # Judaism
-link = { eu4 = jewish ck3 = rabbinism ck3 = kabarism ck3 = haymanot ck3 = malabarism ck3 = merkabah }
+link = { eu4 = jewish ck3 = rabbinism ck3 = kabarism ck3 = haymanot ck3 = malabarism ck3 = merkabah ck3 = rabbinic_faith }
 link = { eu4 = karaite_faith ck3 = karaism }
 link = { eu4 = samaritan_faith ck3 = samaritan }
 # Kushitism
@@ -97,7 +105,7 @@ link = { eu4 = animism ck3 = melieism }
 # Slavic
 link = { eu4 = slavic_pagan ck3 = slavic_pagan }
 # Taoism
-link = { eu4 = confucianism ck3 = zhengyi ck3 = shangqing ck3 = quanzhen }
+link = { eu4 = confucianism ck3 = zhengyi ck3 = shangqing ck3 = quanzhen ck3 = shangqing_faith }
 # Tengrism
 link = { eu4 = tengri_pagan ck3 = tengri_pagan }
 # Waaqism
@@ -113,7 +121,7 @@ link = { eu4 = shamanism ck3 = west_african_roog_pagan }
 # North African Achamánism
 link = { eu4 = shamanism ck3 = north_african_acham_pagan }
 # Yazidi
-link = { eu4 = yazidi ck3 = yazidi }
+link = { eu4 = yazidi ck3 = yazidi ck3 = yazidi_faith }
 link = { eu4 = meshefaresism ck3 = meshefaresism }
 link = { eu4 = kitebacilweism ck3 = kitebacilweism }
 # Zoroastrianism
@@ -174,7 +182,7 @@ link = { eu4 = nahuatl ck3 = cult_of_tlaloc ck3 = cult_of_tezcatlipoca ck3 = cul
 link = { eu4 = protestant ck3 = protestant }
 link = { eu4 = reformed ck3 = reformed }
 link = { eu4 = confucianism ck3 = tianrenganying ck3 = sanjiaoheliu ck3 = lixue ck3 = zhengyi ck3 = shangqing ck3 = quanzhen }
-link = { eu4 = shinto ck3 = shinto ck3 = shugendo ck3 = ainuism ck3 = ainu_paganism }
+link = { eu4 = shinto ck3 = shinto ck3 = shugendo ck3 = shinto_faith ck3 = ainuism ck3 = ainu_paganism }
 
 # Mod: RICE
 link = { eu4 = shamanism ck3 = guanche_pagan }
@@ -330,7 +338,7 @@ link = { eu4 = animism ck3 = sanamahi_pagan }
 # Siberian
 link = { eu4 = siberian_pagan ck3 = kuptyng }
 #Taoism
-link = { eu4 = confucianism ck3 = shendao ck3 = xinxue ck3 = jingshi ck3 = jingxue ck3 = rangyi ck3 = daoxue }
+link = { eu4 = confucianism ck3 = shendao ck3 = xinxue ck3 = jingshi ck3 = jingxue ck3 = rangyi ck3 = daoxue ck3 = confucian_faith }
 #Tenga
 link = { eu4 = animism ck3 = tenga_pagan ck3 = wennam_pagan }
 #Tengrism
