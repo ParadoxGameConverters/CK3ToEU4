@@ -2214,6 +2214,8 @@ void EU4::World::mongolianQuestion()
 
 		for (const auto& [monLanguage, mongolName]: mongolNames)
 		{
+			if (mongolName.empty())
+				continue; // Missing loc for this language. Empty string is found in every name and would make everyone a Mongol.
 			for (const auto& countryName: countryNames | std::views::values)
 			{
 				if (countryName.find(mongolName) != std::string::npos)

@@ -566,7 +566,8 @@ void CK3::World::shatterHRE(const Configuration& theConfiguration) const
 					hreMembers.insert(vassalvassal);
 				}
 				// Bricking the kingdom.
-				brickedPeople.insert(*vassal.second->getHolder());
+				if (vassal.second->getHolder())
+					brickedPeople.insert(*vassal.second->getHolder());
 				brickList.insert(vassal);
 			}
 		}
@@ -581,24 +582,24 @@ void CK3::World::shatterHRE(const Configuration& theConfiguration) const
 
 	// Locating HRE emperor. Unlike CK2, we'll using first non-hreTitle non-landless title from hreHolder's domain.
 	if (!hreHolder->second->getCharacterDomain())
-		throw std::runtime_error("HREmperor has no Character Domain!");
-
-	for (const auto& hreHolderTitle: hreHolder->second->getCharacterDomain()->getDomain())
-	{
-		if (hreHolderTitle.second->getName() == hreTitle->first) // this is what we're breaking, ignore it.
-			continue;
-		if (hreHolderTitle.second->getLevel() == LEVEL::BARONY) // Absolutely ignore baronies.
-			continue;
-		if (hreHolderTitle.second->getLevel() == LEVEL::KINGDOM && theConfiguration.getShatterHRELevel() == Configuration::SHATTER_HRE_LEVEL::DUTCHY)
-			continue; // This is bricked.
-		if (hreHolderTitle.second->getClay() && !hreHolderTitle.second->getClay()->isLandless())
-		{ // looks solid.
-			hreHolderTitle.second->setHREEmperor();
-			Log(LogLevel::Info) << "Flagging " << hreHolderTitle.second->getName() << " as His HREship.";
-			emperorSet = true;
-			break;
+		Log(LogLevel::Warning) << "HREmperor " << hreHolder->first << " has no Character Domain!";
+	else
+		for (const auto& hreHolderTitle: hreHolder->second->getCharacterDomain()->getDomain())
+		{
+			if (hreHolderTitle.second->getName() == hreTitle->first) // this is what we're breaking, ignore it.
+				continue;
+			if (hreHolderTitle.second->getLevel() == LEVEL::BARONY) // Absolutely ignore baronies.
+				continue;
+			if (hreHolderTitle.second->getLevel() == LEVEL::KINGDOM && theConfiguration.getShatterHRELevel() == Configuration::SHATTER_HRE_LEVEL::DUTCHY)
+				continue; // This is bricked.
+			if (hreHolderTitle.second->getClay() && !hreHolderTitle.second->getClay()->isLandless())
+			{ // looks solid.
+				hreHolderTitle.second->setHREEmperor();
+				Log(LogLevel::Info) << "Flagging " << hreHolderTitle.second->getName() << " as His HREship.";
+				emperorSet = true;
+				break;
+			}
 		}
-	}
 
 	if (!emperorSet)
 		Log(LogLevel::Warning) << "Couldn't flag His HREship as emperor does not own any viable titles!";
@@ -620,6 +621,8 @@ void CK3::World::shatterHRE(const Configuration& theConfiguration) const
 
 	for (const auto& afflictedPerson: brickedPeople)
 	{
+		if (!afflictedPerson.second->getCharacterDomain())
+			continue; // Nothing to fix for someone without a domain.
 		const auto& holderDomain = afflictedPerson.second->getCharacterDomain()->getDomain();
 		const auto holderTitles = std::map(holderDomain.begin(), holderDomain.end());
 
