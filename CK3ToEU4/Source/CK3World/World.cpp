@@ -846,6 +846,8 @@ void CK3::World::filterIndependentTitles()
 	{
 		if (!title.second->getHolder())
 			continue; // don't bother with titles without holders.
+		if (isVirtualCounty(title.first) || isCardinalTitle(title.first))
+			continue; // family and cardinal titles are never countries.
 		if (!title.second->getDFLiege())
 		{
 			// this is a potential indep.
@@ -872,7 +874,7 @@ void CK3::World::filterIndependentTitles()
 	{
 		if (title.second->getHolder())
 		{
-			if (title.second->getLevel() == LEVEL::COUNTY)
+			if (title.second->getLevel() == LEVEL::COUNTY && !isVirtualCounty(title.first))
 				countyHolders.insert(title.second->getHolder()->first);
 			allTitleHolders[title.second->getHolder()->first].insert(title);
 		}

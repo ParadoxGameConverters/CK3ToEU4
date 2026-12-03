@@ -34,6 +34,7 @@ link = { eu4 = nestorian religious_head = d_patriarchate_in_the_east }
 link = { eu4 = nestorian ck3 = nestorian }
 link = { eu4 = cathar ck3 = cathar ck3 = cathar_rite }
 link = { eu4 = waldensian ck3 = waldensian ck3 = waldensian_rite }
+link = { eu4 = waldensian ck3 = joachimite ck3 = joachimite_rite } # CK3 1.20+ Spiritual Franciscan poverty heresy
 link = { eu4 = lollard ck3 = lollard ck3 = lollard_rite }
 link = { eu4 = bogomilist ck3 = bogomilist ck3 = bogomilist_rite }
 link = { eu4 = paulician ck3 = paulician ck3 = paulician_rite }

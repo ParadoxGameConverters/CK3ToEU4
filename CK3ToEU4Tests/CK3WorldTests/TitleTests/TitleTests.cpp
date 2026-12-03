@@ -531,3 +531,10 @@ TEST(CK3World_TitleTests, nobleAndMerchantFamiliesAreVirtualCounties)
 	ASSERT_FALSE(CK3::isVirtualCounty("c_genoa"));
 	ASSERT_FALSE(CK3::isVirtualCounty("d_merchant_something"));
 }
+
+TEST(CK3World_TitleTests, cardinalTitlesAreRecognized)
+{
+	ASSERT_TRUE(CK3::isCardinalTitle("d_cd_sabina"));
+	ASSERT_FALSE(CK3::isCardinalTitle("d_et_salzburg"));
+	ASSERT_FALSE(CK3::isCardinalTitle("d_saxony"));
+}
