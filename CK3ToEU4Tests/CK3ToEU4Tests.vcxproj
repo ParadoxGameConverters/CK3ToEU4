@@ -105,6 +105,7 @@
     <ClCompile Include="MapperTests\CultureDefinitionsMapper\CultureGroupDefinitionTests.cpp" />
     <ClCompile Include="MapperTests\CultureMapper\CultureMapperTests.cpp" />
     <ClCompile Include="MapperTests\CultureMapper\CultureMappingRuleTests.cpp" />
+    <ClCompile Include="MapperTests\BuildingFocusMapper\BuildingFocusMapperTests.cpp" />
     <ClCompile Include="MapperTests\DevWeightsMapper\DevWeightsMapperTests.cpp" />
     <ClCompile Include="MapperTests\DynamicIdeasMapperTests\DynamicIdeasLinkTests.cpp" />
     <ClCompile Include="MapperTests\DynamicIdeasMapperTests\DynamicIdeasMapperTests.cpp" />

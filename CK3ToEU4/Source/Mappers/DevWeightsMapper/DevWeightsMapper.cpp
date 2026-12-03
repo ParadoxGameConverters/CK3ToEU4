@@ -26,12 +26,8 @@ void mappers::DevWeightsMapper::registerKeys()
 		const commonItems::singleDouble devDbl(theStream);
 		devFromHolding = devDbl.getDouble();
 	});
-	registerKeyword("dev_from_development", [this](const std::string& unused, std::istream& theStream) {
-		const commonItems::singleDouble devDbl(theStream);
-		devFromDev = devDbl.getDouble();
-	});
-	registerKeyword("dev_treshold", [this](std::istream& theStream) {
-		devTreshold = commonItems::getDouble(theStream);
+	registerKeyword("dev_from_size", [this](std::istream& theStream) {
+		devFromSize = commonItems::getDouble(theStream);
 	});
 	registerRegex(commonItems::catchallRegex, commonItems::ignoreItem);
 }

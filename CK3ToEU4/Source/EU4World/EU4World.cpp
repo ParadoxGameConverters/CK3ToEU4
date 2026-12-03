@@ -875,7 +875,6 @@ void EU4::World::alterProvinceDevelopment(bool absoluteSwitch)
 		double totalAdm = 0;
 		double totalDip = 0;
 		double totalMil = 0;
-		double generalDevelopment = 0;
 
 		if (!absoluteSwitch)
 		{
@@ -885,8 +884,6 @@ void EU4::World::alterProvinceDevelopment(bool absoluteSwitch)
 			totalAdm = adm;
 			totalDip = dip;
 			totalMil = mil;
-			const auto development = province->getSourceProvince()->getClay()->getCounty()->second->getDevelopment();
-			generalDevelopment = std::max(0.0, development - devWeightsMapper.getDevTreshold());
 		}
 		else
 		{
@@ -901,8 +898,6 @@ void EU4::World::alterProvinceDevelopment(bool absoluteSwitch)
 				totalAdm += adm;
 				totalDip += dip;
 				totalMil += mil;
-				const auto development = sourceTitle->getClay()->getCounty()->second->getDevelopment();
-				generalDevelopment += std::max(0.0, development - devWeightsMapper.getDevTreshold());
 			}
 		}
 
@@ -910,15 +905,13 @@ void EU4::World::alterProvinceDevelopment(bool absoluteSwitch)
 		if (absoluteSwitch)
 			modFactor = calculateProvinceDevFactor(province);
 
-		generalDevelopment *= modFactor;
 		totalAdm *= modFactor;
 		totalDip *= modFactor;
 		totalMil *= modFactor;
 
-		generalDevelopment *= devWeightsMapper.getDevFromDev() / 3;
-		province->setAdm(std::max(static_cast<int>(std::lround(totalAdm + generalDevelopment)), 1));
-		province->setDip(std::max(static_cast<int>(std::lround(totalDip + generalDevelopment)), 1));
-		province->setMil(std::max(static_cast<int>(std::lround(totalMil + generalDevelopment)), 1));
+		province->setAdm(std::max(static_cast<int>(std::lround(totalAdm)), 1));
+		province->setDip(std::max(static_cast<int>(std::lround(totalDip)), 1));
+		province->setMil(std::max(static_cast<int>(std::lround(totalMil)), 1));
 		counter++;
 		totalCK3Dev += province->getDev();
 	}
@@ -998,26 +991,53 @@ std::tuple<double, double, double> EU4::World::sumBaroniesForDevelopment(const s
 		if (!barony->getClay()->getProvince()->second)
 			continue;
 		const auto& provinceData = barony->getClay()->getProvince()->second;
-		if (provinceData->getHoldingType().empty())
+		const auto& holdingType = provinceData->getHoldingType();
+		if (holdingType.empty())
 			continue;
-		const auto buildingNumber = static_cast<double>(provinceData->countBuildings());
-		const auto baronyDev = devWeightsMapper.getDevFromHolding() + devWeightsMapper.getDevFromBuilding() * buildingNumber;
-		if (provinceData->getHoldingType() == "tribal_holding")
+
+		// The holding itself, the province's size (CK3 1.21+, slow to change, big cities are large) and unique buildings go by holding type.
+		auto holdingDev = devWeightsMapper.getDevFromHolding() + devWeightsMapper.getDevFromSize() * std::max(0, provinceData->getProvinceSize() - 1);
+		if (!provinceData->getSpecialBuilding().empty())
+			holdingDev += devWeightsMapper.getDevFromBuilding();
+
+		// Every other building goes where its focus says, or follows the holding.
+		for (const auto& building: provinceData->getBuildings())
 		{
-			mil += baronyDev;
+			const auto buildingDev = devWeightsMapper.getDevFromBuilding() * CK3::ProvinceHolding::getBuildingLevel(building);
+			const auto focus = buildingFocusMapper.getFocus(building);
+			if (!focus)
+				holdingDev += buildingDev;
+			else if (*focus == mappers::DEV_FOCUS::ADM)
+				adm += buildingDev;
+			else if (*focus == mappers::DEV_FOCUS::DIP)
+				dip += buildingDev;
+			else
+				mil += buildingDev;
 		}
-		else if (provinceData->getHoldingType() == "city_holding")
+
+		if (holdingType == "tribal_holding" || holdingType == "nomad_holding" || holdingType == "herder_holding")
 		{
-			dip += baronyDev;
+			mil += holdingDev;
 		}
-		else if (provinceData->getHoldingType() == "church_holding")
+		else if (holdingType == "city_holding")
 		{
-			adm += baronyDev;
+			dip += holdingDev;
 		}
-		else if (provinceData->getHoldingType() == "castle_holding")
+		else if (holdingType == "church_holding" || holdingType == "temple_citadel_holding")
 		{
-			adm += baronyDev * 1 / 3; // third to adm
-			mil += baronyDev * 2 / 3; // two thirds to mil
+			adm += holdingDev;
+		}
+		else if (holdingType == "castle_holding")
+		{
+			adm += holdingDev * 1 / 3; // third to adm
+			mil += holdingDev * 2 / 3; // two thirds to mil
+		}
+		else
+		{
+			// Modded or new holding types get an even split rather than nothing.
+			adm += holdingDev / 3;
+			dip += holdingDev / 3;
+			mil += holdingDev / 3;
 		}
 	}
 	return {adm, dip, mil};

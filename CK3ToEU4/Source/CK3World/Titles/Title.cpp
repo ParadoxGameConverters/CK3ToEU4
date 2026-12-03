@@ -448,14 +448,14 @@ double CK3::Title::getBuildingWeight(const mappers::DevWeightsMapper& devWeights
 	if (getLevel() != LEVEL::COUNTY) // This applies to nothing but counties.
 		return 0;
 
-	// buildingWeight is a mixture of all holdings, their potential buildings, and general county development.
+	// buildingWeight is a mixture of all holdings, their potential buildings, and their provinces' size (CK3 1.21+, replaces county development).
 	if (!clay)
 		throw std::runtime_error("County " + name + " has no clay?");
 	if (!clay->getCounty() || !clay->getCounty()->second)
 		throw std::runtime_error("County " + name + " has no county in its clay?");
-	const auto development = clay->getCounty()->second->getDevelopment();
 	auto buildingCount = 0;
 	auto holdingCount = 0;
+	auto sizeLevels = 0;
 
 	for (const auto& barony: djVassals)
 	{
@@ -477,11 +477,14 @@ double CK3::Title::getBuildingWeight(const mappers::DevWeightsMapper& devWeights
 		const auto& baronyProvince = barony.second->getClay()->getProvince();
 		buildingCount += baronyProvince->second->countBuildings();
 		if (!baronyProvince->second->getHoldingType().empty())
+		{
 			++holdingCount;
+			sizeLevels += std::max(0, baronyProvince->second->getProvinceSize() - 1);
+		}
 	}
 
 	const auto totalDev = devWeightsMapper.getDevFromHolding() * holdingCount + devWeightsMapper.getDevFromBuilding() * buildingCount +
-								 std::max(0.0, development - devWeightsMapper.getDevTreshold()) * devWeightsMapper.getDevFromDev();
+								 devWeightsMapper.getDevFromSize() * sizeLevels;
 	return totalDev;
 }
 

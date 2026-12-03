@@ -1,0 +1,49 @@
+# This file decides which EU4 development a CK3 (1.21+) building feeds: adm = base tax, dip = base production, mil = base manpower.
+# Buildings are listed by family, without their level (castle_training_grounds_3 is castle_training_grounds).
+# A name may use * as a wildcard. Lines are checked top to bottom and the first match wins, so exceptions go above broad patterns.
+# Buildings that match nothing follow their holding: castle 1/3 adm + 2/3 mil, city dip, temple adm, tribal/nomad/herder mil.
+# Unique buildings without levels (universities, wonders) also follow their holding.
+
+# Holding buildings themselves follow the holding.
+holding = { castle city temple tribe temple_citadel castello }
+
+mil = {
+	castle_training_grounds castle_garrison castle_citadel castle_larder gatehouses pb_military pb_walls pb_tribal_military pb_border_forts
+	militia_camps mustering_grounds archery_ranges armorer weapon_armor_smith siegecraft_academies tunnelers_guild glue_cauldrons ramparts moats
+	warhorse_training horse_studfarm horse_grazing knights_stables elephantry_barracks military_elephant_compound sacred_elephant_compound camelry_compound
+	village_militia harvest_levy growers_levy fishermans_levy plantation_levy military_infirmaries wall_wardens_offices martial_cloisters soldiers_feast_hall
+	manor_retinue_barrack royal_knights_hall enclosed_lists bowyers_workshop harness_forge bladesmiths_of_toledo city_watch city_town_watch
+	hunting_lodges manor_hunting_grounds trackers_lodge village_hunter trappers jungle_fort nomadic_camp herder_camp fodder_stores cereal_stockpile grain_stores
+	millet_granaries the_great_wall offas_dyke hadrians_wall danevirke
+}
+
+adm = {
+	local_bailiffs castle_court castle_great_hall royal_great_hall city_magistrate city_council_hall capital_magistracy governance_district city_archive
+	pb_bureaucratic bureaucratic_mint mint salt_taxation_office garbler_office customs_house postmasters_office examination_hall guild_notary guild_court_of_law
+	temple_* city_local_shrine pb_temple pb_religious_community pb_mandala mandala_capital religious_school clerical_housing ceremony_office sacristy
+	church_treasury donation_store spiritual_endowment charities confraternity_hall belltower minaret processions royal_chapel scriptorium
+	hospitals local_hospital infirmary public_execution_site funerary_complexes royal_mausoleum audience_pavilions ambassadorial_residences reception_suites
+	pb_villages pb_manor_houses manor_tower manor_kitchens manor_chamber_blocks manor_buying_agent pb_royal_palace royal_inner_court royal_court_workshops
+	royal_wardrobe royal_palace_library noble_townhouses
+	farming_fields minor_grain_farms double_cropping millet_fields small_rice_paddies irrigation_network qanat_system monsoon_water_management manure_piles
+	village_granaries communal_* meadowlands_pastures minor_grazing sheep_pastures terrace_gardens seasonal_labor_shared workers_camps turbary_common
+	pb_tribal_economy_prestige pb_tribal_wanua
+}
+
+dip = {
+	*_resource_building *market* *trade* entrepot_* pb_entrepot pb_port pb_guild guild_* *_guild pb_patrician pb_urban_housing pb_entertainment
+	burgage_plots suburb roadside_inns travellers_inns hostelry merchant_lodging_houses caravanserai foreigners_quarter moneychangers civic_projects
+	staple_district sailors_taverns bathhouses brothels cookshops performance_stage menageries scholarly_guilds
+	*workshop* *brewery *distillery *winery *smith *_forge *mill *tannery textiles_* *weav* *_mines pit_mining mine_tier *freeminers *collectors
+	*fisher* fish_* fishing_villages netmakers wharf quarry_port pearl_fishery murex_fisheries walrus_hunting_camp
+	village_butcher butchery guild_butchery village_weaver cheesemaker wool_cheesemaker *apothecary *perfumery *soapworks *waxworks *_oil_* linseed_oil
+	forestry_resource_building minor_forestry charcoal_production forest_glass firewood_collection fuel_charcoal_burners tea_charcoal_burners
+	stone_* *_gardens beehives olive_* *_plantations minor_*_fields local_* tallow_rendering dyeing_pits dyehouse dyes_* cooper_workshop
+	beam_press fulling_mill bran_mill rice_bran_mill tailor_shops fine_tailors saddlers cordwainers furriers ropeworks rug_weaving straw_weavery rice_*
+	hemp_* drying_terraces confectionar* vinegar_stores preserved_fruit_workshops sugar_distillery syrup_boiling_vats biscuit_bakery communal_bread_ovens
+	jar_packing_workshops husk_warehouse incense_* ivory_* amber_* tartar_collector sorghum_stalk_builder musk_processing_shop pupae_grinder floss_spinnery
+	wickmaker sack_basket_weavers whetstone_workshop millstone_workshop grindstone_maker bell_foundry wind_furnace breaking_mill fish_oil_vats garum_vats
+	smokehouse wine_cellars long_term_wine_storage mulberry_paper_mill paper_workshop lacquerware_workshop luxury_* ceramic* bronze_artisan_workshop
+	stone_statue_workshop quilting_workshop pipe_making_shops oil_waxworks honey_* furs_* spice_* tea_* cottonseed_mill wool_* grain_* cattle_* fruit_*
+	millet_* herb* gem_* iron_* gold_* copper_* ointment_maker
+}

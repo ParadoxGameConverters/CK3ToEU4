@@ -70,6 +70,9 @@
     <Filter Include="MapperTests\RulerPersonalitiesMapperTests">
       <UniqueIdentifier>{941dea37-479d-4fcb-b29b-cf58b584456f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="MapperTests\BuildingFocusMapperTests">
+      <UniqueIdentifier>{9a2d4c61-0e3b-4b7f-a5c8-6f1e2d3b4a70}</UniqueIdentifier>
+    </Filter>
     <Filter Include="MapperTests\DevWeightsMapperTests">
       <UniqueIdentifier>{72c05f50-5bee-4ab2-9bd6-72f6c6ac55a3}</UniqueIdentifier>
     </Filter>
@@ -293,6 +296,9 @@
     </ClCompile>
     <ClCompile Include="MapperTests\CultureMapper\CultureMappingRuleTests.cpp">
       <Filter>MapperTests\CultureMapperTests</Filter>
+    </ClCompile>
+    <ClCompile Include="MapperTests\BuildingFocusMapper\BuildingFocusMapperTests.cpp">
+      <Filter>MapperTests\BuildingFocusMapperTests</Filter>
     </ClCompile>
     <ClCompile Include="MapperTests\DevWeightsMapper\DevWeightsMapperTests.cpp">
       <Filter>MapperTests\DevWeightsMapperTests</Filter>

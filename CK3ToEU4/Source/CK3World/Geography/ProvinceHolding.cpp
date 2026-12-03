@@ -32,6 +32,9 @@ void CK3::ProvinceHolding::registerKeys()
 			 if (districtID != 4294967295)
 				 districts.emplace_back(districtID);
 		 });
+	registerKeyword("province_size_level", [this](std::istream& theStream) {
+		provinceSize = commonItems::getInt(theStream);
+	});
 	registerKeyword("type", [this](const std::string& unused, std::istream& theStream) {
 		holdingType = commonItems::singleString(theStream).getString();
 	});
@@ -63,25 +66,28 @@ void CK3::ProvinceHolding::addDistrictBuilding(const std::string& building)
 		specialBuilding = building;
 }
 
+int CK3::ProvinceHolding::getBuildingLevel(const std::string& building)
+{
+	const auto pos = building.find_last_of('_');
+	if (pos == std::string::npos)
+		return 0;
+	const auto buildingString = building.substr(pos + 1, building.size());
+	try
+	{
+		return std::stoi(buildingString);
+	}
+	catch (std::exception&)
+	{
+		Log(LogLevel::Warning) << "Province building stoi fail: " << buildingString << " from " << building;
+		return 1;
+	}
+}
+
 int CK3::ProvinceHolding::countBuildings() const
 {
 	int totalBuildings = 0;
 	for (const auto& building: buildings)
-	{
-		const auto pos = building.find_last_of("_");
-		if (pos == std::string::npos)
-			continue;
-		const auto buildingString = building.substr(pos + 1, building.size());
-		try
-		{
-			totalBuildings += std::stoi(buildingString);
-		}
-		catch (std::exception&)
-		{
-			Log(LogLevel::Warning) << "Province building stoi fail: " << buildingString << " from " << building;
-			totalBuildings++;
-		}
-	}
+		totalBuildings += getBuildingLevel(building);
 
 	if (specialBuilding.empty())
 		return totalBuildings;

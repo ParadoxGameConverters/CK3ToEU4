@@ -100,6 +100,9 @@
     <Filter Include="Mappers\RulerPersonalitiesMapper">
       <UniqueIdentifier>{34ae5b95-70a4-4ed5-899f-7022d557295a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Mappers\BuildingFocusMapper">
+      <UniqueIdentifier>{3f0c6a7e-5b1d-4f6e-9c2a-8d4e1b7a2c51}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Mappers\DevWeightsMapper">
       <UniqueIdentifier>{afcdc6e5-c6e2-4723-8f43-85150c4351b6}</UniqueIdentifier>
     </Filter>
@@ -383,6 +386,9 @@
     </ClCompile>
     <ClCompile Include="..\CK3ToEU4\Source\Mappers\RulerPersonalitiesMapper\RulerPersonalitiesMapping.cpp">
       <Filter>Mappers\RulerPersonalitiesMapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\CK3ToEU4\Source\Mappers\BuildingFocusMapper\BuildingFocusMapper.cpp">
+      <Filter>Mappers\BuildingFocusMapper</Filter>
     </ClCompile>
     <ClCompile Include="..\CK3ToEU4\Source\Mappers\DevWeightsMapper\DevWeightsMapper.cpp">
       <Filter>Mappers\DevWeightsMapper</Filter>
@@ -703,6 +709,9 @@
     </ClInclude>
     <ClInclude Include="..\CK3ToEU4\Source\Mappers\RulerPersonalitiesMapper\RulerPersonalitiesMapping.h">
       <Filter>Mappers\RulerPersonalitiesMapper</Filter>
+    </ClInclude>
+    <ClInclude Include="..\CK3ToEU4\Source\Mappers\BuildingFocusMapper\BuildingFocusMapper.h">
+      <Filter>Mappers\BuildingFocusMapper</Filter>
     </ClInclude>
     <ClInclude Include="..\CK3ToEU4\Source\Mappers\DevWeightsMapper\DevWeightsMapper.h">
       <Filter>Mappers\DevWeightsMapper</Filter>
