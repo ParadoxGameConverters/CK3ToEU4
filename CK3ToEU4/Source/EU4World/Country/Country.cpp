@@ -169,11 +169,19 @@ void EU4::Country::populateHistory(const mappers::GovernmentsMapper& governments
 	std::string baseCulture;
 	if (title->second->isThePope())
 	{
-		// This is getting absurd.
-		baseCulture =
-			 details.holder->getCharacterDomain()->getRealmCapital().second->getDJLiege()->second->getClay()->getCounty()->second->getCulture().second->getName();
+		// This is getting absurd. Every link in this chain can be missing in a broken/modded save, or with a landless pope.
+		const auto& domain = details.holder->getCharacterDomain();
+		if (domain && domain->getRealmCapital().second && domain->getRealmCapital().second->getDJLiege() &&
+			 domain->getRealmCapital().second->getDJLiege()->second && domain->getRealmCapital().second->getDJLiege()->second->getClay() &&
+			 domain->getRealmCapital().second->getDJLiege()->second->getClay()->getCounty() &&
+			 domain->getRealmCapital().second->getDJLiege()->second->getClay()->getCounty()->second &&
+			 domain->getRealmCapital().second->getDJLiege()->second->getClay()->getCounty()->second->getCulture().second)
+			baseCulture =
+				 domain->getRealmCapital().second->getDJLiege()->second->getClay()->getCounty()->second->getCulture().second->getName();
+		else
+			Log(LogLevel::Warning) << tag << " pope has no usable capital county culture, falling back to holder's culture.";
 	}
-	else
+	if (baseCulture.empty())
 	{
 		if (details.holder->getCulture())
 			baseCulture = details.holder->getCulture()->second->getName();
