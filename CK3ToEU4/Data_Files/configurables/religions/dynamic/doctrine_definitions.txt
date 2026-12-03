@@ -1514,6 +1514,18 @@ doctrine_usury_forbidden = {}
 doctrine_alcohol_permitted = {}
 doctrine_alcohol_highborn_only = {}
 doctrine_diet_unrestricted = {}
+special_doctrine_alcohol_forbidden = {}
+special_doctrine_meat_only = {}
+special_doctrine_meat_forbidden = {}
+special_doctrine_meat_forbidden_fish = {}
+special_doctrine_meat_forbidden_temples = {}
+special_doctrine_meat_forbidden_temples_fish = {}
+
+######### Older special doctrines without an EU4 effect, listed so they don't warn
+special_doctrine_ahimsa = {}
+special_doctrine_is_yazidi_faith = {}
+special_doctrine_jizya = {}
+special_doctrine_nothing_of_the_slain = {}
 
 ##Mod: More Bookmarks Plus
 #DOCTRINES

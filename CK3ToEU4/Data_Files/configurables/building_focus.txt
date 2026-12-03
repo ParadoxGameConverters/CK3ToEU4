@@ -1,7 +1,7 @@
 # This file decides which EU4 development a CK3 (1.21+) building feeds: adm = base tax, dip = base production, mil = base manpower.
 # Buildings are listed by family, without their level (castle_training_grounds_3 is castle_training_grounds).
 # A name may use * as a wildcard. Lines are checked top to bottom and the first match wins, so exceptions go above broad patterns.
-# Buildings that match nothing follow their holding: castle 1/3 adm + 2/3 mil, city dip, temple adm, tribal/nomad/herder mil.
+# Buildings that match nothing follow their holding: castle 1/4 adm + 3/4 mil, city dip, temple adm, tribal/nomad/herder mil.
 # Unique buildings without levels (universities, wonders) also follow their holding.
 
 # Holding buildings themselves follow the holding.

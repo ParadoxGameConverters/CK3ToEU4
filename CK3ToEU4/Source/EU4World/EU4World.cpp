@@ -1029,8 +1029,8 @@ std::tuple<double, double, double> EU4::World::sumBaroniesForDevelopment(const s
 		}
 		else if (holdingType == "castle_holding")
 		{
-			adm += holdingDev * 1 / 3; // third to adm
-			mil += holdingDev * 2 / 3; // two thirds to mil
+			adm += holdingDev * 1 / 4; // quarter to adm
+			mil += holdingDev * 3 / 4; // three quarters to mil
 		}
 		else
 		{

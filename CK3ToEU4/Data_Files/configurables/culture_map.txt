@@ -1080,7 +1080,7 @@ link = { eu4 = chin ck3 = manipur tech = chinese gfx = asiangfx }
 link = { eu4 = chin ck3 = naga ck3 = khasi tech = indian gfx = indiangfx }
 link = { eu4 = dayak ck3 = dayak ck3 = kayan ck3 = punan ck3 = ot_danum ck3 = murut ck3 = iban ck3 = bidayuh ck3 = ngaju ck3 = kadazan tech = chinese gfx = asiangfx } 
 link = { eu4 = polynesian ck3 = atayal ck3 = bunun ck3 = paiwan ck3 = pepo ck3 = siraya ck3 = amis ck3 = kavalan tech = polynesian_tech gfx = polynesiangfx } #Taiwan island in EU4 has Polynesian culture (Austronesian), could classify as Formosan/Taiwanese Aborigines 
-link = { eu4 = miao ck3 = hmong ck3 = yao ck3 = sheren tech = chinese gfx = asiangfx }
+link = { eu4 = miao ck3 = hmong ck3 = hmongic ck3 = yao ck3 = sheren tech = chinese gfx = asiangfx }
 link = { eu4 = kyushuan ck3 = ryukyu ck3 = kyushu ck3 = hayato tech = chinese gfx = asiangfx } #Ryukyu islands has Kyushuan in EU4
 link = { eu4 = japanese ck3 = oshu tech = chinese gfx = asiangfx }
 link = { eu4 = katuic ck3 = kuy ck3 = dega tech = chinese gfx = asiangfx }
