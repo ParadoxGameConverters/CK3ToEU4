@@ -860,6 +860,13 @@ void CK3::World::filterIndependentTitles()
 			// And do fix it.
 			title.second->grantIndependence();
 		}
+		else if (title.second->getDFLiege() && title.second->getDFLiege()->second && isCardinalTitle(title.second->getDFLiege()->second->getName()))
+		{
+			// Cardinal titles aren't countries, so their vassals (eg. prince-provosts) stand on their own.
+			potentialIndeps.insert(title);
+			// And do fix it.
+			title.second->grantIndependence();
+		}
 	}
 
 	// Check if the holder holds any actual land (b|c_something). (Only necessary for the holder,
