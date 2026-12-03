@@ -171,13 +171,14 @@ void EU4::Country::populateHistory(const mappers::GovernmentsMapper& governments
 	{
 		// This is getting absurd. Every link in this chain can be missing in a broken/modded save, or with a landless pope.
 		const auto& domain = details.holder->getCharacterDomain();
-		if (domain && domain->getRealmCapital().second && domain->getRealmCapital().second->getDJLiege() &&
-			 domain->getRealmCapital().second->getDJLiege()->second && domain->getRealmCapital().second->getDJLiege()->second->getClay() &&
-			 domain->getRealmCapital().second->getDJLiege()->second->getClay()->getCounty() &&
-			 domain->getRealmCapital().second->getDJLiege()->second->getClay()->getCounty()->second &&
-			 domain->getRealmCapital().second->getDJLiege()->second->getClay()->getCounty()->second->getCulture().second)
-			baseCulture =
-				 domain->getRealmCapital().second->getDJLiege()->second->getClay()->getCounty()->second->getCulture().second->getName();
+		std::shared_ptr<CK3::Title> capitalLiege;
+		if (domain && domain->getRealmCapital().second && domain->getRealmCapital().second->getDJLiege())
+			capitalLiege = domain->getRealmCapital().second->getDJLiege()->second;
+		std::shared_ptr<CK3::CountyDetail> capitalCounty;
+		if (capitalLiege && capitalLiege->getClay() && capitalLiege->getClay()->getCounty())
+			capitalCounty = capitalLiege->getClay()->getCounty()->second;
+		if (capitalCounty && capitalCounty->getCulture().second)
+			baseCulture = capitalCounty->getCulture().second->getName();
 		else
 			Log(LogLevel::Warning) << tag << " pope has no usable capital county culture, falling back to holder's culture.";
 	}
