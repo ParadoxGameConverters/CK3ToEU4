@@ -263,6 +263,15 @@ link = { ck3 = { tradition = tradition_intensive_farming } eu4 = { land_maintena
 link = { ck3 = { tradition = tradition_fortress_mastery } eu4 = { defensiveness = 0.15 } }
 ### 1.20 - New Tradition
 link = { ck3 = { tradition = tradition_nubian_warrior_kings } eu4 = { monarch_military_power = 1 } }
+link = { ck3 = { tradition = tradition_binding_oaths } eu4 = { diplomatic_reputation = 1 improve_relation_modifier = 0.15 } }
+link = { ck3 = { tradition = tradition_civic_religion } eu4 = { tolerance_own = 1 burghers_loyalty_modifier = 0.05 } }
+link = { ck3 = { tradition = tradition_contado } eu4 = { global_tax_modifier = 0.10 defensiveness = 0.10 } }
+link = { ck3 = { tradition = tradition_contract_warfare } eu4 = { mercenary_discipline = 0.05 merc_maintenance_modifier = -0.10 } }
+link = { ck3 = { tradition = tradition_fortune_seekers } eu4 = { trade_efficiency = 0.10 } }
+link = { ck3 = { tradition = tradition_monsoon_traders } eu4 = { global_ship_trade_power = 0.20 trade_efficiency = 0.05 } }
+link = { ck3 = { tradition = tradition_roman_law } eu4 = { stability_cost_modifier = -0.10 global_unrest = -1 } }
+link = { ck3 = { tradition = tradition_saharan_traders } eu4 = { caravan_power = 0.25 global_trade_power = 0.05 } }
+link = { ck3 = { tradition = tradition_silk_road_traders } eu4 = { caravan_power = 0.25 trade_efficiency = 0.05 } }
 
 
 ### Rule Overrides

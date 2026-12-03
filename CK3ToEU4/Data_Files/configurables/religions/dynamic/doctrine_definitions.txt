@@ -494,6 +494,23 @@ tenet_eastern_syncretism = {
 	}
 }
 
+tenet_sinitic_syncretism = { # CK3 1.20+
+	allowed_conversion = {
+		confucianism
+		mahayana
+		shinto
+	}
+	country = {
+		tolerance_heathen = 1
+	}
+	country_as_secondary = {
+		tolerance_heathen = 1
+	}
+	unique_modifiers = {
+		uses_harmony = yes
+	}
+}
+
 tenet_unreformed_syncretism = {
 	allowed_conversion = {
 		animism

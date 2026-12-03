@@ -1,15 +1,15 @@
-fertile_personality = { fornicator = 5 lustful = 3 strong = 1 eunuch = -99 celibate = -99 chaste = -99 }
+fertile_personality = { fornicator = 5 lustful = 3 strong = 1 eunuch = -99 eunuch_1 = -99 celibate = -99 chaste = -99 }
 just_personality = { pensive = 1 just = 3 generous = 2 content = 1 arbitrary = -99 }
 righteous_personality = { honest = 3 humble = 2 just = 1 education_republican_knowledge_1 = 1 education_republican_knowledge_2 = 3 education_republican_knowledge_3 = 9 education_republican_knowledge_4 = 18 deceitful = -99 }
 tolerant_personality = { temperate = 3 trusting = 1 patient = 1 zealous = -99 }
-free_thinker_personality = { mystic_1 = 5 mystic_2 = 5 mystic_3 = 5 cynical = 3 intellect_good_3 = 3 intellect_good_1 = 2 shrewd = 2 }
+free_thinker_personality = { mystic_1 = 5 mystic_2 = 5 mystic_3 = 5 lifestyle_mystic = 5 cynical = 3 intellect_good_3 = 3 intellect_good_1 = 2 shrewd = 2 }
 calm_personality = { pensive = 1 patient = 3 shy = 2 content = 1 impatient = -99 }
 zealot_personality = { theologian = 5 zealous = 3 holy_warrior = 3 humble = 2 extolled = 2 faith_warrior = 1 cynical = -99 }
 pious_personality = { theologian = 5 humble = 3 generous = 2 zealous = 1 cynical = -99 }
 lawgiver_personality = { diligent = 3 just = 1 }
 midas_touched_personality = { education_stewardship_4 = 5 education_stewardship_3 = 3 greedy = 2 }
 architectural_visionary_personality = { architect = 5 diligent = 2 }
-scholar_personality = { scholar = 5 physician_1 = 5 physician_2 = 5 physician_3 = 5 shy = 2 humble = 1 }
+scholar_personality = { scholar = 5 physician_1 = 5 physician_2 = 5 physician_3 = 5 lifestyle_physician = 5 shy = 2 humble = 1 }
 careful_personality = { shy = 3 temperate = 2 patient = 1 }
 entrepreneur_personality = { whole_of_body = 5 diligent = 2 greedy = 1 }
 industrious_personality = { administrator = 5 diligent = 2 stubborn = 2 }
@@ -19,17 +19,17 @@ well_connected_personality = { education_diplomacy_4 = 3 education_diplomacy_3 =
 secretive_personality = { education_intrigue_4 = 4 education_intrigue_3 = 3 deceitful = 3 callous = 2 cynical = 1 honest = -99 contrite = -99 }
 intricate_web_weaver_personality = { education_intrigue_4 = 3 education_intrigue_3 = 4 schemer = 5 paranoid = 3 deceitful = 2 }
 benevolent_personality = { compassionate = 3 generous = 2 content = 1 sadistic = -99 }
-charismatic_negotiator_personality = { education_diplomacy_4 = 3 education_diplomacy_3 = 4 reveler_1 = 5 reveler_2 = 5 reveler_3 = 5 gregarious = 2 compassionate = 1 just = 1 beauty_good_1 = 1 beauty_good_2 = 1 beauty_good_3 = 1 bossy = 1 }
+charismatic_negotiator_personality = { education_diplomacy_4 = 3 education_diplomacy_3 = 4 reveler_1 = 5 reveler_2 = 5 reveler_3 = 5 lifestyle_reveler = 5 gregarious = 2 compassionate = 1 just = 1 beauty_good_1 = 1 beauty_good_2 = 1 beauty_good_3 = 1 bossy = 1 }
 silver_tongue_personality = { education_diplomacy_4 = 3 education_diplomacy_3 = 2 seducer = 5 deceitful = 3 }
 bold_fighter_personality = { gallant = 5 impatient = 3 brave = 2 strong = 1 physique_good_1 = 1 physique_good_2 = 1 }
 tactical_genius_personality = { strategist = 5 education_martial_4 = 3 education_martial_3 = 3 patient = 3 sadistic = 2 intellect_good_3 = 2 intellect_good_1 = 1 shrewd = 1 }
 fierce_negotiator_personality = { gregarious = 3 brave = 2 stubborn = 1 }
 conqueror_personality = { ambitious = 3 stubborn = 2 sadistic = 1 }
 strict_personality = { education_martial_4 = 2 education_martial_3 = 3 unyielding_defender = 3 just = 3 zealous = 2 paranoid = 1 }
-inspiring_leader_personality = { hunter_1 = 5 hunter_2 = 5 hunter_3 = 5 strong = 1 physique_good_1 = 1 physique_good_2 = 1 brave = 1 }
+inspiring_leader_personality = { hunter_1 = 5 hunter_2 = 5 hunter_3 = 5 lifestyle_hunter = 5 strong = 1 physique_good_1 = 1 physique_good_2 = 1 brave = 1 }
 martial_educator_personality = { logistician = 3 education_martial_4 = 2 education_martial_3 = 2 patient = 2 stubborn = 1 }
 kind_hearted_personality = { bossy = 1 compassionate = 3 trusting = 2 generous = 1 sadistic = -99 }
-infertile_personality = { eunuch = 5 celibate = 5 inbred = 5 chaste = 3 }
+infertile_personality = { eunuch = 5 eunuch_1 = 5 celibate = 5 inbred = 5 chaste = 3 }
 embezzler_personality = { decadent = 5 greedy = 3 lazy = 2 callous = 1 generous = -99 }
 sinner_personality = { possessed_genetic = 3 cynical = 2 cannibal = 3 gluttonous = 1 lustful = 1 }
 greedy_personality = { greedy = 3 gluttonous = 2 arbitrary = 1 generous = -99 }
