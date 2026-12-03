@@ -576,14 +576,14 @@ void EU4::World::importCK3Country(const std::pair<std::string, std::shared_ptr<C
 	}
 	// Grabbing the capital, if possible
 	int eu4CapitalID = 0;
-	if (title.second->getHolder()->second)
+	if (title.second->getHolder() && title.second->getHolder()->second)
 	{
 		const auto& holderDomain = title.second->getHolder()->second->getCharacterDomain();
-		if (holderDomain && holderDomain->getRealmCapital().first)
+		if (holderDomain && holderDomain->getRealmCapital().first && holderDomain->getRealmCapital().second) // capital can be unlinked in broken saves
 		{
 			const auto& capitalBarony = holderDomain->getRealmCapital();
 			const auto& capitalCounty = capitalBarony.second->getDJLiege();
-			if (capitalCounty)
+			if (capitalCounty && capitalCounty->second)
 			{
 				const auto& capitalMatch = provinceMapper.getEU4ProvinceNumbers(capitalCounty->second->getName());
 				if (!capitalMatch.empty())

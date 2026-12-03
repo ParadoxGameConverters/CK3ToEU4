@@ -404,6 +404,25 @@ TEST(CK3World_TitlesTests, charactersLinkMissingHolderRelinksTitleWithDFLiege)
 	ASSERT_EQ("Bob", county->getHolder()->second->getName());
 }
 
+TEST(CK3World_TitlesTests, charactersLinkMissingHolderWithUnusableDFLiegeBricksTitle)
+{
+	std::stringstream input;
+	input << "13 = { key= c_county holder = 9 de_facto_liege = 15 }\n"; // missing 9
+	input << "15 = { key = d_duchy holder = 8 }\n";							  // missing 8 too, so liege can't help
+	CK3::Titles titles(input);
+
+	std::stringstream input2;
+	input2 << "1 = { first_name = Alice }\n";
+	CK3::Characters characters;
+	characters.loadCharacters(input2);
+
+	titles.linkCharacters(characters);
+
+	// Neither title may keep a holder without a linked character, or later stages would dereference null.
+	EXPECT_EQ(std::nullopt, titles.getTitles().find("c_county")->second->getHolder());
+	EXPECT_EQ(std::nullopt, titles.getTitles().find("d_duchy")->second->getHolder());
+}
+
 TEST(CK3World_TitlesTests, charactersLinkMissingClaimantIgnoresClaimant)
 {
 	std::stringstream input;

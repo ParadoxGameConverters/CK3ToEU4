@@ -742,7 +742,7 @@ int CK3::World::shatterEmpire(const Configuration& theConfiguration,
 						members.insert(vassalVassal);
 				}
 				// Bricking the kingdom
-				if (!vassal.second->getHolder()->second)
+				if (!vassal.second->getHolder() || !vassal.second->getHolder()->second)
 				{
 					Log(LogLevel::Warning) << "Vassal " << vassal.second->getName() << " has no holder linked!";
 				}

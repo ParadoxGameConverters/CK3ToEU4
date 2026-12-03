@@ -338,7 +338,8 @@ void CK3::Titles::linkCharacters(const Characters& characters)
 							++holderCounter;
 						}
 				}
-				else
+				// No liege, or the liege had no usable holder either. A title with an unlinked holder crashes us later, so brick it.
+				if (!title.second->getHolder() || !title.second->getHolder()->second)
 				{
 					title.second->brickTitle();
 					Log(LogLevel::Error) << "Recovery failed, title " << title.second->getName() << " bricked. Yay. :/";
