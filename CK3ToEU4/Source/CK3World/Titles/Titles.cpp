@@ -423,6 +423,7 @@ void CK3::Titles::linkLandedTitles(const LandedTitles& landedTitles)
 {
 	// We're injecting clay towards titles instead the other way around.
 	auto counter = 0;
+	std::set<std::string> missingFamilyTitles;
 	for (const auto& clay: landedTitles.getFoundTitles())
 	{
 		const auto& titleItr = titles.find(clay.first);
@@ -431,11 +432,24 @@ void CK3::Titles::linkLandedTitles(const LandedTitles& landedTitles)
 			titleItr->second->loadClay(clay.second);
 			++counter;
 		}
+		else if (isVirtualCounty(clay.first))
+		{
+			// CK3 patches add noble and merchant family titles (1.21.1 added 4). Saves from an earlier patch simply don't have them, and they are never
+			// countries anyway.
+			missingFamilyTitles.insert(clay.first);
+		}
 		else
 		{
-			Log(LogLevel::Error) << "Clay for " << clay.first
-										<< " has no title definition! THIS IS BAD! Are you converting an old save against a new CK3 version?";
+			Log(LogLevel::Warning) << "Clay for " << clay.first
+										  << " has no title definition! Are you converting an old save against a new CK3 version? Skipping it.";
 		}
+	}
+	if (!missingFamilyTitles.empty())
+	{
+		std::string names;
+		for (const auto& name: missingFamilyTitles)
+			names += " " + name;
+		Log(LogLevel::Info) << "<> " << missingFamilyTitles.size() << " family titles from CK3 files aren't in the save (older patch?), skipping:" << names;
 	}
 	Log(LogLevel::Info) << "<> " << counter << " titles updated.";
 }

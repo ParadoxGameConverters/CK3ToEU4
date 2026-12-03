@@ -485,6 +485,35 @@ TEST(CK3World_TitlesTests, landedTitlesCanBeLinked)
 	ASSERT_FALSE(t3->second->getClay());
 }
 
+TEST(CK3World_TitlesTests, familyTitlesFromNewerCK3PatchAreSkippedQuietly)
+{
+	// The save (an older patch) knows only c_county, while CK3 files also define new family titles and a regular duchy.
+	std::stringstream input;
+	input << "13 = { key = c_county }\n";
+	CK3::Titles titles(input);
+
+	std::stringstream input2;
+	input2 << "c_county = { landless = yes }\n";
+	input2 << "c_nf_new_family = { landless = yes }\n";
+	input2 << "c_merchant_new_family = { landless = yes }\n";
+	input2 << "d_new_duchy = { }\n";
+	CK3::LandedTitles clay;
+	clay.loadTitles(input2);
+
+	std::stringstream log;
+	auto* const stdOutBuf = std::cout.rdbuf();
+	std::cout.rdbuf(log.rdbuf());
+	titles.linkLandedTitles(clay);
+	std::cout.rdbuf(stdOutBuf);
+
+	EXPECT_EQ(1, titles.getTitles().size());
+	EXPECT_TRUE(titles.getTitles().at("c_county")->getClay());
+	EXPECT_THAT(log.str(),
+		 testing::HasSubstr("[INFO] <> 2 family titles from CK3 files aren't in the save (older patch?), skipping: c_merchant_new_family c_nf_new_family"));
+	EXPECT_THAT(log.str(), testing::HasSubstr("[WARNING] Clay for d_new_duchy has no title definition!"));
+	EXPECT_THAT(log.str(), testing::Not(testing::HasSubstr("[ERROR]")));
+}
+
 TEST(CK3World_TitlesTests, titlesCanBeCoalesced)
 {
 	std::stringstream input;
