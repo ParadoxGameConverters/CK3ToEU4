@@ -25,3 +25,17 @@ TEST(CK3World_CountyDetailTests, detailPrimitivesCanBeLoaded)
 	ASSERT_EQ(9, detail.getCulture().first);
 	ASSERT_EQ(5, detail.getFaith().first);
 }
+
+TEST(CK3World_CountyDetailTests, ck3_120PrimitivesCanBeLoaded)
+{
+	std::stringstream input;
+	input << "prosperity = 13\n"; // replaced development
+	input << "culture = 9\n";
+	input << "rite = 5\n"; // replaced faith
+
+	const CK3::CountyDetail detail(input);
+
+	ASSERT_EQ(13, detail.getDevelopment());
+	ASSERT_EQ(9, detail.getCulture().first);
+	ASSERT_EQ(5, detail.getFaith().first);
+}

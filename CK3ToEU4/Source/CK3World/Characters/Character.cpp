@@ -27,7 +27,7 @@ void CK3::Character::registerKeys()
 		if (culture->first == 4294967295)
 			culture.reset();
 	});
-	registerKeyword("faith", [this](const std::string& unused, std::istream& theStream) {
+	registerRegex(R"(faith|rite)", [this](const std::string& unused, std::istream& theStream) { // rite is CK3 1.20+
 		faith = std::pair(commonItems::singleLlong(theStream).getLlong(), nullptr);
 		if (faith->first == 4294967295)
 			faith.reset();

@@ -137,3 +137,13 @@ TEST(CK3World_CharacterTests, characterDomainCanBeLoaded)
 
 	ASSERT_TRUE(character.getCharacterDomain()->isPowerfulVassal());
 }
+
+TEST(CK3World_CharacterTests, ck3_120RiteLoadsAsFaith)
+{
+	std::stringstream input;
+	input << "rite = 2\n"; // CK3 1.20+ characters follow rites.
+
+	const CK3::Character character(input, 42);
+
+	ASSERT_EQ(2, character.getFaith()->first);
+}

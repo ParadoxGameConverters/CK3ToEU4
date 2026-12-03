@@ -18,6 +18,7 @@ class Faiths: commonItems::parser
 	[[nodiscard]] const auto& getFaiths() const { return faiths; }
 
 	void linkReligions(const Religions& religions, const Titles& titles);
+	void linkParentFaiths(const Faiths& parentFaiths);
 
   private:
 	void registerKeys();

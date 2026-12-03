@@ -142,3 +142,29 @@ TEST(Mappers_ReligionMapperTests, faithCanBeImported)
 	ASSERT_EQ("Custom Description", descLocs->second.german);
 	ASSERT_EQ("Custom Description", descLocs->second.french);
 }
+
+TEST(Mappers_ReligionMapperTests, unmappedRiteUsesItsFaithMapping)
+{
+	std::stringstream input;
+	input << "link = { eu4 = catholic ck3 = catholic ck3 = roman_rite }\n";
+	mappers::ReligionMapper theMapper(input);
+
+	std::stringstream input2;
+	input2 << "database = { 14 = { faith_type=catholic religion=8 tag=\"catholic\" } }\n";
+	const CK3::Faiths faiths(input2);
+	std::stringstream input3;
+	input3 << "database = { 150 = { faith=14 data={ tag=\"dynamic_rite_151\" } } }\n"; // CK3 makes these on its own
+	CK3::Faiths rites(input3);
+	rites.linkParentFaiths(faiths);
+
+	std::stringstream emptyGroups, emptyDoctrines, emptyTemplates;
+	const mappers::ReligionGroupScraper scraper(emptyGroups);
+	mappers::ReligionDefinitionMapper definitions(emptyDoctrines, emptyTemplates);
+	const mappers::LocalizationMapper localizationMapper;
+
+	ASSERT_FALSE(theMapper.getEU4ReligionForCK3Religion("dynamic_rite_151", ""));
+	theMapper.importCK3Faiths(rites, definitions, scraper, localizationMapper);
+
+	ASSERT_EQ("catholic", theMapper.getEU4ReligionForCK3Religion("dynamic_rite_151", ""));
+	ASSERT_TRUE(theMapper.getGeneratedReligions().empty()); // no converted_dynamic_rite_151
+}

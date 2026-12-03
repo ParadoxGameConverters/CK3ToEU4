@@ -204,6 +204,16 @@ void CK3::World::registerKeys(const std::shared_ptr<Configuration>& theConfigura
 		faiths = religions.getFaiths(); // Do not access faiths in religions after this - there are none and will crash.
 		Log(LogLevel::Info) << "<> Loaded " << religions.getReligions().size() << " religions and " << faiths.getFaiths().size() << " faiths.";
 	});
+	registerKeyword("faiths", [this](const std::string& unused, std::istream& theStream) {
+		Log(LogLevel::Info) << "-> Loading faiths.";
+		parentFaiths = Faiths(theStream);
+		Log(LogLevel::Info) << "<> Loaded " << parentFaiths.getFaiths().size() << " faiths.";
+	});
+	registerKeyword("rites", [this](const std::string& unused, std::istream& theStream) {
+		Log(LogLevel::Info) << "-> Loading rites.";
+		faiths = Faiths(theStream); // Since CK3 1.20 characters and counties follow rites, so these are our faiths now.
+		Log(LogLevel::Info) << "<> Loaded " << faiths.getFaiths().size() << " rites.";
+	});
 	registerKeyword("coat_of_arms", [this](const std::string& unused, std::istream& theStream) {
 		Log(LogLevel::Info) << "-> Loading garments of limbs.";
 		coats = CoatsOfArms(theStream);
@@ -404,12 +414,20 @@ void CK3::World::crosslinkDatabases()
 	countyDetails.linkCultures(cultures);
 	Log(LogLevel::Info) << "-> Loading Cultures into Characters.";
 	characters.linkCultures(cultures);
+	if (!parentFaiths.getFaiths().empty())
+	{
+		Log(LogLevel::Info) << "-> Loading Faiths into Rites.";
+		faiths.linkParentFaiths(parentFaiths);
+	}
 	Log(LogLevel::Info) << "-> Loading Faiths into Counties.";
 	countyDetails.linkFaiths(faiths);
 	Log(LogLevel::Info) << "-> Loading Faiths into Characters.";
 	characters.linkFaiths(faiths);
 	Log(LogLevel::Info) << "-> Loading Faiths into Religions.";
-	religions.linkFaiths(faiths);
+	if (!parentFaiths.getFaiths().empty())
+		religions.linkFaiths(parentFaiths); // religions list faiths, not rites.
+	else
+		religions.linkFaiths(faiths);
 	Log(LogLevel::Info) << "-> Loading Religions into Faiths.";
 	faiths.linkReligions(religions, titles);
 	Log(LogLevel::Info) << "-> Loading Titles into Coats.";

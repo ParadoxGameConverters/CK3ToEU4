@@ -100,7 +100,8 @@ class World: commonItems::parser
 	Dynasties dynasties;
 	Houses houses;
 	Religions religions;
-	Faiths faiths;
+	Faiths faiths;			// Before CK3 1.20 these are faiths, since then rites.
+	Faiths parentFaiths; // CK3 1.20+ faiths the rites belong to.
 	CoatsOfArms coats;
 	LandedTitles landedTitles;
 	Mods mods;
