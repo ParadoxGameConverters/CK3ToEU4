@@ -109,7 +109,7 @@ std::vector<int> mappers::ProvinceMapper::getEU4ProvinceNumbers(const std::strin
 			Log(LogLevel::Warning) << "Province Mapper mismatch - " << ck3CountyName << " with baronyID " << mapping->second << " has no mappings!";
 		}
 	}
-	else if (ck3CountyName.starts_with("c_nf_"))
+	else if (CK3::isVirtualCounty(ck3CountyName))
 	{
 		// Nothing, false alarm, junk dynamic title.
 	}

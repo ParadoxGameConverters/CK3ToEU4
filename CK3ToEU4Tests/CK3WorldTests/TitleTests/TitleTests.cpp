@@ -523,3 +523,11 @@ TEST(CK3World_TitleTests, dynamicTitleRankCanBeAssigned)
 
 	ASSERT_EQ(CK3::LEVEL::DUCHY, theTitle.getLevel());
 }
+
+TEST(CK3World_TitleTests, nobleAndMerchantFamiliesAreVirtualCounties)
+{
+	ASSERT_TRUE(CK3::isVirtualCounty("c_nf_minamoto"));
+	ASSERT_TRUE(CK3::isVirtualCounty("c_merchant_doria"));
+	ASSERT_FALSE(CK3::isVirtualCounty("c_genoa"));
+	ASSERT_FALSE(CK3::isVirtualCounty("d_merchant_something"));
+}

@@ -112,7 +112,7 @@ void CK3::LandedTitles::linkCountyDetails(const CountyDetails& countyDetails)
 			landedTitle.second->loadCountyDetails(*countyDataItr);
 			++counter;
 		}
-		else if (landedTitle.first.find("c_nf_") == 0)
+		else if (isVirtualCounty(landedTitle.first))
 		{
 			// This is a virtual county-level title for daimyos and whatnot. Ignore this issue.
 		}
