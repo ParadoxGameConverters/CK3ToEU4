@@ -44,7 +44,8 @@ void CK3::Religions::linkFaiths(const Faiths& theFaiths)
 			}
 			else
 			{
-				throw std::runtime_error("Religion " + religion.second->getName() + " has faith " + std::to_string(faith.first) + " which has no definition!");
+				// Broken or modded save. Drop the faith from this religion.
+				Log(LogLevel::Warning) << "Religion " << religion.second->getName() << " has faith " << faith.first << " which has no definition! Dropping it.";
 			}
 		}
 		religion.second->loadFaiths(replacementMap);

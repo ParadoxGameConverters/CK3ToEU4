@@ -1339,7 +1339,8 @@ void EU4::World::resolvePersonalUnions()
 
 		// religion
 		auto heathen = false;
-		if (!relevantHolders[holderTitle.first]->getFaith() ||
+		if (!relevantHolders[holderTitle.first]->getFaith() || !relevantHolders[holderTitle.first]->getFaith()->second ||
+			 !relevantHolders[holderTitle.first]->getFaith()->second->getReligion().second ||
 			 relevantHolders[holderTitle.first]->getFaith()->second->getReligion().second->getName() != "christianity_religion")
 			heathen = true;
 

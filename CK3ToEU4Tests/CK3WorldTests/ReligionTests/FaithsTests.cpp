@@ -4,6 +4,7 @@
 #include "../../CK3ToEU4/Source/CK3World/Religions/Religions.h"
 #include "../../CK3ToEU4/Source/CK3World/Titles/Titles.h"
 #include "gtest/gtest.h"
+#include <gmock/gmock-matchers.h>
 #include <sstream>
 
 TEST(CK3World_FaithsTests, FaithsDefaultToEmpty)
@@ -49,11 +50,11 @@ TEST(CK3World_FaithsTests, religionCanBeLinked)
 	ASSERT_EQ("buddhism_religion", f15->second->getReligion().second->getName());
 }
 
-TEST(CK3World_FaithsTests, linkingMissingReligionThrowsException)
+TEST(CK3World_FaithsTests, linkingMissingReligionWarnsAndLeavesReligionUnlinked)
 {
 	std::stringstream input;
 	input << "13={tag=\"old_bon\"\n religion = 1}\n";
-	input << "15={tag=\"theravada\"\n religion = 2}\n";
+	input << "15={tag=\"theravada\"\n religion = 2}\n"; // religion 2 does not exist
 	CK3::Faiths faiths(input);
 
 	std::stringstream input2;
@@ -61,5 +62,13 @@ TEST(CK3World_FaithsTests, linkingMissingReligionThrowsException)
 	const CK3::Religions religions(input2);
 	const CK3::Titles titles;
 
-	ASSERT_THROW(faiths.linkReligions(religions, titles), std::runtime_error);
+	std::stringstream log;
+	auto* const stdOutBuf = std::cout.rdbuf();
+	std::cout.rdbuf(log.rdbuf());
+	faiths.linkReligions(religions, titles);
+	std::cout.rdbuf(stdOutBuf);
+
+	EXPECT_EQ("bon_religion", faiths.getFaiths().find(13)->second->getReligion().second->getName());
+	EXPECT_FALSE(faiths.getFaiths().find(15)->second->getReligion().second);
+	EXPECT_THAT(log.str(), testing::HasSubstr("[WARNING] Faith theravada has religion 2 which has no definition!"));
 }

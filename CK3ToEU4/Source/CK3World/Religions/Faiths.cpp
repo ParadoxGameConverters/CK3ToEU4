@@ -41,8 +41,8 @@ void CK3::Faiths::linkReligions(const Religions& religions, const Titles& titles
 		}
 		else
 		{
-			throw std::runtime_error(
-				 "Faith " + faith.second->getName() + " has religion " + std::to_string(faith.second->getReligion().first) + " which has no definition!");
+			// Broken or modded save. The faith is still usable for mapping, it just has no parent religion.
+			Log(LogLevel::Warning) << "Faith " << faith.second->getName() << " has religion " << faith.second->getReligion().first << " which has no definition!";
 		}
 	}
 	Log(LogLevel::Info) << "<> " << counter << " faiths updated.";

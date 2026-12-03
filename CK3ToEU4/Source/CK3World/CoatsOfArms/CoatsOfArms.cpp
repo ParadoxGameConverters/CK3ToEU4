@@ -36,17 +36,23 @@ void CK3::CoatsOfArms::linkParents(const Titles& titles)
 		const auto& titleDataItr = titleData.find(coat.second->getParent()->first);
 		if (titleDataItr != titleData.end())
 		{
+			// Broken or modded saves can have these. A coat without a linked parent is still a usable coat.
 			if (!titleDataItr->second->getCoA())
-				throw std::runtime_error("CoA " + std::to_string(coat.first) + " has parent " + coat.second->getParent()->first + " which has no coat defined!");
-			if (!coats.count(titleDataItr->second->getCoA()->first))
-				throw std::runtime_error(
-					 "CoA " + std::to_string(coat.first) + " has parent " + coat.second->getParent()->first + " which has invalid coat defined!");
+			{
+				Log(LogLevel::Warning) << "CoA " << coat.first << " has parent " << coat.second->getParent()->first << " which has no coat defined!";
+				continue;
+			}
+			if (!coats.contains(titleDataItr->second->getCoA()->first))
+			{
+				Log(LogLevel::Warning) << "CoA " << coat.first << " has parent " << coat.second->getParent()->first << " which has invalid coat defined!";
+				continue;
+			}
 			coat.second->loadParent(std::make_pair(coat.second->getParent()->first, coats[titleDataItr->second->getCoA()->first]));
 			++counter;
 		}
 		else
 		{
-			throw std::runtime_error("CoA " + std::to_string(coat.first) + " has parent " + coat.second->getParent()->first + " which is undefined!");
+			Log(LogLevel::Warning) << "CoA " << coat.first << " has parent " << coat.second->getParent()->first << " which is undefined!";
 		}
 	}
 	Log(LogLevel::Info) << "<> " << counter << " coats updated.";

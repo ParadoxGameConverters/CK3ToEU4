@@ -2,6 +2,7 @@
 #include "../../CK3ToEU4/Source/CK3World/CoatsOfArms/CoatsOfArms.h"
 #include "../../CK3ToEU4/Source/CK3World/Titles/Titles.h"
 #include "gtest/gtest.h"
+#include <gmock/gmock-matchers.h>
 #include <sstream>
 
 TEST(CK3World_CoatsOfArmsTests, CoatsOfArmsDefaultToEmpty)
@@ -58,7 +59,7 @@ TEST(CK3World_CoatsOfArmsTests, parentsCanBeLinked)
 	ASSERT_EQ("smooth", c2->second->getParent()->second->getPattern());
 }
 
-TEST(CK3World_CoatsOfArmsTests, parentsLinkWithoutTitleThrowsException)
+TEST(CK3World_CoatsOfArmsTests, parentsLinkWithoutTitleWarnsAndLeavesParentUnlinked)
 {
 	std::stringstream input;
 	input << "13={key=\"c_county\"\n coat_of_arms_id = 1}\n";
@@ -67,16 +68,23 @@ TEST(CK3World_CoatsOfArmsTests, parentsLinkWithoutTitleThrowsException)
 
 	std::stringstream input2;
 	input2 << "1 = { pattern=\"smooth\"}\n";
-	input2 << "2 = { parent=\"c_county2\"}\n";
+	input2 << "2 = { parent=\"c_county2\"}\n"; // c_county2 is not a title
 	CK3::CoatsOfArms coats(input2);
 
-	ASSERT_THROW(coats.linkParents(titles), std::runtime_error);
+	std::stringstream log;
+	auto* const stdOutBuf = std::cout.rdbuf();
+	std::cout.rdbuf(log.rdbuf());
+	coats.linkParents(titles);
+	std::cout.rdbuf(stdOutBuf);
+
+	EXPECT_FALSE(coats.getCoats().find(2)->second->getParent()->second);
+	EXPECT_THAT(log.str(), testing::HasSubstr("[WARNING] CoA 2 has parent c_county2 which is undefined!"));
 }
 
-TEST(CK3World_CoatsOfArmsTests, parentsLinkWithoutCoAIDThrowsException)
+TEST(CK3World_CoatsOfArmsTests, parentsLinkWithoutCoAIDWarnsAndLeavesParentUnlinked)
 {
 	std::stringstream input;
-	input << "13={key=\"c_county\"\n}\n";
+	input << "13={key=\"c_county\"\n}\n"; // c_county has no coat
 	input << "15={key=\"d_duchy\"\n coat_of_arms_id = 2}\n";
 	const CK3::Titles titles(input);
 
@@ -85,20 +93,34 @@ TEST(CK3World_CoatsOfArmsTests, parentsLinkWithoutCoAIDThrowsException)
 	input2 << "2 = { parent=\"c_county\"}\n";
 	CK3::CoatsOfArms coats(input2);
 
-	ASSERT_THROW(coats.linkParents(titles), std::runtime_error);
+	std::stringstream log;
+	auto* const stdOutBuf = std::cout.rdbuf();
+	std::cout.rdbuf(log.rdbuf());
+	coats.linkParents(titles);
+	std::cout.rdbuf(stdOutBuf);
+
+	EXPECT_FALSE(coats.getCoats().find(2)->second->getParent()->second);
+	EXPECT_THAT(log.str(), testing::HasSubstr("[WARNING] CoA 2 has parent c_county which has no coat defined!"));
 }
 
-TEST(CK3World_CoatsOfArmsTests, parentsLinkWithInvalidCoAIDThrowsException)
+TEST(CK3World_CoatsOfArmsTests, parentsLinkWithInvalidCoAIDWarnsAndLeavesParentUnlinked)
 {
 	std::stringstream input;
-	input << "13={key=\"c_county\"\n coat_of_arms_id = 3}\n";
+	input << "13={key=\"c_county\"\n coat_of_arms_id = 3}\n"; // coat 3 does not exist
 	input << "15={key=\"d_duchy\"\n coat_of_arms_id = 2}\n";
 	const CK3::Titles titles(input);
 
 	std::stringstream input2;
 	input2 << "1 = { pattern=\"smooth\"}\n";
-	input2 << "2 = { parent=\"c_county2\"}\n";
+	input2 << "2 = { parent=\"c_county\"}\n";
 	CK3::CoatsOfArms coats(input2);
 
-	ASSERT_THROW(coats.linkParents(titles), std::runtime_error);
+	std::stringstream log;
+	auto* const stdOutBuf = std::cout.rdbuf();
+	std::cout.rdbuf(log.rdbuf());
+	coats.linkParents(titles);
+	std::cout.rdbuf(stdOutBuf);
+
+	EXPECT_FALSE(coats.getCoats().find(2)->second->getParent()->second);
+	EXPECT_THAT(log.str(), testing::HasSubstr("[WARNING] CoA 2 has parent c_county which has invalid coat defined!"));
 }
