@@ -18,6 +18,7 @@
 #include "Flags/Flags.h"
 #include "GameVersion.h"
 #include "Geography/CountyDetails.h"
+#include "Geography/Districts.h"
 #include "Geography/ProvinceHoldings.h"
 #include "ModLoader/ModLoader.h"
 #include "Parser.h"
@@ -96,6 +97,7 @@ class World: commonItems::parser
 	GameVersion CK3Version;
 	Titles titles;
 	ProvinceHoldings provinceHoldings;
+	Districts districts;
 	Characters characters;
 	Dynasties dynasties;
 	Houses houses;

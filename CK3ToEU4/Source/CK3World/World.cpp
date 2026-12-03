@@ -182,6 +182,16 @@ void CK3::World::registerKeys(const std::shared_ptr<Configuration>& theConfigura
 		provinceHoldings = ProvinceHoldings(theStream);
 		Log(LogLevel::Info) << "<> Loaded " << provinceHoldings.getProvinceHoldings().size() << " provinces.";
 	});
+	registerKeyword("districts", [this](const std::string& unused, std::istream& theStream) {
+		Log(LogLevel::Info) << "-> Loading districts.";
+		districts.loadDistricts(theStream);
+		Log(LogLevel::Info) << "<> Loaded " << districts.getDistrictCount() << " districts.";
+	});
+	registerKeyword("buildings", [this](const std::string& unused, std::istream& theStream) {
+		Log(LogLevel::Info) << "-> Loading buildings.";
+		districts.loadBuildings(theStream);
+		Log(LogLevel::Info) << "<> Loaded " << districts.getBuildingCount() << " buildings.";
+	});
 	registerKeyword("living", [this](std::istream& theStream) {
 		Log(LogLevel::Info) << "-> Loading potentially alive human beings.";
 		characters.loadCharacters(theStream);
@@ -436,6 +446,8 @@ void CK3::World::crosslinkDatabases()
 	dynasties.linkCoats(coats);
 	Log(LogLevel::Info) << "-> Loading Coats into Titles.";
 	titles.linkCoats(coats);
+	Log(LogLevel::Info) << "-> Loading Districts into Holdings.";
+	provinceHoldings.linkDistricts(districts);
 	Log(LogLevel::Info) << "-> Loading Holdings into Clay.";
 	landedTitles.linkProvinceHoldings(provinceHoldings);
 	Log(LogLevel::Info) << "-> Loading Counties into Clay.";

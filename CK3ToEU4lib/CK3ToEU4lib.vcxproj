@@ -27,6 +27,7 @@
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\Flags\Flags.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\Geography\CountyDetail.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\Geography\CountyDetails.cpp" />
+    <ClCompile Include="..\CK3ToEU4\Source\CK3World\Geography\Districts.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\Geography\ProvinceHolding.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\Geography\ProvinceHoldings.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\Religions\Faith.cpp" />
@@ -134,6 +135,7 @@
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\Flags\Flags.h" />
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\Geography\CountyDetail.h" />
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\Geography\CountyDetails.h" />
+    <ClInclude Include="..\CK3ToEU4\Source\CK3World\Geography\Districts.h" />
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\Geography\ProvinceHolding.h" />
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\Geography\ProvinceHoldings.h" />
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\Religions\Faith.h" />

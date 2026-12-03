@@ -183,6 +183,9 @@
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\Geography\CountyDetails.cpp">
       <Filter>CK3World\Geography</Filter>
     </ClCompile>
+    <ClCompile Include="..\CK3ToEU4\Source\CK3World\Geography\Districts.cpp">
+      <Filter>CK3World\Geography</Filter>
+    </ClCompile>
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\Geography\ProvinceHolding.cpp">
       <Filter>CK3World\Geography</Filter>
     </ClCompile>
@@ -498,6 +501,9 @@
       <Filter>CK3World\Geography</Filter>
     </ClInclude>
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\Geography\CountyDetails.h">
+      <Filter>CK3World\Geography</Filter>
+    </ClInclude>
+    <ClInclude Include="..\CK3ToEU4\Source\CK3World\Geography\Districts.h">
       <Filter>CK3World\Geography</Filter>
     </ClInclude>
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\Geography\ProvinceHolding.h">

@@ -18,6 +18,12 @@ void CK3::ProvinceHolding::registerKeys()
 		holdingType = holdingDetails.getHoldingType();
 		buildings = holdingDetails.getBuildings();
 		specialBuilding = holdingDetails.getSpecialBuilding();
+		districts = holdingDetails.getDistricts();
+	});
+	registerKeyword("districts", [this](const std::string& unused, std::istream& theStream) {
+		for (const auto districtID: commonItems::llongList(theStream).getLlongs())
+			if (districtID != 4294967295) // empty district slot
+				districts.emplace_back(districtID);
 	});
 	registerKeyword("type", [this](const std::string& unused, std::istream& theStream) {
 		holdingType = commonItems::singleString(theStream).getString();
@@ -37,6 +43,17 @@ void CK3::ProvinceHolding::registerKeys()
 		}
 	});
 	registerRegex(commonItems::catchallRegex, commonItems::ignoreItem);
+}
+
+void CK3::ProvinceHolding::addDistrictBuilding(const std::string& building)
+{
+	// Leveled buildings end with their level (castle_01, local_bailiffs_2). Unique ones (generic_university, saint_catherine) don't, and count like the
+	// old special building did.
+	const auto pos = building.find_last_of('_');
+	if (pos != std::string::npos && pos + 1 < building.size() && std::isdigit(static_cast<unsigned char>(building[pos + 1])))
+		buildings.insert(building);
+	else if (specialBuilding.empty())
+		specialBuilding = building;
 }
 
 int CK3::ProvinceHolding::countBuildings() const

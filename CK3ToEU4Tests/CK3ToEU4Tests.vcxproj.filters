@@ -213,6 +213,9 @@
     <ClCompile Include="CK3WorldTests\GeographyTests\ProvinceHoldingsTests.cpp">
       <Filter>Ck3WorldTests\GeographyTests</Filter>
     </ClCompile>
+    <ClCompile Include="CK3WorldTests\GeographyTests\DistrictsTests.cpp">
+      <Filter>Ck3WorldTests\GeographyTests</Filter>
+    </ClCompile>
     <ClCompile Include="CK3WorldTests\GeographyTests\ProvinceHoldingTests.cpp">
       <Filter>Ck3WorldTests\GeographyTests</Filter>
     </ClCompile>
