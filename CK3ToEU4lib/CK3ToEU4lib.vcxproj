@@ -10,6 +10,7 @@
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\Characters\Character.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\Characters\CharacterDomain.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\Characters\Characters.cpp" />
+    <ClCompile Include="..\CK3ToEU4\Source\CK3World\Characters\SubjectContracts.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\CoatsOfArms\CoatOfArms.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\CoatsOfArms\CoatsOfArms.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\CoatsOfArms\Emblem.cpp" />
@@ -119,6 +120,7 @@
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\Characters\Character.h" />
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\Characters\CharacterDomain.h" />
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\Characters\Characters.h" />
+    <ClInclude Include="..\CK3ToEU4\Source\CK3World\Characters\SubjectContracts.h" />
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\CoatsOfArms\CoatOfArms.h" />
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\CoatsOfArms\CoatsOfArms.h" />
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\CoatsOfArms\Emblem.h" />

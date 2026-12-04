@@ -202,6 +202,11 @@ void CK3::World::registerKeys(const std::shared_ptr<Configuration>& theConfigura
 		characters.loadCharacters(theStream);
 		Log(LogLevel::Info) << "<> Loaded " << characters.getCharacters().size() << " human remains.";
 	});
+	registerKeyword("vassal_contracts", [this](std::istream& theStream) {
+		Log(LogLevel::Info) << "-> Loading subject contracts.";
+		subjectContracts = SubjectContracts(theStream);
+		Log(LogLevel::Info) << "<> Loaded " << subjectContracts.getTributaries().size() << " tributary contracts.";
+	});
 	registerKeyword("dynasties", [this](const std::string& unused, std::istream& theStream) {
 		Log(LogLevel::Info) << "-> Loading dynasties.";
 		dynasties = Dynasties(theStream);
@@ -468,6 +473,8 @@ void CK3::World::crosslinkDatabases()
 	titles.relinkDeFactoVassals();
 	Log(LogLevel::Info) << "-> Loading Titles into Clay.";
 	landedTitles.linkTitles(titles);
+	Log(LogLevel::Info) << "-> Loading Tributaries into Characters.";
+	characters.importTributaries(subjectContracts);
 	Log(LogLevel::Info) << "-> Loading Characters into Characters.";
 	characters.linkCharacters();
 	Log(LogLevel::Info) << "-> Loading Clay into Titles.";

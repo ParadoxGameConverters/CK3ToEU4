@@ -156,6 +156,9 @@
     <ClCompile Include="CK3WorldTests\CharacterTests\CharactersTests.cpp">
       <Filter>Ck3WorldTests\CharacterTests</Filter>
     </ClCompile>
+    <ClCompile Include="CK3WorldTests\CharacterTests\SubjectContractsTests.cpp">
+      <Filter>Ck3WorldTests\CharacterTests</Filter>
+    </ClCompile>
     <ClCompile Include="CK3WorldTests\CharacterTests\CharacterTests.cpp">
       <Filter>Ck3WorldTests\CharacterTests</Filter>
     </ClCompile>

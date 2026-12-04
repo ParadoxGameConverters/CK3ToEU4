@@ -13,6 +13,7 @@ class Cultures;
 class Faiths;
 class Character;
 class Houses;
+class SubjectContracts;
 class Titles;
 class Characters: commonItems::parser
 {
@@ -26,6 +27,7 @@ class Characters: commonItems::parser
 	void linkFaiths(const Faiths& faiths);
 	void linkHouses(const Houses& houses);
 	void linkTitles(const Titles& titles);
+	void importTributaries(const SubjectContracts& subjectContracts);
 	void linkCharacters();
 	void linkTraits(const mappers::TraitScraper& traitScraper);
 

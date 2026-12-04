@@ -168,6 +168,9 @@
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\Characters\Characters.cpp">
       <Filter>CK3World\Characters</Filter>
     </ClCompile>
+    <ClCompile Include="..\CK3ToEU4\Source\CK3World\Characters\SubjectContracts.cpp">
+      <Filter>CK3World\Characters</Filter>
+    </ClCompile>
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\CoatsOfArms\CoatOfArms.cpp">
       <Filter>CK3World\CoatsOfArms</Filter>
     </ClCompile>
@@ -489,6 +492,9 @@
       <Filter>CK3World\Characters</Filter>
     </ClInclude>
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\Characters\Characters.h">
+      <Filter>CK3World\Characters</Filter>
+    </ClInclude>
+    <ClInclude Include="..\CK3ToEU4\Source\CK3World\Characters\SubjectContracts.h">
       <Filter>CK3World\Characters</Filter>
     </ClInclude>
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\CoatsOfArms\CoatOfArms.h">
