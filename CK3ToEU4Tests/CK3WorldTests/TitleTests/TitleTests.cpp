@@ -538,3 +538,17 @@ TEST(CK3World_TitleTests, cardinalTitlesAreRecognized)
 	ASSERT_FALSE(CK3::isCardinalTitle("d_et_salzburg"));
 	ASSERT_FALSE(CK3::isCardinalTitle("d_saxony"));
 }
+
+TEST(CK3World_TitleTests, brokenColorIsIgnored)
+{
+	std::stringstream input;
+	input << "key=\"k_grenada\"\n";
+	input << "color=0.00\n"; // "0.00 was not a cached color" crash from the forum
+	input << "landless=yes\n";
+
+	const CK3::Title theTitle(input, 1);
+
+	EXPECT_EQ("k_grenada", theTitle.getName());
+	EXPECT_FALSE(theTitle.getColor());
+	EXPECT_TRUE(theTitle.isLandless());
+}

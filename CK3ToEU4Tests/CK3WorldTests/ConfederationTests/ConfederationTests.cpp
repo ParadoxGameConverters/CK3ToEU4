@@ -44,3 +44,17 @@ TEST(CK3World_ConfederationTests, confederationPrimitivesCanBeLoaded)
 	EXPECT_EQ(20636, confederation.getCoat()->first);
 	EXPECT_FALSE(confederation.getCoat()->second);
 }
+
+TEST(CK3World_ConfederationTests, brokenColorIsIgnored)
+{
+	std::stringstream input;
+	input << "name=\"Polabian Confederation\"\n";
+	input << "color=0.00\n"; // "0.00 was not a cached color" crash from the forum
+	input << "coat_of_arms=20636\n";
+
+	const CK3::Confederation confederation(input, 42);
+
+	EXPECT_EQ("Polabian Confederation", confederation.getName());
+	EXPECT_FALSE(confederation.getColor());
+	EXPECT_EQ(20636, confederation.getCoat()->first);
+}

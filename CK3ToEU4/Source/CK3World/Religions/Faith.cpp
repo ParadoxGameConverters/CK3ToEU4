@@ -34,7 +34,14 @@ void CK3::Faith::registerKeys()
 		religion = std::make_pair(commonItems::singleLlong(theStream).getLlong(), nullptr);
 	});
 	registerKeyword("color", [this](const std::string& unused, std::istream& theStream) {
-		color = laFabricaDeColor.getColor(theStream);
+		try
+		{
+			color = laFabricaDeColor.getColor(theStream);
+		}
+		catch (std::exception& e)
+		{
+			Log(LogLevel::Warning) << "Faith " << ID << " has a broken color: " << e.what() << " - ignoring it.";
+		}
 	});
 	registerRegex(R"(template|faith_type|rite_type)", [this](const std::string& unused, std::istream& theStream) {
 		religionTemplate = commonItems::singleString(theStream).getString();
