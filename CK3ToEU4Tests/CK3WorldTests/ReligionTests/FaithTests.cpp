@@ -59,3 +59,17 @@ TEST(CK3World_FaithTests, faithPrimitivesCanBeLoaded)
 	ASSERT_EQ("catholic", faith.getTemplate());
 	ASSERT_FALSE(faith.getReformedFlag());
 }
+
+TEST(CK3World_FaithTests, brokenColorIsIgnored)
+{
+	std::stringstream input;
+	input << "tag=\"akom_pagan\"\n";
+	input << "color=0.00\n"; // "0.00 was not a cached color" crash from the forum
+	input << "religion = 7\n";
+
+	const CK3::Faith faith(input, 42);
+
+	EXPECT_EQ("akom_pagan", faith.getName());
+	EXPECT_FALSE(faith.getColor());
+	EXPECT_EQ(7, faith.getReligion().first);
+}

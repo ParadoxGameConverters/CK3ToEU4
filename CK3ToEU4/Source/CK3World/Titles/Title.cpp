@@ -148,7 +148,14 @@ void CK3::Title::registerKeys()
 		landless = commonItems::singleString(theStream).getString() == "yes";
 	});
 	registerKeyword("color", [this](const std::string& unused, std::istream& theStream) {
-		color = laFabricaDeColor.getColor(theStream);
+		try
+		{
+			color = laFabricaDeColor.getColor(theStream);
+		}
+		catch (std::exception& e)
+		{
+			Log(LogLevel::Warning) << "Title " << ID << " has a broken color: " << e.what() << " - ignoring it.";
+		}
 	});
 	registerKeyword("history", [this](const std::string& unused, std::istream& theStream) {
 		previousHolders = Title(theStream, 0).getPreviousHolders();
