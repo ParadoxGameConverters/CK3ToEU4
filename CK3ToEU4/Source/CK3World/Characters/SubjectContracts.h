@@ -14,6 +14,7 @@ class SubjectContracts: commonItems::parser
 
   private:
 	void registerKeys();
+	void parseContract(std::istream& theStream);
 	parser databaseParser;
 	parser contractParser;
 

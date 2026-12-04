@@ -16,6 +16,14 @@ CK3::SubjectContracts::SubjectContracts(std::istream& theStream)
 	contractParser.clearRegisteredKeywords();
 }
 
+void CK3::SubjectContracts::parseContract(std::istream& theStream)
+{
+	vassal = 0;
+	liege = 0;
+	contractGroup.clear();
+	contractParser.parseStream(theStream);
+}
+
 void CK3::SubjectContracts::registerKeys()
 {
 	contractParser.registerKeyword("vassal", [this](std::istream& theStream) {
@@ -33,11 +41,8 @@ void CK3::SubjectContracts::registerKeys()
 		const auto questionableItem = commonItems::stringOfItem(theStream).getString();
 		if (questionableItem.find('{') == std::string::npos)
 			return; // 123=none
-		vassal = 0;
-		liege = 0;
-		contractGroup.clear();
 		auto tempStream = std::stringstream(questionableItem);
-		contractParser.parseStream(tempStream);
+		parseContract(tempStream);
 		if (!contractGroup.starts_with("tributary"))
 			return;
 		if (vassal <= 0 || liege <= 0 || vassal == liege)
