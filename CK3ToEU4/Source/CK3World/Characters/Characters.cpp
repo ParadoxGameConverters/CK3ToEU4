@@ -11,6 +11,7 @@
 #include "CommonRegexes.h"
 #include "Log.h"
 #include "ParserHelpers.h"
+#include "SubjectContracts.h"
 
 void CK3::Characters::loadCharacters(std::istream& theStream)
 {
@@ -185,6 +186,24 @@ void CK3::Characters::linkTitles(const Titles& titles)
 		character.second->loadClaims(replacementClaims);
 	}
 	Log(LogLevel::Info) << "<> " << capitalCounter << " capitals, " << titleCounter << " titles and " << claimCounter << " claims updated.";
+}
+
+void CK3::Characters::importTributaries(const SubjectContracts& subjectContracts)
+{
+	auto counter = 0;
+
+	for (const auto& [tributaryID, suzerainID]: subjectContracts.getTributaries())
+	{
+		const auto& charItr = characters.find(tributaryID);
+		if (charItr == characters.end())
+		{
+			Log(LogLevel::Debug) << "Tributary " << tributaryID << " of " << suzerainID << " has no character definition, skipping.";
+			continue;
+		}
+		charItr->second->loadSuzerain(std::make_pair(suzerainID, nullptr));
+		++counter;
+	}
+	Log(LogLevel::Info) << "<> " << counter << " tributaries imported.";
 }
 
 void CK3::Characters::linkCharacters()

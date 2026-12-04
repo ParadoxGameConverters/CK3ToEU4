@@ -8,6 +8,7 @@
 #include "../Mappers/TraitScraper/TraitScraper.h"
 #include "../Mappers/VassalSplitoffMapper/VassalSplitoffMapper.h"
 #include "Characters/Characters.h"
+#include "Characters/SubjectContracts.h"
 #include "CoatsOfArms/CoatsOfArms.h"
 #include "Confederations/Confederations.h"
 #include "ConverterVersion.h"
@@ -99,6 +100,7 @@ class World: commonItems::parser
 	ProvinceHoldings provinceHoldings;
 	Districts districts;
 	Characters characters;
+	SubjectContracts subjectContracts;
 	Dynasties dynasties;
 	Houses houses;
 	Religions religions;

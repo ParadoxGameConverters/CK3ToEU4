@@ -58,7 +58,6 @@ void CK3::Character::registerKeys()
 		prestige = tempBlock.getPrestige();
 		gold = tempBlock.getGold();
 		claims = tempBlock.getClaims();
-		suzerain = tempBlock.getSuzerain();
 	});
 	registerKeyword("piety", [this](const std::string& unused, std::istream& theStream) {
 		const auto tempBlock = Character(theStream, charID);
@@ -70,9 +69,6 @@ void CK3::Character::registerKeys()
 	});
 	registerKeyword("accumulated", [this](const std::string& unused, std::istream& theStream) {
 		accumulated = commonItems::singleDouble(theStream).getDouble();
-	});
-	registerKeyword("obedience_target", [this](const std::string& unused, std::istream& theStream) {
-		suzerain = std::make_pair(commonItems::singleLlong(theStream).getLlong(), nullptr);
 	});
 	registerKeyword("gold", [this](const std::string& unused, std::istream& theStream) {
 		goldParser.parseStream(theStream);
