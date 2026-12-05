@@ -150,11 +150,24 @@ extern "C"
 	 * Returns a pointer to data that can decode a save's metadata. If a save does
 	 * not have easily extractable metadata, then a null pointer is returned.
 	 *
+	 * Free the returned pointer with `rakaly_free_meta`.
+	 *
 	 * # Safety
 	 *
 	 * - Must pass in a valid pointer to a `PdsFile`
+	 * - The save data is assumed to exist for the duration while the result of
+	 *   this function lives
 	 */
 	struct PdsMeta* rakaly_file_meta(const struct PdsFile* ptr);
+
+	/**
+	 * Destroys a `PdsMeta`
+	 *
+	 * # Safety
+	 *
+	 * Must pass in a valid pointer to a `PdsMeta`
+	 */
+	void rakaly_free_meta(struct PdsMeta* res);
 
 	/**
 	 * Return the result of converting the metadata of a save to plaintext
@@ -352,6 +365,7 @@ class GameFile
 		}
 
 		MeltedBufferResult* melt_result = rakaly_file_meta_melt(meta);
+		rakaly_free_meta(meta);
 		unwrapError(rakaly_melt_error(melt_result));
 		return std::make_optional(rakaly_melt_value(melt_result));
 	}
