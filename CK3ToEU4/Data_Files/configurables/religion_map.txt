@@ -15,7 +15,7 @@ link = { eu4 = iberian_pagan ck3 = basque_pagan  } #Temp
 link = { eu4 = bon_reformed ck3 = bon ck3 = bon_faith }
 link = { eu4 = bon ck3 = old_bon }
 # Buddhism
-link = { eu4 = buddhism ck3 = theravada ck3 = ari ck3 = pundarika ck3 = dhyana ck3 = maitreya ck3 = vinaya ck3 = theravada_faith ck3 = maitreya_faith }
+link = { eu4 = buddhism ck3 = theravada ck3 = ari ck3 = pundarika ck3 = dhyana ck3 = maitreya ck3 = vinaya ck3 = theravada_faith ck3 = maitreya_faith ck3 = vatsiputriya }
 link = { eu4 = mahayana ck3 = mahayana ck3 = sukhavati ck3 = avatamsaka ck3 = yogacara ck3 = mahayana_faith }
 link = { eu4 = vajrayana ck3 = vajrayana ck3 = lamaism ck3 = mantrayana ck3 = acharya ck3 = vajrayana_faith }
 # Christianity
@@ -189,7 +189,7 @@ link = { eu4 = shamanism ck3 = guanche_pagan }
 link = { eu4 = shamanism ck3 = tuareg_pagan }
 link = { eu4 = shamanism ck3 = amazigh_pagan }
 link = { eu4 = shamanism ck3 = malagasy_pagan }
-link = { eu4 = shamanism ck3 = welayta_pagan ck3 = south_omotic_pagan ck3 = sidama_pagan ck3 = damot_pagan ck3 = fandaanano ck3 = dinka_pagan ck3 = nuba_pagan ck3 = turkana_pagan }
+link = { eu4 = shamanism ck3 = welayta_pagan ck3 = south_omotic_pagan ck3 = sidama_pagan ck3 = damot_pagan ck3 = fandaanano ck3 = dinka_pagan ck3 = nuba_pagan ck3 = turkana_pagan ck3 = meroitic_pagan }
 link = { eu4 = shamanism ck3 = shona_pagan ck3 = nguni_pagan ck3 = sotho_pagan ck3 = tsonga_pagan ck3 = daju_pagan ck3 = fur_pagan }											   
 link = { eu4 = shamanism ck3 = odinala_pagan }
 link = { eu4 = harranism ck3 = harranian_pagan }
@@ -216,6 +216,7 @@ link = { eu4 = animism ck3 = yzng }
 link = { eu4 = animism ck3 = bugaism }
 link = { eu4 = animism ck3 = abkaism }
 link = { eu4 = animism ck3 = nguillatun }
+link = { eu4 = animism ck3 = karen_pagan }
 link = { eu4 = animism ck3 = moism ck3 = satsana_phi ck3 = semang_pagan ck3 = senoi_pagan ck3 = bahnar_pagan ck3 = viet_pagan ck3 = samre_pagan }
 link = { eu4 = animism ck3 = muism ck3 = mu }
 link = { eu4 = mardukism ck3 = shamsi_pagan }
