@@ -35,25 +35,25 @@ void Configuration::registerKeys()
 {
 	registerKeyword("SaveGame", [this](const std::string& unused, std::istream& theStream) {
 		const commonItems::singleString path(theStream);
-		SaveGamePath = path.getString();
-		Log(LogLevel::Info) << "Save Game set to: " << SaveGamePath.string();
+		SaveGamePath = std::filesystem::u8path(path.getString());
+		Log(LogLevel::Info) << "Save Game set to: " << path.getString();
 	});
 	registerKeyword("CK3directory", [this](const std::string& unused, std::istream& theStream) {
 		const commonItems::singleString path(theStream);
-		CK3Path = path.getString();
+		CK3Path = std::filesystem::u8path(path.getString());
 	});
 	registerKeyword("EU4directory", [this](const std::string& unused, std::istream& theStream) {
 		const commonItems::singleString path(theStream);
-		EU4Path = path.getString();
+		EU4Path = std::filesystem::u8path(path.getString());
 	});
 	registerKeyword("CK3DocDirectory", [this](const std::string& unused, std::istream& theStream) {
 		const commonItems::singleString path(theStream);
-		CK3DocPath = path.getString();
+		CK3DocPath = std::filesystem::u8path(path.getString());
 	});
 	registerKeyword("output_name", [this](const std::string& unused, std::istream& theStream) {
 		const commonItems::singleString nameStr(theStream);
-		outputName = nameStr.getString();
-		Log(LogLevel::Info) << "Output name set to: " << outputName.string();
+		outputName = std::filesystem::u8path(nameStr.getString());
+		Log(LogLevel::Info) << "Output name set to: " << nameStr.getString();
 	});
 	registerKeyword("start_date", [this](const std::string& unused, std::istream& theStream) {
 		const commonItems::singleString startDateString(theStream);
@@ -169,7 +169,8 @@ void Configuration::setOutputName()
 	{
 		outputName = SaveGamePath.filename();
 	}
-	auto outputNameString = outputName.stem().string();
+	const auto& u8Name = outputName.stem().u8string();
+	auto outputNameString = std::string(u8Name.begin(), u8Name.end());
 	outputNameString = replaceCharacter(outputNameString, '-');
 	outputNameString = replaceCharacter(outputNameString, ' ');
 
