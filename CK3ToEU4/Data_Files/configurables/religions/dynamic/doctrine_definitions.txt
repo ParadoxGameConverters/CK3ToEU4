@@ -1433,6 +1433,16 @@ special_doctrine_is_west_iranian_faith = {
 		tolerance_heretic = 1
 	}
 }
+tenet_rice_personalism  = {
+	country = {
+		tolerance_heretic = 1
+	}
+}
+tenet_rice_osiris_myth  = {
+	country = {
+		tolerance_heretic = 1
+	}
+}
 ######### 1.11
 doctrine_zoroastrian_branches = {
 	country = {

@@ -832,7 +832,7 @@ link = { eu4 = scordiscian ck3 = noric ck3 = celtic_pannonian tech = eastern gfx
 ## Italic
 link = { eu4 = nuragic ck3 = nuragic tech = western gfx = inuitgfx }
 link = { eu4 = etrurian ck3 = etruscan tech = western gfx = westerngfx }
-link = { eu4 = rhaetian ck3 = rhaetian ck3 = raetic tech = western gfx = westerngfx }
+link = { eu4 = rhaetian ck3 = rhaetian ck3 = raetic ck3 = rhaetic_ce tech = western gfx = westerngfx }
 link = { eu4 = lemnian ck3 = lemnian tech = western gfx = westerngfx }
 ## Balkans
 link = { eu4 = thracian ck3 = thracian tech = eastern gfx = easterngfx }
@@ -1085,6 +1085,8 @@ link = { eu4 = kyushuan ck3 = ryukyu ck3 = kyushu ck3 = hayato tech = chinese gf
 link = { eu4 = japanese ck3 = oshu tech = chinese gfx = asiangfx }
 link = { eu4 = katuic ck3 = kuy ck3 = dega tech = chinese gfx = asiangfx }
 link = { eu4 = khmer ck3 = chong tech = chinese gfx = asiangfx }
+link = { eu4 = khmer ck3 = lawa tech = chinese gfx = asiangfx }
+link = { eu4 = khmer ck3 = waic tech = chinese gfx = asiangfx }
 link = { eu4 = korean ck3 = goguryeo ck3 = jeju tech = chinese gfx = asiangfx }
 link = { eu4 = kam_sui ck3 = kam tech = chinese gfx = asiangfx }
 link = { eu4 = hlai ck3 = hlai tech = chinese gfx = asiangfx }
@@ -1192,6 +1194,7 @@ link = { eu4 = bai ck3 = caijia tech = chinese gfx = asiangfx } # https://en.wik
 link = { eu4 = khmer ck3 = bnam tech = chinese gfx = asiangfx } # MS Copilot: "Given that the modded CK3 culture Bnam has Mon-Khmer heritage and Malay language, it would be best mapped to the Khmer culture in EU4. The Khmer culture is part of the Mon-Khmer group and aligns well with the heritage aspect."
 link = { eu4 = khmer ck3 = bruso ck3 = katang tech = chinese gfx = asiangfx } # The CK3 cultures have Katuic language and heritage. More info on Katuic: http://sealang.net/mk/katuic.htm
 link = { eu4 = khmer ck3 = sambor tech = chinese gfx = asiangfx } # Mon-Khmer heritage, Khmer language
+link = { eu4 = khmer ck3 = samre tech = chinese gfx = asiangfx } # Mon-Khmer heritage, Khmer language
 
 #BA to I:R
 #Pre-Greek
