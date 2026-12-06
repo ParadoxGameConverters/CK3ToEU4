@@ -70,6 +70,15 @@ TEST(CK3ToEU4_ConfigurationTests, SaveGamePathCanBeSet)
 	ASSERT_EQ(testConfiguration.getSaveGamePath(), "C:/CK3Path/save games/autosave.ck3");
 }
 
+TEST(CK3ToEU4_ConfigurationTests, SaveGamePathWithCyrillicIsReadAsUTF8)
+{
+	std::stringstream input;
+	input << "SaveGame = \"C:/Users/\xD0\xA4\xD1\x91\xD0\xB4\xD0\xBE\xD1\x80/save games/autosave.ck3\""; // Фёдор
+	const Configuration testConfiguration(input);
+
+	ASSERT_EQ(testConfiguration.getSaveGamePath(), std::filesystem::path(u8"C:/Users/\u0424\u0451\u0434\u043E\u0440/save games/autosave.ck3"));
+}
+
 TEST(CK3ToEU4_ConfigurationTests, OutputNameDefaultsToSaveGameWithNoOutputName)
 {
 	std::stringstream input;
