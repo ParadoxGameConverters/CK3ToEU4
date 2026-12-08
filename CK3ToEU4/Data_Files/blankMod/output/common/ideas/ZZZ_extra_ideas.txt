@@ -6,6 +6,7 @@ ENG_ideas = {
 		OR = {
 			tag = ENG
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_ports = 5
 				num_of_cities = 10
 				OR = {
@@ -27,6 +28,7 @@ SWE_ideas = {
 		OR = {
 			tag= SWE
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				OR = {
 					government_rank = 2
@@ -44,6 +46,7 @@ RUS_ideas = {
 		OR = {
 			tag = RUS
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				OR = {
 					government_rank = 2
@@ -61,6 +64,7 @@ SPA_ideas = {
 		OR = {
 			tag = SPA
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_ports = 5
 				num_of_cities = 10
 				OR = {
@@ -79,6 +83,7 @@ NED_ideas = {
 		OR = {
 			tag = NED
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_ports = 5
 				num_of_cities = 10
 				OR = {
@@ -97,6 +102,7 @@ DAN_ideas = {
 		OR = {
 			tag = DAN
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_ports = 5
 				num_of_cities = 10
 				OR = {
@@ -114,6 +120,7 @@ FRA_ideas = {
 		OR = {
 			tag = FRA
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_ports = 5
 				num_of_cities = 15
 				is_subject = no
@@ -139,6 +146,7 @@ PRU_ideas = {
 		OR = {
 			tag = PRU
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				culture_group = germanic
 				is_subject = no
 				MIL = 5
@@ -155,6 +163,7 @@ POR_ideas = {
 		OR = {
 			tag = POR
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_ports = 5
 				num_of_cities = 10
 				is_subject = no
@@ -173,6 +182,7 @@ POL_ideas = {
 		OR = {
 			tag = POL
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -198,6 +208,7 @@ PER_ideas = {
 		OR = {
 			tag = PER
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -227,6 +238,7 @@ SCO_Ideas = {
 		OR = {
 			tag = SCO
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_ports = 5
 				num_of_cities = 10
 				is_subject = no
@@ -245,6 +257,7 @@ HUN_ideas = {
 		OR = {
 			tag = HUN
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -263,6 +276,7 @@ ARA_ideas = {
 		OR = {
 			tag = ARA
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_ports = 5
 				num_of_cities = 10
 				is_subject = no
@@ -315,6 +329,7 @@ NOR_ideas = {
 		OR = {
 			tag = NOR
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_ports = 5
 				num_of_cities = 10
 				is_subject = no
@@ -339,6 +354,7 @@ BOH_ideas = {
 		OR = {
 			tag = BOH
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -353,14 +369,20 @@ BOH_ideas = {
 
 ITA_ideas = {
 	trigger = {
-		num_of_ports = 5
-		num_of_cities = 10
-		is_subject = no
 		OR = {
-			government_rank = 2
-			government_rank = 3
+			tag = ITA
+			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
+				num_of_ports = 5
+				num_of_cities = 10
+				is_subject = no
+				OR = {
+					government_rank = 2
+					government_rank = 3
+				}
+				primary_culture = italian
+			}
 		}
-		primary_culture = italian
 	}
 }
 
@@ -381,6 +403,7 @@ ETH_ideas = {
 		OR = {
 			tag = ETH
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_ports = 5
 				num_of_cities = 10
 				is_subject = no
@@ -411,6 +434,7 @@ LIT_ideas = {
 		OR = {
 			tag = LIT
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -427,7 +451,10 @@ MAM_ideas = {
 	trigger = {
 		OR = {
 			tag = MAM
-			dynasty = mamluk
+			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
+				dynasty = mamluk
+			}
 		}
 		religion_group = muslim
 	}
@@ -443,7 +470,10 @@ TUR_ideas = {
 	trigger = {
 		OR = {
 			tag = TUR
-			dynasty = "Ottoman"
+			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
+				dynasty = "Ottoman"
+			}
 		}
 		religion_group = muslim
 	}
@@ -470,6 +500,7 @@ SER_ideas = {
 		OR = {
 			tag = SER
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -488,6 +519,7 @@ ORI_ideas = {
 		OR = {
 			tag = ORI
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -506,6 +538,7 @@ PUN_ideas = {
 		OR = {
 			tag = PUN
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -523,6 +556,7 @@ CAS_ideas = {
 		OR = {
 			tag = CAS
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				NOT = { tag = ARA }
 				primary_culture = castillian
 			}
@@ -552,6 +586,7 @@ ASS_ideas = {
 		OR = {
 			tag = ASS
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -588,7 +623,13 @@ SON_ideas = {
 
 BRI_ideas = {
 	trigger = {
-		primary_culture = breton
+		OR = {
+			tag = BRI
+			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
+				primary_culture = breton
+			}
+		}
 	}
 }
 
@@ -612,6 +653,7 @@ MAL_ideas = {
 		OR = {
 			tag = MAL
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -644,6 +686,7 @@ GEO_ideas = {
 		OR = {
 			tag = GEO
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -662,6 +705,7 @@ AFG_ideas = {
 		OR = {
 			tag = AFG
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -687,6 +731,7 @@ CRO_ideas = {
 		OR = {
 			tag = CRO
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -712,6 +757,7 @@ NAV_ideas = {
 		OR = {
 			tag = NAV
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_ports = 5
 				is_subject = no
 				OR = {
@@ -812,6 +858,7 @@ FIN_ideas = {
 		OR = {
 			tag = FIN
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -851,6 +898,7 @@ BUL_ideas = {
 		OR = {
 			tag = BUL
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -880,6 +928,7 @@ POM_ideas = {
 		OR = {
 			tag = POM
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -897,6 +946,7 @@ ARM_ideas = {
 		OR = {
 			tag = ARM
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -913,8 +963,9 @@ ARM_ideas = {
 WLS_ideas = {
 	trigger = {
 		OR = {
-			tag = SPA
+			tag = WLS
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -949,7 +1000,10 @@ TRA_ideas = {
 	trigger = {
 		OR = {
 			tag = TRA
-			primary_culture = transylvanian
+			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
+				primary_culture = transylvanian
+			}
 		}
 	}
 }
@@ -959,6 +1013,7 @@ RMN_ideas = {
 		OR = {
 			tag = RMN
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_cities = 15
 				is_subject = no
 				OR = {
@@ -1030,6 +1085,7 @@ CAT_ideas = {
 		OR = {
 			tag = CAT
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				num_of_ports = 5
 				num_of_cities = 10
 				is_subject = no
