@@ -37,6 +37,7 @@ TIB_ideas = {
 		OR = {
 			tag = TIB
 			AND = {
+				NOT = { converter_has_own_national_ideas = yes }
 				primary_culture = tibetan
 				OR = {
 					religion = vajrayana
