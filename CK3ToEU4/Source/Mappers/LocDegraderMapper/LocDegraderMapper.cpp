@@ -32,10 +32,16 @@ void mappers::LocDegraderMapper::registerKeys()
 
 std::string mappers::LocDegraderMapper::degradeString(const std::string& inputString) const
 {
+	// Plain find/replace. Keys are literal characters, and building a regex for every key on every call was painfully slow.
 	std::string toReturn = inputString;
 	for (const auto& [utf8, win1252]: replacements)
 	{
-		toReturn = std::regex_replace(toReturn, std::regex(utf8), win1252);
+		auto pos = toReturn.find(utf8);
+		while (pos != std::string::npos)
+		{
+			toReturn.replace(pos, utf8.size(), win1252);
+			pos = toReturn.find(utf8, pos + win1252.size());
+		}
 	}
 	return toReturn;
 }

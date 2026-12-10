@@ -37,3 +37,22 @@ TEST(Mappers_LocDegraderMapperTests, utf8CharactersAreDegraded)
 
 	EXPECT_EQ("Plock", mapper.degradeString("Płock"));
 }
+
+TEST(Mappers_LocDegraderMapperTests, replacementsAreNotRescanned)
+{
+	std::stringstream input;
+	input << R"(link = { utf8 = "a" win1252= "aa" })";
+	const mappers::LocDegraderMapper mapper(input);
+
+	EXPECT_EQ("aabaa", mapper.degradeString("aba"));
+}
+
+TEST(Mappers_LocDegraderMapperTests, multibyteCharactersNextToAsciiAreDegraded)
+{
+	std::stringstream input;
+	input << R"(link = { utf8 = "ễ" win1252= "ê" })";
+	input << R"(link = { utf8 = "ầ" win1252= "â" })";
+	const mappers::LocDegraderMapper mapper(input);
+
+	EXPECT_EQ("Nguyên Trân", mapper.degradeString("Nguyễn Trần"));
+}
