@@ -24,6 +24,7 @@ class CultureMapper;
 class ColorScraper;
 class ProvinceMapper;
 class RulerPersonalitiesMapper;
+class LocDegraderMapper;
 } // namespace mappers
 
 namespace EU4
@@ -67,6 +68,7 @@ class Country
 	void initializeAdvisers(const mappers::LocalizationMapper& localizationMapper,
 		 const mappers::ReligionMapper& religionMapper,
 		 const mappers::CultureMapper& cultureMapper);
+	void degradeCharacterNames(const mappers::LocDegraderMapper& locDegrader);
 	void annexCountry(const std::pair<std::string, std::shared_ptr<Country>>& theCountry);
 	void subsumeCountry(const std::shared_ptr<Country>& theCountry);
 	void clearProvinces() { provinces.clear(); }

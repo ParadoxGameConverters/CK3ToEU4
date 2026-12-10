@@ -212,6 +212,9 @@ EU4::World::World(const CK3::World& sourceWorld, const Configuration& theConfigu
 	// Filtering dead relationships
 	diplomacy.filterDeadRelationships(countries);
 
+	// Reducing character names to what eu4 can display
+	degradeCharacterNames();
+
 	Log(LogLevel::Info) << "-- Crafting Flags";
 	flagFoundry.loadImageFolders(theConfiguration, sourceWorld.getMods());
 	flagFoundry.generateFlags(countries, theConfiguration, religionMapper.getGeneratedReligions(), sourceWorld.getMods());
@@ -1254,6 +1257,13 @@ void EU4::World::importAdvisers()
 		counter += static_cast<int>(country.second->getAdvisers().size());
 	}
 	Log(LogLevel::Info) << "<> Imported " << counter << " advisers.";
+}
+
+void EU4::World::degradeCharacterNames()
+{
+	Log(LogLevel::Info) << "-> Reducing Character Names";
+	for (const auto& country: countries)
+		country.second->degradeCharacterNames(locDegrader);
 }
 
 void EU4::World::resolvePersonalUnions()

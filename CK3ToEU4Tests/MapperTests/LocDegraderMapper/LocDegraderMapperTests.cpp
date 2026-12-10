@@ -28,3 +28,12 @@ TEST(Mappers_LocDegraderMapperTests, multipleMatchesAreReplaced)
 
 	EXPECT_EQ("bbddefghbbddefgh", mapper.degradeString("abcdefghabcdefgh"));
 }
+
+TEST(Mappers_LocDegraderMapperTests, utf8CharactersAreDegraded)
+{
+	std::stringstream input;
+	input << R"(link = { utf8 = "ł" win1252= "l" })";
+	const mappers::LocDegraderMapper mapper(input);
+
+	EXPECT_EQ("Plock", mapper.degradeString("Płock"));
+}
