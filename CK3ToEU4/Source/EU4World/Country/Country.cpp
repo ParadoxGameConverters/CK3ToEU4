@@ -13,6 +13,7 @@
 #include "../../Mappers/CultureDefinitionsMapper/CultureGroupDefinition.h"
 #include "../../Mappers/CultureMapper/CultureMapper.h"
 #include "../../Mappers/GovernmentsMapper/GovernmentsMapper.h"
+#include "../../Mappers/LocDegraderMapper/LocDegraderMapper.h"
 #include "../../Mappers/ProvinceMapper/ProvinceMapper.h"
 #include "../../Mappers/ReligionMapper/ReligionMapper.h"
 #include "../../Mappers/RulerPersonalitiesMapper/RulerPersonalitiesMapper.h"
@@ -1926,4 +1927,26 @@ void EU4::Country::renameAndRemask(const CK3::Confederation& confederation)
 	// And copy over CoA.
 	if (confederation.getCoat())
 		confederationCoA = confederation.getCoat();
+}
+
+void EU4::Country::degradeCharacterNames(const mappers::LocDegraderMapper& locDegrader)
+{
+	// Names that are not in win1252 would otherwise be squished to 0s on output, so we reduce them same as we do for localizations.
+	// Only ck3 imports carry ck3 names, vanilla ones are fine as they are, and degrading is slow.
+	if (!title)
+		return;
+
+	for (auto* character: {&details.monarch, &details.queen, &details.heir})
+	{
+		character->name = locDegrader.degradeString(character->name);
+		character->monarchName = locDegrader.degradeString(character->monarchName);
+		character->dynasty = locDegrader.degradeString(character->dynasty);
+	}
+	for (auto& adviser: details.advisers)
+		adviser.name = locDegrader.degradeString(adviser.name);
+
+	std::map<std::string, std::pair<int, int>> degradedNames;
+	for (const auto& [name, block]: details.monarchNames)
+		degradedNames.emplace(locDegrader.degradeString(name), block);
+	details.monarchNames = degradedNames;
 }

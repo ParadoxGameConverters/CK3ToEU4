@@ -69,6 +69,7 @@ class World
 	void assignAllCountryReforms();
 	void generateNationalIdeasFromDynamicCultures(const CK3::Cultures& cultures);
 	void importAdvisers();
+	void degradeCharacterNames();
 	void resolvePersonalUnions();
 	void distributeHRESubtitles(const Configuration& theConfiguration);
 	void markHRETag(const Configuration& theConfiguration,
