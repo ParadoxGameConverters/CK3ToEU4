@@ -652,3 +652,34 @@ TEST(EU4World_FlagCrafterTests, rotatedEmblemsWithUnevenScaleAreSheared)
 	EXPECT_EQ(pixelAt(flag, 64, 64 - 32), (std::array<int, 3>{200, 0, 0}));
 	EXPECT_EQ(pixelAt(flag, 64 + 30, 64 + 20), (std::array<int, 3>{200, 0, 0})); // diamond, not a rectangle
 }
+
+TEST(EU4World_FlagCrafterTests, emblemsHangingOffTheTopLeftEdgeAreDrawnInPart)
+{
+	const auto warehouse = std::make_shared<EU4::Warehouse>();
+	warehouse->loadImageFolders({"FlagFoundry"});
+	EU4::FlagCrafter flagCrafter;
+	flagCrafter.loadWarehouse(warehouse);
+
+	// A 64x64 square centered on the top left corner shows only its lower right quarter.
+	std::stringstream input;
+	input << "pattern = pattern_solid.dds\n";
+	input << "color1 = { 200 0 0 }\n";
+	input << "colored_emblem = {\n";
+	input << "texture = texture_solid2.dds\n";
+	input << "color1 = { 0 200 0 }\n";
+	input << "instance = { position = { 0.0 0.0 } scale = { 0.5 0.5 } }\n";
+	input << "}\n";
+	input << "sub = {\n";
+	input << "instance = { offset = { -0.25 0.75 } scale = { 0.5 0.5 } }\n";
+	input << "pattern = pattern_solid.dds\n";
+	input << "color1 = { 0 0 200 }\n";
+	input << "}\n";
+	const CK3::CoatOfArms coa(input, 79);
+
+	const auto flag = flagCrafter.craftFlagFromCoA(coa);
+
+	EXPECT_GT(pixelAt(flag, 10, 10)[1], 190);									  // emblem's quarter
+	EXPECT_EQ(pixelAt(flag, 40, 40), (std::array<int, 3>{200, 0, 0}));  // pattern
+	EXPECT_EQ(pixelAt(flag, 10, 110), (std::array<int, 3>{0, 0, 200})); // sub's right half
+	EXPECT_EQ(pixelAt(flag, 40, 110), (std::array<int, 3>{200, 0, 0})); // pattern
+}

@@ -203,9 +203,9 @@ std::pair<Magick::Image, Magick::Image> EU4::FlagCrafter::imposeEmblemInstanceOn
 			return imagePair;
 		}
 		const auto targetX =
-			 static_cast<size_t>(instance.getPosition()[0] * static_cast<double>(width) - static_cast<double>(workingEmblem.size().width()) / 2.0);
+			 static_cast<ssize_t>(instance.getPosition()[0] * static_cast<double>(width) - static_cast<double>(workingEmblem.size().width()) / 2.0);
 		const auto targetY =
-			 static_cast<size_t>(instance.getPosition()[1] * static_cast<double>(height) - static_cast<double>(workingEmblem.size().height()) / 2.0);
+			 static_cast<ssize_t>(instance.getPosition()[1] * static_cast<double>(height) - static_cast<double>(workingEmblem.size().height()) / 2.0);
 
 		// Now it's time for a mask.
 		if (std::ranges::any_of(masks, [](const auto mask) {
@@ -231,11 +231,11 @@ std::pair<Magick::Image, Magick::Image> EU4::FlagCrafter::imposeEmblemInstanceOn
 	{
 		if (instance.getOffset().size() != 2)
 		{
-			Log(LogLevel::Warning) << "Invalid emblem instance position command, array size: " << instance.getPosition().size();
+			Log(LogLevel::Warning) << "Invalid emblem instance offset command, array size: " << instance.getOffset().size();
 			return imagePair;
 		}
-		const auto targetX = static_cast<size_t>(instance.getOffset()[0] * static_cast<double>(width));
-		const auto targetY = static_cast<size_t>(instance.getOffset()[1] * static_cast<double>(height));
+		const auto targetX = static_cast<ssize_t>(instance.getOffset()[0] * static_cast<double>(width));
+		const auto targetY = static_cast<ssize_t>(instance.getOffset()[1] * static_cast<double>(height));
 		workingImage.composite(workingEmblem, targetX, targetY, MagickCore::OverCompositeOp);
 	}
 	return std::pair(workingImage, imagePair.second);
