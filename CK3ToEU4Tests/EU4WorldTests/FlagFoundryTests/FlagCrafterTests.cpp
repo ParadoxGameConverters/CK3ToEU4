@@ -594,3 +594,61 @@ TEST(EU4World_FlagCrafterTests, maskWithPlaceholderZeroesWorksTheSame)
 
 	ASSERT_TRUE(flag.compare(flag2));
 }
+
+TEST(EU4World_FlagCrafterTests, rotatedEmblemsAreStretchedAfterRotation)
+{
+	const auto warehouse = std::make_shared<EU4::Warehouse>();
+	warehouse->loadImageFolders({"FlagFoundry"});
+	EU4::FlagCrafter flagCrafter;
+	flagCrafter.loadWarehouse(warehouse);
+
+	// CK3 turns the square first and stretches it afterwards. A square stretched to 64x32 and turned by 90 degrees stays
+	// 64 wide and 32 tall, it doesn't become 32 wide and 64 tall.
+	std::stringstream input;
+	input << "pattern = pattern_solid.dds\n";
+	input << "color1 = { 200 0 0 }\n";
+	input << "colored_emblem = {\n";
+	input << "texture = texture_solid2.dds\n";
+	input << "color1 = { 0 200 0 }\n";
+	input << "instance = { position = { 0.5 0.5 } scale = { 0.5 0.25 } rotation = 90 }\n";
+	input << "}\n";
+	const CK3::CoatOfArms coa(input, 79);
+
+	const auto flag = flagCrafter.craftFlagFromCoA(coa);
+
+	EXPECT_GT(pixelAt(flag, 64, 64)[1], 190);											// center is emblem
+	EXPECT_GT(pixelAt(flag, 64 + 26, 64)[1], 190);									// emblem reaches 32 pixels to the right
+	EXPECT_GT(pixelAt(flag, 64 - 26, 64)[1], 190);									// and left
+	EXPECT_EQ(pixelAt(flag, 64, 64 + 26), (std::array<int, 3>{200, 0, 0})); // but only 16 pixels down
+	EXPECT_EQ(pixelAt(flag, 64, 64 - 26), (std::array<int, 3>{200, 0, 0})); // and up
+}
+
+TEST(EU4World_FlagCrafterTests, rotatedEmblemsWithUnevenScaleAreSheared)
+{
+	const auto warehouse = std::make_shared<EU4::Warehouse>();
+	warehouse->loadImageFolders({"FlagFoundry"});
+	EU4::FlagCrafter flagCrafter;
+	flagCrafter.loadWarehouse(warehouse);
+
+	// A square turned by 45 degrees is a diamond with its corners up, down, left and right. Stretched to 0.6 x 0.3 it is
+	// a flat diamond: its left and right corners reach much further out than its top and bottom ones.
+	std::stringstream input;
+	input << "pattern = pattern_solid.dds\n";
+	input << "color1 = { 200 0 0 }\n";
+	input << "colored_emblem = {\n";
+	input << "texture = texture_solid2.dds\n";
+	input << "color1 = { 0 200 0 }\n";
+	input << "instance = { position = { 0.5 0.5 } scale = { 0.6 0.3 } rotation = 45 }\n";
+	input << "}\n";
+	const CK3::CoatOfArms coa(input, 79);
+
+	const auto flag = flagCrafter.craftFlagFromCoA(coa);
+
+	// The diamond's corners are at 0.6 * 128 * 0.707 = 54 pixels left and right, and at 27 pixels up and down.
+	EXPECT_GT(pixelAt(flag, 64 + 45, 64)[1], 190);
+	EXPECT_GT(pixelAt(flag, 64 - 45, 64)[1], 190);
+	EXPECT_GT(pixelAt(flag, 64, 64 + 20)[1], 190);
+	EXPECT_EQ(pixelAt(flag, 64, 64 + 32), (std::array<int, 3>{200, 0, 0}));
+	EXPECT_EQ(pixelAt(flag, 64, 64 - 32), (std::array<int, 3>{200, 0, 0}));
+	EXPECT_EQ(pixelAt(flag, 64 + 30, 64 + 20), (std::array<int, 3>{200, 0, 0})); // diamond, not a rectangle
+}

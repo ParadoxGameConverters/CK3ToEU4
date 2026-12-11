@@ -138,7 +138,8 @@ std::pair<Magick::Image, Magick::Image> EU4::FlagCrafter::imposeEmblemInstanceOn
 
 	auto workingEmblem = emblem;
 
-	// Rescale emblem
+	// Check scale. Negative scale mirrors the emblem.
+	std::optional<std::pair<double, double>> scale;
 	if (!instance.getScale().empty())
 	{
 		if (instance.getScale().size() != 2)
@@ -158,18 +159,39 @@ std::pair<Magick::Image, Magick::Image> EU4::FlagCrafter::imposeEmblemInstanceOn
 			scaleY = 0 - scaleY;
 			workingEmblem.flip();
 		}
-		const auto targetWidth = scaleX * static_cast<double>(width);
-		const auto targetHeight = scaleY * static_cast<double>(height);
-		auto geometry = Magick::Geometry(static_cast<size_t>(targetWidth), static_cast<size_t>(targetHeight));
-		geometry.aspect(true);
-		workingEmblem.adaptiveResize(geometry);
+		scale = std::pair(scaleX, scaleY);
 	}
 
-	// Rotate emblem
+	// Rescale and rotate emblem. CK3 rotates the emblem's square first and stretches it only afterwards, so an emblem with uneven
+	// scale gets sheared, not just turned. We shrink the emblem to a square of its larger side, rotate it, and then squash it
+	// to its final proportions. With even scale this is the same as resizing and rotating.
+	auto targetWidth = workingEmblem.size().width();
+	auto targetHeight = workingEmblem.size().height();
+	if (scale)
+	{
+		targetWidth = static_cast<size_t>(scale->first * static_cast<double>(width));
+		targetHeight = static_cast<size_t>(scale->second * static_cast<double>(height));
+	}
 	if (instance.getRotation() != 0.0)
 	{
+		const auto side = std::max(targetWidth, targetHeight);
+		if (workingEmblem.size().width() != side || workingEmblem.size().height() != side)
+		{
+			auto geometry = Magick::Geometry(side, side);
+			geometry.aspect(true);
+			workingEmblem.adaptiveResize(geometry);
+		}
 		workingEmblem.backgroundColor(Magick::Color("none"));
 		workingEmblem.rotate(instance.getRotation());
+		// Rotation grows the image's bounding box, and the squash must grow with it.
+		targetWidth = static_cast<size_t>(static_cast<double>(workingEmblem.size().width()) * static_cast<double>(targetWidth) / static_cast<double>(side));
+		targetHeight = static_cast<size_t>(static_cast<double>(workingEmblem.size().height()) * static_cast<double>(targetHeight) / static_cast<double>(side));
+	}
+	if (workingEmblem.size().width() != targetWidth || workingEmblem.size().height() != targetHeight)
+	{
+		auto geometry = Magick::Geometry(targetWidth, targetHeight);
+		geometry.aspect(true);
+		workingEmblem.adaptiveResize(geometry);
 	}
 
 	// Position and clip emblem
