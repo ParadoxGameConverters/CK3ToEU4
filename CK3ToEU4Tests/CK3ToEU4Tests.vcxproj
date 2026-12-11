@@ -97,6 +97,7 @@
     <ClCompile Include="CK3WorldTests\TitleTests\TitleTests.cpp" />
     <ClCompile Include="ConfigurationTests\ConfigurationTests.cpp" />
     <ClCompile Include="EU4WorldTests\FlagFoundryTests\FlagCrafterTests.cpp" />
+    <ClCompile Include="EU4WorldTests\FlagFoundryTests\FlagFoundryTests.cpp" />
     <ClCompile Include="EU4WorldTests\FlagFoundryTests\RecolorerTests.cpp" />
     <ClCompile Include="EU4WorldTests\CountryTests\MonarchNamesTests.cpp" />
     <ClCompile Include="EU4WorldTests\IdeaTests\NationalIdeasTests.cpp" />
@@ -321,6 +322,9 @@
     <CopyFileToFolders Include="TestFiles\FlagFoundry\patterns\pattern_split.dds">
       <DestinationFolders Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(OutDir)/FlagFoundry/patterns</DestinationFolders>
     </CopyFileToFolders>
+    <CopyFileToFolders Include="TestFiles\FlagFoundry\patterns\pattern_thirds.dds">
+      <DestinationFolders Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(OutDir)/FlagFoundry/patterns</DestinationFolders>
+    </CopyFileToFolders>
   </ItemGroup>
   <ItemGroup>
     <CopyFileToFolders Include="TestFiles\FlagFoundry\flagtest5.dds">
@@ -367,6 +371,9 @@
     <CopyFileToFolders Include="TestFiles\FlagFoundry\colored_emblems\texture_solid2.dds">
       <DestinationFolders Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(OutDir)/FlagFoundry/colored_emblems</DestinationFolders>
     </CopyFileToFolders>
+    <CopyFileToFolders Include="TestFiles\FlagFoundry\textured_emblems\texture_solid2.dds">
+      <DestinationFolders Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(OutDir)/FlagFoundry/textured_emblems</DestinationFolders>
+    </CopyFileToFolders>
   </ItemGroup>
   <ItemGroup>
     <CopyFileToFolders Include="TestFiles\FlagFoundry\magyar_flag.txt">
@@ -381,6 +388,9 @@
   <ItemGroup>
     <CopyFileToFolders Include="TestFiles\configurables\tradition_ideas.txt">
       <DestinationFolders Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(OutDir)/configurables</DestinationFolders>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="TestFiles\configurables\dynastyflags\12345.tga">
+      <DestinationFolders Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(OutDir)/configurables/dynastyflags</DestinationFolders>
     </CopyFileToFolders>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

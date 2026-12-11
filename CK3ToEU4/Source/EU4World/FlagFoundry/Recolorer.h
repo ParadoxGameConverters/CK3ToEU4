@@ -5,6 +5,7 @@
 namespace Magick
 {
 class Image;
+class ColorRGB;
 } // namespace Magick
 
 namespace EU4
@@ -17,6 +18,9 @@ class Recolorer
 	[[nodiscard]] static Magick::Image craftTextureImage(const coloredImage& imageBlock);
 
   private:
+	[[nodiscard]] static double overlay(double base, double blend);
+	[[nodiscard]] static Magick::ColorRGB layerColor(const std::optional<commonItems::Color>& color);
+
 	struct patternColorMasks // For reference only. Not used.
 	{
 		commonItems::Color color1 = commonItems::Color(std::array<int, 3>{255, 0, 0});

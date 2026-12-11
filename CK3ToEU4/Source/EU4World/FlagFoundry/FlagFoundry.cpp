@@ -59,15 +59,9 @@ void EU4::FlagFoundry::generateFlags(const std::map<std::string, std::shared_ptr
 		// first check is for dynasty and override flags.
 		if (country.second->getHasDynastyName()) // If this is true, we have a holder, house and dynasty already.
 		{
-			const auto dynastyID = country.second->getHouse()->getDynasty().first;
 			// Do we have an appropriate flag?
-			if (commonItems::DoesFileExist("configurables/dynastyflags/" + std::to_string(dynastyID) + ".tga"))
-			{
-				std::filesystem::copy_file("configurables/dynastyflags/" + std::to_string(dynastyID) + ".tga",
-					 "flags.tmp" + country.first + ".tga",
-					 std::filesystem::copy_options::overwrite_existing);
+			if (copyDynastyFlag(country.first, country.second->getHouse()->getDynasty().first))
 				continue; // and this country is done.
-			}
 		}
 
 		// Do we have an alternate flag source?
@@ -125,16 +119,41 @@ void EU4::FlagFoundry::craftFlag(const std::shared_ptr<Country>& country) const
 		coa = country->getTitle()->second->getCoA()->second;
 	}
 
-	auto generatedCoa = flagCrafter.craftFlagFromCoA(*coa);
 	try
 	{
+		auto generatedCoa = flagCrafter.craftFlagFromCoA(*coa);
+		generatedCoa = resizeToEU4Flag(generatedCoa);
 		generatedCoa.magick("TGA");
 		generatedCoa.write("flags.tmp/" + country->getTag() + ".tga");
 	}
 	catch (std::exception& e)
 	{
-		Log(LogLevel::Error) << "Failed exporting flag: " << e.what();
+		// A broken flag is no reason to stop the conversion.
+		Log(LogLevel::Warning) << "Failed crafting flag for " << country->getTag() << ": " << e.what();
 	}
+}
+
+bool EU4::FlagFoundry::copyDynastyFlag(const std::string& tag, const long long dynastyID)
+{
+	const auto dynastyFlag = "configurables/dynastyflags/" + std::to_string(dynastyID) + ".tga";
+	if (!commonItems::DoesFileExist(dynastyFlag))
+		return false;
+
+	std::filesystem::copy_file(dynastyFlag, "flags.tmp/" + tag + ".tga", std::filesystem::copy_options::overwrite_existing);
+	return true;
+}
+
+Magick::Image EU4::FlagFoundry::resizeToEU4Flag(const Magick::Image& flag)
+{
+	// Our canvas is the size of the CK3 pattern, which can be 128x128 or 256x256. EU4 wants its flags at 128x128.
+	if (flag.size().width() == 128 && flag.size().height() == 128)
+		return flag;
+
+	auto resizedFlag = flag;
+	auto geometry = Magick::Geometry(128, 128);
+	geometry.aspect(true);
+	resizedFlag.resize(geometry); // Plain resize averages the pixels when shrinking, unlike adaptiveResize.
+	return resizedFlag;
 }
 
 void EU4::FlagFoundry::craftRebelFlag(const Configuration& theConfiguration, const GeneratedReligion& religion, const Mods& mods) const

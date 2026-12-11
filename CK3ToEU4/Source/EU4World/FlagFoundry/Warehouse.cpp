@@ -97,9 +97,8 @@ std::vector<std::pair<CK3::Emblem, Magick::Image>> EU4::Warehouse::getTextures(c
 	{
 		if (!emblem.getTexture())
 		{
-			// This is a broken texture. Return black image.
-			Log(LogLevel::Warning) << "Emblem is missing a texture. Defaulting to black.";
-			toReturn.emplace_back(std::pair(emblem, Magick::Image(Magick::Geometry(128, 128), Magick::ColorRGB(0, 0, 0))));
+			// This is a broken texture. We won't draw it.
+			Log(LogLevel::Warning) << "Emblem is missing a texture. Skipping it.";
 			continue;
 		}
 
@@ -121,21 +120,14 @@ std::vector<std::pair<CK3::Emblem, Magick::Image>> EU4::Warehouse::getTextures(c
 					break;
 				}
 			}
-		else if (directoryName == "textured_emblems")
-			for (const auto& storedImage: texturedStorage)
-			{
-				if (newImageBlock == storedImage)
-				{
-					toReturn.emplace_back(std::pair(emblem, storedImage.imageData)); // We have a match of patternName and all possible colors.
-					matchedEmblem = true;
-					break;
-				}
-			}
 		if (matchedEmblem)
 			continue; // We're done here.
 
+		// Colored and textured emblems may share file names, so we file them under their folder too.
+		const auto textureKey = directoryName + "/" + newImageBlock.patternName;
+
 		// Do we have a base texture in storage from which we can craft an image?
-		if (!baseTextures.count(newImageBlock.patternName))
+		if (!baseTextures.count(textureKey))
 		{
 			// Load the texture from disk.
 			std::filesystem::path actualFolder;
@@ -149,32 +141,34 @@ std::vector<std::pair<CK3::Emblem, Magick::Image>> EU4::Warehouse::getTextures(c
 			}
 			if (actualFolder.empty())
 			{
-				Log(LogLevel::Warning) << "Emblem uses invalid texture: " << newImageBlock.patternName << ", defaulting to black.";
-				toReturn.emplace_back(std::pair(emblem, Magick::Image(Magick::Geometry(128, 128), Magick::ColorRGB(0, 0, 0))));
+				Log(LogLevel::Warning) << "Emblem uses invalid texture: " << newImageBlock.patternName << ", skipping it.";
 				continue;
 			}
 			try
 			{
-				baseTextures.insert(std::pair(newImageBlock.patternName, Magick::Image((actualFolder / directoryName / newImageBlock.patternName).string())));
+				baseTextures.insert(std::pair(textureKey, Magick::Image((actualFolder / directoryName / newImageBlock.patternName).string())));
 			}
 			catch (std::exception& e)
 			{
-				Log(LogLevel::Warning) << "Emblem uses invalid texture: " << newImageBlock.patternName << ", defaulting to black. (" << e.what() << ")";
-				toReturn.emplace_back(std::pair(emblem, Magick::Image(Magick::Geometry(128, 128), Magick::ColorRGB(0, 0, 0))));
+				Log(LogLevel::Warning) << "Emblem uses invalid texture: " << newImageBlock.patternName << ", skipping it. (" << e.what() << ")";
 				continue;
 			}
 		}
 
-		newImageBlock.imageData = baseTextures[newImageBlock.patternName];
+		newImageBlock.imageData = baseTextures[textureKey];
+
+		// Textured emblems are full color images and CK3 draws them as they are. Their colors, if any, mean nothing.
+		if (directoryName == "textured_emblems")
+		{
+			toReturn.emplace_back(std::pair(emblem, newImageBlock.imageData));
+			continue;
+		}
 
 		// Send to coloring department.
 		newImageBlock.imageData = recolorer.craftTextureImage(newImageBlock);
 
 		// Store for posterity.
-		if (directoryName == "colored_emblems")
-			coloredStorage.emplace_back(newImageBlock);
-		else if (directoryName == "textured_emblems")
-			texturedStorage.emplace_back(newImageBlock);
+		coloredStorage.emplace_back(newImageBlock);
 
 		// And fulfill order
 		toReturn.emplace_back(std::pair(emblem, newImageBlock.imageData));
