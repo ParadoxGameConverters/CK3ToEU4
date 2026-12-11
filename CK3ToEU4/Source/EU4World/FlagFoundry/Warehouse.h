@@ -40,8 +40,8 @@ class Warehouse
 
 	std::vector<std::filesystem::path> imageFolders;
 
-	std::map<std::string, Magick::Image> basePatterns; // these are raw background patterns and textured emblems
-	std::map<std::string, Magick::Image> baseTextures; // these are raw colored emblems
+	std::map<std::string, Magick::Image> basePatterns; // these are raw background patterns
+	std::map<std::string, Magick::Image> baseTextures; // these are raw colored and textured emblems, keyed by folder/name
 
 	std::vector<coloredImage> patternStorage; // Storage for crafted CoA patterns, which are RGB solids
 	std::vector<coloredImage> coloredStorage; // Storage for crafted colored emblems, which are RGB solids

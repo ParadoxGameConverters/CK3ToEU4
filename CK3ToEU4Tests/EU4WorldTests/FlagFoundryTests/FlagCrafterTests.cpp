@@ -714,3 +714,33 @@ TEST(EU4World_FlagCrafterTests, emblemsTooSmallToSeeAreSkipped)
 
 	ASSERT_TRUE(flag.compare(plainFlag));
 }
+
+TEST(EU4World_FlagCrafterTests, coloredAndTexturedEmblemsWithTheSameFileNameAreKeptApart)
+{
+	const auto warehouse = std::make_shared<EU4::Warehouse>();
+	warehouse->loadImageFolders({"FlagFoundry"});
+	EU4::FlagCrafter flagCrafter;
+	flagCrafter.loadWarehouse(warehouse);
+
+	// Both colored_emblems and textured_emblems have a texture_solid2.dds. The colored one is a mask we recolor,
+	// the textured one is a solid { 30 160 90 } square.
+	std::stringstream input;
+	input << "pattern = pattern_solid.dds\n";
+	input << "color1 = { 200 0 0 }\n";
+	input << "colored_emblem = {\n";
+	input << "texture = texture_solid2.dds\n";
+	input << "color1 = { 200 200 200 }\n";
+	input << "instance = { position = { 0.25 0.5 } scale = { 0.5 0.5 } }\n";
+	input << "}\n";
+	input << "textured_emblem = {\n";
+	input << "texture = texture_solid2.dds\n";
+	input << "instance = { position = { 0.75 0.5 } scale = { 0.5 0.5 } }\n";
+	input << "}\n";
+	const CK3::CoatOfArms coa(input, 79);
+
+	const auto flag = flagCrafter.craftFlagFromCoA(coa);
+
+	EXPECT_GT(pixelAt(flag, 32, 64)[0], 190); // recolored colored emblem
+	EXPECT_GT(pixelAt(flag, 32, 64)[1], 190);
+	EXPECT_EQ(pixelAt(flag, 96, 64), (std::array<int, 3>{30, 160, 90})); // textured emblem as it is
+}

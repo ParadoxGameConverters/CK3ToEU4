@@ -123,8 +123,11 @@ std::vector<std::pair<CK3::Emblem, Magick::Image>> EU4::Warehouse::getTextures(c
 		if (matchedEmblem)
 			continue; // We're done here.
 
+		// Colored and textured emblems may share file names, so we file them under their folder too.
+		const auto textureKey = directoryName + "/" + newImageBlock.patternName;
+
 		// Do we have a base texture in storage from which we can craft an image?
-		if (!baseTextures.count(newImageBlock.patternName))
+		if (!baseTextures.count(textureKey))
 		{
 			// Load the texture from disk.
 			std::filesystem::path actualFolder;
@@ -143,7 +146,7 @@ std::vector<std::pair<CK3::Emblem, Magick::Image>> EU4::Warehouse::getTextures(c
 			}
 			try
 			{
-				baseTextures.insert(std::pair(newImageBlock.patternName, Magick::Image((actualFolder / directoryName / newImageBlock.patternName).string())));
+				baseTextures.insert(std::pair(textureKey, Magick::Image((actualFolder / directoryName / newImageBlock.patternName).string())));
 			}
 			catch (std::exception& e)
 			{
@@ -152,7 +155,7 @@ std::vector<std::pair<CK3::Emblem, Magick::Image>> EU4::Warehouse::getTextures(c
 			}
 		}
 
-		newImageBlock.imageData = baseTextures[newImageBlock.patternName];
+		newImageBlock.imageData = baseTextures[textureKey];
 
 		// Textured emblems are full color images and CK3 draws them as they are. Their colors, if any, mean nothing.
 		if (directoryName == "textured_emblems")
