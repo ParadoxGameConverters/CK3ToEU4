@@ -368,6 +368,9 @@
     <CopyFileToFolders Include="TestFiles\FlagFoundry\colored_emblems\texture_solid2.dds">
       <DestinationFolders Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(OutDir)/FlagFoundry/colored_emblems</DestinationFolders>
     </CopyFileToFolders>
+    <CopyFileToFolders Include="TestFiles\FlagFoundry\textured_emblems\texture_solid2.dds">
+      <DestinationFolders Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(OutDir)/FlagFoundry/textured_emblems</DestinationFolders>
+    </CopyFileToFolders>
   </ItemGroup>
   <ItemGroup>
     <CopyFileToFolders Include="TestFiles\FlagFoundry\magyar_flag.txt">

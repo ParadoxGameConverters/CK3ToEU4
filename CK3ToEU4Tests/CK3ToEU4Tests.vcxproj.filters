@@ -94,6 +94,9 @@
     <Filter Include="TestFiles\FlagFoundry\colored_emblems">
       <UniqueIdentifier>{2d6e14df-23f7-431d-a139-c02d60a76330}</UniqueIdentifier>
     </Filter>
+    <Filter Include="TestFiles\FlagFoundry\textured_emblems">
+      <UniqueIdentifier>{7c1e5a42-93b6-4d0e-8f21-5a3c9e6b4d18}</UniqueIdentifier>
+    </Filter>
     <Filter Include="EU4WorldTests\FlagFoundryTests">
       <UniqueIdentifier>{3d1f2de1-68ed-4aab-be6a-df1c0b17d31c}</UniqueIdentifier>
     </Filter>
@@ -582,6 +585,9 @@
     </CopyFileToFolders>
     <CopyFileToFolders Include="TestFiles\FlagFoundry\colored_emblems\texture_solid2.dds">
       <Filter>TestFiles\FlagFoundry\colored_emblems</Filter>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="TestFiles\FlagFoundry\textured_emblems\texture_solid2.dds">
+      <Filter>TestFiles\FlagFoundry\textured_emblems</Filter>
     </CopyFileToFolders>
     <CopyFileToFolders Include="TestFiles\FlagFoundry\magyar_flag.txt">
       <Filter>TestFiles\FlagFoundry</Filter>

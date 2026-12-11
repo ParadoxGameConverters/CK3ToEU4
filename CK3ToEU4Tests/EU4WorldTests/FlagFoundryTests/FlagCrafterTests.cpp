@@ -478,3 +478,27 @@ TEST(EU4World_FlagCrafterTests, subsAreDrawnOverTheCoatsOwnEmblems)
 	EXPECT_NE(pixelAt(flag, 100, 100), (std::array<int, 3>{94, 193, 11})); // emblem covers the pattern elsewhere
 	EXPECT_GT(pixelAt(flag, 100, 100)[2], 150);
 }
+
+TEST(EU4World_FlagCrafterTests, texturedEmblemsAreDrawnWithTheirOwnColors)
+{
+	const auto warehouse = std::make_shared<EU4::Warehouse>();
+	warehouse->loadImageFolders({"FlagFoundry"});
+	EU4::FlagCrafter flagCrafter;
+	flagCrafter.loadWarehouse(warehouse);
+
+	// textured_emblems/texture_solid2.dds is a solid { 30 160 90 } square. Colors on a textured emblem do nothing.
+	std::stringstream input;
+	input << "pattern = pattern_solid.dds\n";
+	input << "color1 = { 200 0 0 }\n";
+	input << "textured_emblem = {\n";
+	input << "texture = texture_solid2.dds\n";
+	input << "color1 = { 250 99 243 }\n";
+	input << "instance = { position = { 0.5 0.5 } scale = { 0.5 0.5 } }\n";
+	input << "}\n";
+	const CK3::CoatOfArms coa(input, 79);
+
+	const auto flag = flagCrafter.craftFlagFromCoA(coa);
+
+	EXPECT_EQ(pixelAt(flag, 64, 64), (std::array<int, 3>{30, 160, 90}));
+	EXPECT_EQ(pixelAt(flag, 10, 10), (std::array<int, 3>{200, 0, 0}));
+}

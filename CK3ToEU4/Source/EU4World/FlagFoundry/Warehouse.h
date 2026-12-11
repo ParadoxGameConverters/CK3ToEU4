@@ -43,9 +43,8 @@ class Warehouse
 	std::map<std::string, Magick::Image> basePatterns; // these are raw background patterns and textured emblems
 	std::map<std::string, Magick::Image> baseTextures; // these are raw colored emblems
 
-	std::vector<coloredImage> patternStorage;	 // Storage for crafted CoA patterns, which are RGB solids
-	std::vector<coloredImage> texturedStorage; // Storage for crafted colored emblems that use RGBA textures
-	std::vector<coloredImage> coloredStorage;	 // Storage for crafted colored emblems, which are RGB solids
+	std::vector<coloredImage> patternStorage; // Storage for crafted CoA patterns, which are RGB solids
+	std::vector<coloredImage> coloredStorage; // Storage for crafted colored emblems, which are RGB solids
 
 	std::map<long long, Magick::Image> coaStorage; // Storage for finished CoAs to be used as parents in other CoAs
 

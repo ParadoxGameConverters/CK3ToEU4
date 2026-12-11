@@ -120,16 +120,6 @@ std::vector<std::pair<CK3::Emblem, Magick::Image>> EU4::Warehouse::getTextures(c
 					break;
 				}
 			}
-		else if (directoryName == "textured_emblems")
-			for (const auto& storedImage: texturedStorage)
-			{
-				if (newImageBlock == storedImage)
-				{
-					toReturn.emplace_back(std::pair(emblem, storedImage.imageData)); // We have a match of patternName and all possible colors.
-					matchedEmblem = true;
-					break;
-				}
-			}
 		if (matchedEmblem)
 			continue; // We're done here.
 
@@ -164,14 +154,18 @@ std::vector<std::pair<CK3::Emblem, Magick::Image>> EU4::Warehouse::getTextures(c
 
 		newImageBlock.imageData = baseTextures[newImageBlock.patternName];
 
+		// Textured emblems are full color images and CK3 draws them as they are. Their colors, if any, mean nothing.
+		if (directoryName == "textured_emblems")
+		{
+			toReturn.emplace_back(std::pair(emblem, newImageBlock.imageData));
+			continue;
+		}
+
 		// Send to coloring department.
 		newImageBlock.imageData = recolorer.craftTextureImage(newImageBlock);
 
 		// Store for posterity.
-		if (directoryName == "colored_emblems")
-			coloredStorage.emplace_back(newImageBlock);
-		else if (directoryName == "textured_emblems")
-			texturedStorage.emplace_back(newImageBlock);
+		coloredStorage.emplace_back(newImageBlock);
 
 		// And fulfill order
 		toReturn.emplace_back(std::pair(emblem, newImageBlock.imageData));
