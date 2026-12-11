@@ -34,6 +34,7 @@ class FlagCrafter
 		 const Magick::Image& emblem,
 		 const std::vector<int>& masks);
 	static void sortInstancesByDepth(std::vector<std::pair<CK3::EmblemInstance, size_t>>& instances);
+	static void applyPatternMask(Magick::Image& layer, const Magick::Image& pattern, const std::vector<int>& masks);
 
 	std::shared_ptr<Warehouse> warehouse;
 };

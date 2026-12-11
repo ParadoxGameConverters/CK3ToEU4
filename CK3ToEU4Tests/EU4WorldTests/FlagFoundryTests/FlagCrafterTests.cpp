@@ -502,3 +502,95 @@ TEST(EU4World_FlagCrafterTests, texturedEmblemsAreDrawnWithTheirOwnColors)
 	EXPECT_EQ(pixelAt(flag, 64, 64), (std::array<int, 3>{30, 160, 90}));
 	EXPECT_EQ(pixelAt(flag, 10, 10), (std::array<int, 3>{200, 0, 0}));
 }
+
+TEST(EU4World_FlagCrafterTests, maskShowsEmblemOnlyOverListedPatternColors)
+{
+	const auto warehouse = std::make_shared<EU4::Warehouse>();
+	warehouse->loadImageFolders({"FlagFoundry"});
+	EU4::FlagCrafter flagCrafter;
+	flagCrafter.loadWarehouse(warehouse);
+
+	// pattern_thirds.dds is color1 (red) on the left, color2 (yellow) in the middle and color3 (white) on the right.
+	// A full-size emblem masked to color2 may show only in the middle third.
+	std::stringstream input;
+	input << "pattern = pattern_thirds.dds\n";
+	input << "color1 = { 200 0 0 }\n";
+	input << "color2 = { 0 200 0 }\n";
+	input << "color3 = { 0 0 200 }\n";
+	input << "colored_emblem = {\n";
+	input << "texture = texture_solid2.dds\n";
+	input << "color1 = { 200 200 200 }\n";
+	input << "mask = { 2 }\n";
+	input << "}\n";
+	const CK3::CoatOfArms coa(input, 79);
+
+	const auto flag = flagCrafter.craftFlagFromCoA(coa);
+
+	EXPECT_EQ(pixelAt(flag, 21, 64), (std::array<int, 3>{200, 0, 0}));
+	EXPECT_GT(pixelAt(flag, 64, 64)[0], 190); // emblem
+	EXPECT_GT(pixelAt(flag, 64, 64)[2], 190);
+	EXPECT_EQ(pixelAt(flag, 107, 64), (std::array<int, 3>{0, 0, 200})); // White pattern areas are not color2.
+}
+
+TEST(EU4World_FlagCrafterTests, maskCanListSeveralPatternColors)
+{
+	const auto warehouse = std::make_shared<EU4::Warehouse>();
+	warehouse->loadImageFolders({"FlagFoundry"});
+	EU4::FlagCrafter flagCrafter;
+	flagCrafter.loadWarehouse(warehouse);
+
+	std::stringstream input;
+	input << "pattern = pattern_thirds.dds\n";
+	input << "color1 = { 200 0 0 }\n";
+	input << "color2 = { 0 200 0 }\n";
+	input << "color3 = { 0 0 200 }\n";
+	input << "colored_emblem = {\n";
+	input << "texture = texture_solid2.dds\n";
+	input << "color1 = { 200 200 200 }\n";
+	input << "mask = { 1 3 }\n";
+	input << "}\n";
+	const CK3::CoatOfArms coa(input, 79);
+
+	const auto flag = flagCrafter.craftFlagFromCoA(coa);
+
+	EXPECT_GT(pixelAt(flag, 21, 64)[1], 190); // emblem
+	EXPECT_EQ(pixelAt(flag, 64, 64), (std::array<int, 3>{0, 200, 0}));
+	EXPECT_GT(pixelAt(flag, 107, 64)[0], 190); // emblem
+}
+
+TEST(EU4World_FlagCrafterTests, maskWithPlaceholderZeroesWorksTheSame)
+{
+	const auto warehouse = std::make_shared<EU4::Warehouse>();
+	warehouse->loadImageFolders({"FlagFoundry"});
+	EU4::FlagCrafter flagCrafter;
+	flagCrafter.loadWarehouse(warehouse);
+
+	std::stringstream input;
+	input << "pattern = pattern_thirds.dds\n";
+	input << "color1 = { 200 0 0 }\n";
+	input << "color2 = { 0 200 0 }\n";
+	input << "color3 = { 0 0 200 }\n";
+	input << "colored_emblem = {\n";
+	input << "texture = texture_solid2.dds\n";
+	input << "color1 = { 200 200 200 }\n";
+	input << "mask = { 2 }\n";
+	input << "}\n";
+	const CK3::CoatOfArms coa(input, 79);
+
+	std::stringstream input2;
+	input2 << "pattern = pattern_thirds.dds\n";
+	input2 << "color1 = { 200 0 0 }\n";
+	input2 << "color2 = { 0 200 0 }\n";
+	input2 << "color3 = { 0 0 200 }\n";
+	input2 << "colored_emblem = {\n";
+	input2 << "texture = texture_solid2.dds\n";
+	input2 << "color1 = { 200 200 200 }\n";
+	input2 << "mask = { 0 2 0 }\n";
+	input2 << "}\n";
+	const CK3::CoatOfArms coa2(input2, 80);
+
+	const auto flag = flagCrafter.craftFlagFromCoA(coa);
+	const auto flag2 = flagCrafter.craftFlagFromCoA(coa2);
+
+	ASSERT_TRUE(flag.compare(flag2));
+}

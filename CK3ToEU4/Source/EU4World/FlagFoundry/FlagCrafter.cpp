@@ -186,58 +186,16 @@ std::pair<Magick::Image, Magick::Image> EU4::FlagCrafter::imposeEmblemInstanceOn
 			 static_cast<size_t>(instance.getPosition()[1] * static_cast<double>(height) - static_cast<double>(workingEmblem.size().height()) / 2.0);
 
 		// Now it's time for a mask.
-		if (masks.size() == 3)
+		if (std::ranges::any_of(masks, [](const auto mask) {
+				 return mask >= 1 && mask <= 3;
+			 }))
 		{
-			// Masks are 3-int vectors containing nothing but { 0|1, 0|2, 0|3 }, telling us which color of original pattern to use to clip emblem.
-			// We support any number of masks. The same emblem will be sliced 3 times if needed and portions pasted separately.
-			for (auto mask: masks)
-			{
-				if (mask == 1)
-				{
-					// clip against red. Translation: Show only those parts of the emblem that match the pattern's original red.
-					// We know this to be in fact greeninverse channel of the pattern.
-					auto greenInverse = imagePair.second;
-					greenInverse.channel(MagickCore::GreenChannel);
-					greenInverse.negate();
-					// Create a faux new image, transparent, and put emblem into proper position
-					auto faux = Magick::Image(Magick::Geometry(workingImage.size().width(), workingImage.size().height()), Magick::Color("transparent"));
-					faux.composite(workingEmblem, targetX, targetY, MagickCore::OverCompositeOp);
-					// Extract the alpha channel and exclude whatever is supposed to be masked
-					auto fauxAlpha = faux;
-					fauxAlpha.channel(MagickCore::AlphaChannel);
-					fauxAlpha.composite(greenInverse, "0x0", MagickCore::DarkenCompositeOp);
-					// Put the alpha channel back in
-					faux.composite(fauxAlpha, "0x0", MagickCore::CopyAlphaCompositeOp);
-					// And paste the faux layer onto the horse.
-					workingImage.composite(faux, "0x0", MagickCore::OverCompositeOp);
-				}
-				else if (mask == 2)
-				{
-					// identical to before but with green channel.
-					auto green = imagePair.second;
-					green.channel(MagickCore::GreenChannel);
-					auto faux = Magick::Image(Magick::Geometry(workingImage.size().width(), workingImage.size().height()), Magick::Color("transparent"));
-					faux.composite(workingEmblem, targetX, targetY, MagickCore::OverCompositeOp);
-					auto fauxAlpha = faux;
-					fauxAlpha.channel(MagickCore::AlphaChannel);
-					fauxAlpha.composite(green, "0x0", MagickCore::DarkenCompositeOp);
-					faux.composite(fauxAlpha, "0x0", MagickCore::CopyAlphaCompositeOp);
-					workingImage.composite(faux, "0x0", MagickCore::OverCompositeOp);
-				}
-				else if (mask == 3)
-				{
-					// ditto, blue channel.
-					auto blue = imagePair.second;
-					blue.channel(MagickCore::BlueChannel);
-					auto faux = Magick::Image(Magick::Geometry(workingImage.size().width(), workingImage.size().height()), Magick::Color("transparent"));
-					faux.composite(workingEmblem, targetX, targetY, MagickCore::OverCompositeOp);
-					auto fauxAlpha = faux;
-					fauxAlpha.channel(MagickCore::AlphaChannel);
-					fauxAlpha.composite(blue, "0x0", MagickCore::DarkenCompositeOp);
-					faux.composite(fauxAlpha, "0x0", MagickCore::CopyAlphaCompositeOp);
-					workingImage.composite(faux, "0x0", MagickCore::OverCompositeOp);
-				}
-			}
+			// Masks list the pattern colors (1, 2, 3) the emblem is allowed to show over. We put the emblem onto a faux transparent
+			// layer, cut away whatever the mask doesn't allow, and paste the faux layer onto the horse.
+			auto faux = Magick::Image(Magick::Geometry(workingImage.size().width(), workingImage.size().height()), Magick::Color("transparent"));
+			faux.composite(workingEmblem, targetX, targetY, MagickCore::OverCompositeOp);
+			applyPatternMask(faux, imagePair.second, masks);
+			workingImage.composite(faux, "0x0", MagickCore::OverCompositeOp);
 		}
 		else
 		{
@@ -259,4 +217,58 @@ std::pair<Magick::Image, Magick::Image> EU4::FlagCrafter::imposeEmblemInstanceOn
 		workingImage.composite(workingEmblem, targetX, targetY, MagickCore::OverCompositeOp);
 	}
 	return std::pair(workingImage, imagePair.second);
+}
+
+void EU4::FlagCrafter::applyPatternMask(Magick::Image& layer, const Magick::Image& pattern, const std::vector<int>& masks)
+{
+	/*
+	 * This is how CK3 masks emblems. All patterns have red at max, green marks color2 and blue marks color3 (white). So color1 is red
+	 * minus green minus blue, color2 is green minus blue, and color3 is blue itself. The layer's alpha is multiplied by the sum
+	 * of the colors listed in the mask, capped at 1.
+	 */
+	using MagickCore::Quantum; // ImageMagick's QuantumScale macro needs it.
+	const auto useColor1 = std::ranges::find(masks, 1) != masks.end();
+	const auto useColor2 = std::ranges::find(masks, 2) != masks.end();
+	const auto useColor3 = std::ranges::find(masks, 3) != masks.end();
+
+	const auto width = layer.size().width();
+	const auto height = layer.size().height();
+	auto maskSource = pattern;
+	if (maskSource.size().width() != width || maskSource.size().height() != height)
+	{
+		auto geometry = Magick::Geometry(width, height);
+		geometry.aspect(true);
+		maskSource.resize(geometry);
+	}
+
+	layer.modifyImage();
+	Magick::Pixels layerView(layer);
+	Magick::Pixels maskView(maskSource);
+	auto* layerPixels = layerView.get(0, 0, width, height);
+	const auto* maskPixels = maskView.getConst(0, 0, width, height);
+	const auto layerChannels = MagickCore::GetPixelChannels(layer.constImage());
+	const auto maskChannels = MagickCore::GetPixelChannels(maskSource.constImage());
+
+	for (size_t pixel = 0; pixel < width * height; ++pixel)
+	{
+		const auto red = QuantumScale * MagickCore::GetPixelRed(maskSource.constImage(), maskPixels);
+		const auto green = QuantumScale * MagickCore::GetPixelGreen(maskSource.constImage(), maskPixels);
+		const auto blue = QuantumScale * MagickCore::GetPixelBlue(maskSource.constImage(), maskPixels);
+
+		auto visibility = 0.0;
+		if (useColor1)
+			visibility += std::clamp(red - green - blue, 0.0, 1.0);
+		if (useColor2)
+			visibility += std::clamp(green - blue, 0.0, 1.0);
+		if (useColor3)
+			visibility += blue;
+		visibility = std::min(visibility, 1.0);
+
+		const auto alpha = static_cast<double>(MagickCore::GetPixelAlpha(layer.constImage(), layerPixels));
+		MagickCore::SetPixelAlpha(layer.constImage(), MagickCore::ClampToQuantum(alpha * visibility), layerPixels);
+
+		layerPixels += layerChannels;
+		maskPixels += maskChannels;
+	}
+	layerView.sync();
 }
