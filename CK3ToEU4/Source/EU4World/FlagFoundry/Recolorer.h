@@ -5,6 +5,7 @@
 namespace Magick
 {
 class Image;
+class ColorRGB;
 } // namespace Magick
 
 namespace EU4
@@ -18,6 +19,7 @@ class Recolorer
 
   private:
 	[[nodiscard]] static double overlay(double base, double blend);
+	[[nodiscard]] static Magick::ColorRGB layerColor(const std::optional<commonItems::Color>& color);
 
 	struct patternColorMasks // For reference only. Not used.
 	{

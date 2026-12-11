@@ -401,3 +401,39 @@ TEST(EU4World_RecolorerTests, textureBlueChannelOverlaysTheColors)
 	EXPECT_NEAR(1.0 - 2.0 * (1.0 - 192.0 / 255.0) * (1.0 - 200.0 / 255.0), light.blue(), 1.0 / 255.0);
 	EXPECT_NEAR(1.0, light.alpha(), 1.0 / 255.0);
 }
+
+TEST(EU4World_RecolorerTests, patternEdgesBlendBetweenColors)
+{
+	// An anti-aliased pattern pixel: full red, half green, quarter blue. CK3 blends color1 by red, then color2 by green,
+	// then color3 by blue.
+	EU4::coloredImage imageBlock;
+	imageBlock.color1 = commonItems::Color(std::array<int, 3>{200, 0, 0});
+	imageBlock.color2 = commonItems::Color(std::array<int, 3>{0, 200, 0});
+	imageBlock.color3 = commonItems::Color(std::array<int, 3>{0, 0, 200});
+	imageBlock.imageData = Magick::Image(Magick::Geometry(1, 1), Magick::ColorRGB(1.0, 128.0 / 255.0, 64.0 / 255.0));
+	const auto recolorerTest = EU4::Recolorer::craftPatternImage(imageBlock);
+
+	const auto green = 128.0 / 255.0;
+	const auto blue = 64.0 / 255.0;
+	const Magick::ColorRGB color = recolorerTest.pixelColor(0, 0);
+	EXPECT_NEAR(200.0 / 255.0 * (1.0 - green) * (1.0 - blue), color.red(), 1.0 / 255.0);
+	EXPECT_NEAR(200.0 / 255.0 * green * (1.0 - blue), color.green(), 1.0 / 255.0);
+	EXPECT_NEAR(200.0 / 255.0 * blue, color.blue(), 1.0 / 255.0); // No gray shows through.
+}
+
+TEST(EU4World_RecolorerTests, textureEdgesBlendBetweenColors)
+{
+	// A texture pixel half way between color1 and color2, at neutral brightness.
+	EU4::coloredImage imageBlock;
+	imageBlock.color1 = commonItems::Color(std::array<int, 3>{200, 0, 0});
+	imageBlock.color2 = commonItems::Color(std::array<int, 3>{0, 200, 0});
+	imageBlock.imageData = Magick::Image(Magick::Geometry(1, 1), Magick::ColorRGB(0, 128.0 / 255.0, 128.0 / 255.0));
+	imageBlock.imageData.alpha(true);
+	const auto recolorerTest = EU4::Recolorer::craftTextureImage(imageBlock);
+
+	// Overlay at blue 128 brightens by 2 * (1 - 128/255) for the dark channel.
+	const Magick::ColorRGB color = recolorerTest.pixelColor(0, 0);
+	EXPECT_NEAR(100.0 / 255.0, color.red(), 2.0 / 255.0);
+	EXPECT_NEAR(100.0 / 255.0, color.green(), 2.0 / 255.0);
+	EXPECT_NEAR(1.0 - 2.0 * (1.0 - 128.0 / 255.0), color.blue(), 2.0 / 255.0);
+}
