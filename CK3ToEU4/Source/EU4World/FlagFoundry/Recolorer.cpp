@@ -85,8 +85,6 @@ Magick::Image EU4::Recolorer::craftTextureImage(const coloredImage& imageBlock)
 	greenChannel.channel(Magick::ChannelType::GreenChannel);
 	auto greenChannelInvert = greenChannel;
 	greenChannelInvert.negate();
-	auto blueChannel = imageBlock.imageData;
-	blueChannel.channel(Magick::ChannelType::BlueChannel);
 	auto redChannel = imageBlock.imageData;
 	redChannel.channel(Magick::ChannelType::RedChannel);
 	auto alphaChannel = imageBlock.imageData;
@@ -122,21 +120,44 @@ Magick::Image EU4::Recolorer::craftTextureImage(const coloredImage& imageBlock)
 	if (imageBlock.color3)
 		workingImage.composite(layer3, "0x0", MagickCore::OverCompositeOp);
 
-	// Apply blue channel as brightness mask. This takes some doing.
-	// Shave off only negatives (below blue 127)
-	auto tempMask = blueChannel;
-	tempMask.composite(blueChannel, "0x0", MagickCore::PlusCompositeOp); // doubling the blue channel, this is now almost entirely white with darker blotches.
-	workingImage.composite(tempMask, "0x0", MagickCore::MultiplyCompositeOp); // My multiplying, the dark blotches are applied to source
-	// Now shave off only positives
-	const auto gray = Magick::Image(geometry, Magick::ColorRGB(0.5, 0.5, 0.5));
-	tempMask = blueChannel;
-	tempMask.composite(gray, "0x0", MagickCore::MinusSrcCompositeOp);				// minus once, to get to black, but we need to double the scale.
-	tempMask.composite(tempMask, "0x0", MagickCore::PlusCompositeOp);				// this is now almost entirely black with whiter blotches.
-	tempMask.negate();																			// back to white with darker blotches where we should brighten the image
-	workingImage.composite(tempMask, "0x0", MagickCore::DivideSrcCompositeOp); // And by dividing, we're brightening those darker pixels from mask.
+	// Apply blue channel as brightness. CK3 overlays the colors onto the blue channel: below 127 blue darkens the colors,
+	// above it lightens them toward white, and at 127 it leaves them be.
+	using MagickCore::Quantum; // ImageMagick's QuantumScale and QuantumRange macros need it.
+	auto brightnessSource = imageBlock.imageData;
+	const auto width = geometry.width();
+	const auto height = geometry.height();
+	workingImage.modifyImage();
+	Magick::Pixels workingView(workingImage);
+	Magick::Pixels brightnessView(brightnessSource);
+	auto* workingPixels = workingView.get(0, 0, width, height);
+	const auto* brightnessPixels = brightnessView.getConst(0, 0, width, height);
+	const auto workingChannels = MagickCore::GetPixelChannels(workingImage.constImage());
+	const auto brightnessChannels = MagickCore::GetPixelChannels(brightnessSource.constImage());
+	for (size_t pixel = 0; pixel < width * height; ++pixel)
+	{
+		const auto brightness = QuantumScale * MagickCore::GetPixelBlue(brightnessSource.constImage(), brightnessPixels);
+		const auto red = overlay(brightness, QuantumScale * MagickCore::GetPixelRed(workingImage.constImage(), workingPixels));
+		const auto green = overlay(brightness, QuantumScale * MagickCore::GetPixelGreen(workingImage.constImage(), workingPixels));
+		const auto blue = overlay(brightness, QuantumScale * MagickCore::GetPixelBlue(workingImage.constImage(), workingPixels));
+		MagickCore::SetPixelRed(workingImage.constImage(), MagickCore::ClampToQuantum(QuantumRange * red), workingPixels);
+		MagickCore::SetPixelGreen(workingImage.constImage(), MagickCore::ClampToQuantum(QuantumRange * green), workingPixels);
+		MagickCore::SetPixelBlue(workingImage.constImage(), MagickCore::ClampToQuantum(QuantumRange * blue), workingPixels);
+		workingPixels += workingChannels;
+		brightnessPixels += brightnessChannels;
+	}
+	workingView.sync();
 
 	// Apply original alpha
 	workingImage.composite(alphaChannel, "0x0", MagickCore::CopyAlphaCompositeOp);
 
 	return workingImage;
+}
+
+
+double EU4::Recolorer::overlay(const double base, const double blend)
+{
+	// Photoshop's overlay, as in CK3's shaders.
+	if (base < 0.5)
+		return 2.0 * base * blend;
+	return 1.0 - 2.0 * (1.0 - base) * (1.0 - blend);
 }

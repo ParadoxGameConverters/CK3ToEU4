@@ -374,3 +374,30 @@ TEST(EU4World_RecolorerTests, colorSuiteRecolorsTricolorTexture)
 
 	ASSERT_TRUE(orig.compare(test));
 }
+
+TEST(EU4World_RecolorerTests, textureBlueChannelOverlaysTheColors)
+{
+	// Three pixels of a texture that is all color1, with blue at 64, 127 and 192.
+	EU4::coloredImage imageBlock;
+	imageBlock.color1 = commonItems::Color(std::array<int, 3>{100, 150, 200});
+	imageBlock.imageData = Magick::Image(Magick::Geometry(3, 1), Magick::ColorRGB(0, 0, 0));
+	imageBlock.imageData.alpha(true);
+	imageBlock.imageData.pixelColor(0, 0, Magick::ColorRGB(0, 0, 64.0 / 255.0));
+	imageBlock.imageData.pixelColor(1, 0, Magick::ColorRGB(0, 0, 127.0 / 255.0));
+	imageBlock.imageData.pixelColor(2, 0, Magick::ColorRGB(0, 0, 192.0 / 255.0));
+	const auto recolorerTest = EU4::Recolorer::craftTextureImage(imageBlock);
+
+	// Below 127, overlay darkens: 2 * blue * color.
+	const Magick::ColorRGB dark = recolorerTest.pixelColor(0, 0);
+	EXPECT_NEAR(2.0 * 64.0 / 255.0 * 100.0 / 255.0, dark.red(), 1.0 / 255.0);
+	EXPECT_NEAR(2.0 * 64.0 / 255.0 * 200.0 / 255.0, dark.blue(), 1.0 / 255.0);
+	// At 127, nearly unchanged.
+	const Magick::ColorRGB neutral = recolorerTest.pixelColor(1, 0);
+	EXPECT_NEAR(100.0 / 255.0, neutral.red(), 1.0 / 255.0);
+	EXPECT_NEAR(200.0 / 255.0, neutral.blue(), 1.0 / 255.0);
+	// Above 127, overlay lightens toward white: 1 - 2 * (1 - blue) * (1 - color).
+	const Magick::ColorRGB light = recolorerTest.pixelColor(2, 0);
+	EXPECT_NEAR(1.0 - 2.0 * (1.0 - 192.0 / 255.0) * (1.0 - 100.0 / 255.0), light.red(), 1.0 / 255.0);
+	EXPECT_NEAR(1.0 - 2.0 * (1.0 - 192.0 / 255.0) * (1.0 - 200.0 / 255.0), light.blue(), 1.0 / 255.0);
+	EXPECT_NEAR(1.0, light.alpha(), 1.0 / 255.0);
+}
