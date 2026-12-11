@@ -125,16 +125,17 @@ void EU4::FlagFoundry::craftFlag(const std::shared_ptr<Country>& country) const
 		coa = country->getTitle()->second->getCoA()->second;
 	}
 
-	auto generatedCoa = flagCrafter.craftFlagFromCoA(*coa);
 	try
 	{
+		auto generatedCoa = flagCrafter.craftFlagFromCoA(*coa);
 		generatedCoa = resizeToEU4Flag(generatedCoa);
 		generatedCoa.magick("TGA");
 		generatedCoa.write("flags.tmp/" + country->getTag() + ".tga");
 	}
 	catch (std::exception& e)
 	{
-		Log(LogLevel::Error) << "Failed exporting flag: " << e.what();
+		// A broken flag is no reason to stop the conversion.
+		Log(LogLevel::Warning) << "Failed crafting flag for " << country->getTag() << ": " << e.what();
 	}
 }
 

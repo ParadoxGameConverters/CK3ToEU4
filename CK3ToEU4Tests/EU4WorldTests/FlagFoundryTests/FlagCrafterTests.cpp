@@ -683,3 +683,34 @@ TEST(EU4World_FlagCrafterTests, emblemsHangingOffTheTopLeftEdgeAreDrawnInPart)
 	EXPECT_EQ(pixelAt(flag, 10, 110), (std::array<int, 3>{0, 0, 200})); // sub's right half
 	EXPECT_EQ(pixelAt(flag, 40, 110), (std::array<int, 3>{200, 0, 0})); // pattern
 }
+
+TEST(EU4World_FlagCrafterTests, emblemsTooSmallToSeeAreSkipped)
+{
+	const auto warehouse = std::make_shared<EU4::Warehouse>();
+	warehouse->loadImageFolders({"FlagFoundry"});
+	EU4::FlagCrafter flagCrafter;
+	flagCrafter.loadWarehouse(warehouse);
+
+	// 0.001 of 128 pixels is no pixel at all.
+	std::stringstream input;
+	input << "pattern = pattern_solid.dds\n";
+	input << "color1 = { 94 193 11 }\n";
+	input << "colored_emblem = {\n";
+	input << "texture = texture_solid2.dds\n";
+	input << "color1 = { 250 99 243 }\n";
+	input << "instance = { position = { 0.5 0.5 } scale = { 0.001 0.001 } rotation = 30 }\n";
+	input << "instance = { position = { 0.5 0.5 } scale = { 0.5 0.001 } }\n";
+	input << "}\n";
+	const CK3::CoatOfArms coa(input, 79);
+
+	std::stringstream input2;
+	input2 << "pattern = pattern_solid.dds\n";
+	input2 << "color1 = { 94 193 11 }\n";
+	const CK3::CoatOfArms plainCoa(input2, 80);
+
+	Magick::Image flag;
+	ASSERT_NO_THROW(flag = flagCrafter.craftFlagFromCoA(coa));
+	const auto plainFlag = flagCrafter.craftFlagFromCoA(plainCoa);
+
+	ASSERT_TRUE(flag.compare(plainFlag));
+}

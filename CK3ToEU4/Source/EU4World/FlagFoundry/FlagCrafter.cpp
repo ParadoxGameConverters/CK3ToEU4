@@ -172,6 +172,8 @@ std::pair<Magick::Image, Magick::Image> EU4::FlagCrafter::imposeEmblemInstanceOn
 		targetWidth = static_cast<size_t>(scale->first * static_cast<double>(width));
 		targetHeight = static_cast<size_t>(scale->second * static_cast<double>(height));
 	}
+	if (targetWidth == 0 || targetHeight == 0)
+		return imagePair; // Too small to see, and ImageMagick won't resize to nothing.
 	if (instance.getRotation() != 0.0)
 	{
 		const auto side = std::max(targetWidth, targetHeight);
