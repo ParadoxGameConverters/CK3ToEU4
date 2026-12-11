@@ -449,3 +449,32 @@ TEST(EU4World_FlagCrafterTests, emblemsWithMissingTexturesAreNotDrawn)
 	ASSERT_TRUE(flag.compare(plainFlag)); // Just the green pattern, no black squares.
 	EXPECT_EQ(pixelAt(flag, 64, 64), (std::array<int, 3>{94, 193, 11}));
 }
+
+TEST(EU4World_FlagCrafterTests, subsAreDrawnOverTheCoatsOwnEmblems)
+{
+	const auto warehouse = std::make_shared<EU4::Warehouse>();
+	warehouse->loadImageFolders({"FlagFoundry"});
+	EU4::FlagCrafter flagCrafter;
+	flagCrafter.loadWarehouse(warehouse);
+
+	// A full-size magenta emblem on the main coat, and a red sub in the upper left quarter. The sub is drawn last.
+	std::stringstream input;
+	input << "pattern = pattern_solid.dds\n";
+	input << "color1 = { 94 193 11 }\n";
+	input << "colored_emblem = {\n";
+	input << "texture = texture_solid2.dds\n";
+	input << "color1 = { 200 0 200 }\n";
+	input << "}\n";
+	input << "sub = {\n";
+	input << "instance = { offset = { 0.0 0.0 } scale = { 0.5 0.5 } }\n";
+	input << "pattern = pattern_solid.dds\n";
+	input << "color1 = { 200 0 0 }\n";
+	input << "}\n";
+	const CK3::CoatOfArms coa(input, 79);
+
+	const auto flag = flagCrafter.craftFlagFromCoA(coa);
+
+	EXPECT_EQ(pixelAt(flag, 20, 20), (std::array<int, 3>{200, 0, 0}));	  // sub
+	EXPECT_NE(pixelAt(flag, 100, 100), (std::array<int, 3>{94, 193, 11})); // emblem covers the pattern elsewhere
+	EXPECT_GT(pixelAt(flag, 100, 100)[2], 150);
+}

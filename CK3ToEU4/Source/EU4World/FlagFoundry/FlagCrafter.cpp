@@ -38,9 +38,10 @@ Magick::Image EU4::FlagCrafter::craftFlagFromCoA(const CK3::CoatOfArms& coa) con
 	const auto coloredEmblems = warehouse->getColoredTextures(coa.getColoredEmblems());
 	const auto texturedEmblems = warehouse->getTexturedTextures(coa.getTexturedEmblems());
 
-	imagePair = processSubsOnImage(imagePair, subs);
+	// CK3 draws the coat's own emblems first and the subs over them.
 	imagePair = processEmblemsOnImage(imagePair, coloredEmblems);
 	imagePair = processEmblemsOnImage(imagePair, texturedEmblems);
+	imagePair = processSubsOnImage(imagePair, subs);
 
 	if (coa.getID()) // subcoats won't have an ID.
 		warehouse->storeCoA(coa.getID(), imagePair.first);
