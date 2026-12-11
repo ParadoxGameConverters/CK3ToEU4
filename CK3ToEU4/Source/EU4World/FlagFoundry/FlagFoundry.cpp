@@ -64,7 +64,7 @@ void EU4::FlagFoundry::generateFlags(const std::map<std::string, std::shared_ptr
 			if (commonItems::DoesFileExist("configurables/dynastyflags/" + std::to_string(dynastyID) + ".tga"))
 			{
 				std::filesystem::copy_file("configurables/dynastyflags/" + std::to_string(dynastyID) + ".tga",
-					 "flags.tmp" + country.first + ".tga",
+					 "flags.tmp/" + country.first + ".tga",
 					 std::filesystem::copy_options::overwrite_existing);
 				continue; // and this country is done.
 			}
