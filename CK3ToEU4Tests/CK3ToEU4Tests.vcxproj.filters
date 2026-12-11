@@ -514,6 +514,9 @@
     <CopyFileToFolders Include="TestFiles\FlagFoundry\patterns\pattern_solid.dds">
       <Filter>TestFiles\FlagFoundry\patterns</Filter>
     </CopyFileToFolders>
+    <CopyFileToFolders Include="TestFiles\FlagFoundry\patterns\pattern_solid_bc7.dds">
+      <Filter>TestFiles\FlagFoundry\patterns</Filter>
+    </CopyFileToFolders>
     <CopyFileToFolders Include="TestFiles\FlagFoundry\patterns\pattern_tricolor.dds">
       <Filter>TestFiles\FlagFoundry\patterns</Filter>
     </CopyFileToFolders>

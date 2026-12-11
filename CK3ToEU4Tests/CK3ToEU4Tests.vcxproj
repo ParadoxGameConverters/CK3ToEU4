@@ -277,6 +277,9 @@
     <CopyFileToFolders Include="TestFiles\FlagFoundry\patterns\pattern_solid.dds">
       <DestinationFolders Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(OutDir)/FlagFoundry/patterns</DestinationFolders>
     </CopyFileToFolders>
+    <CopyFileToFolders Include="TestFiles\FlagFoundry\patterns\pattern_solid_bc7.dds">
+      <DestinationFolders Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(OutDir)/FlagFoundry/patterns</DestinationFolders>
+    </CopyFileToFolders>
     <CopyFileToFolders Include="TestFiles\FlagFoundry\patterns\pattern_tricolor.dds">
       <DestinationFolders Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(OutDir)/FlagFoundry/patterns</DestinationFolders>
     </CopyFileToFolders>
