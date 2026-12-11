@@ -315,6 +315,9 @@
     <ClCompile Include="EU4WorldTests\FlagFoundryTests\FlagCrafterTests.cpp">
       <Filter>EU4WorldTests\FlagFoundryTests</Filter>
     </ClCompile>
+    <ClCompile Include="EU4WorldTests\FlagFoundryTests\FlagFoundryTests.cpp">
+      <Filter>EU4WorldTests\FlagFoundryTests</Filter>
+    </ClCompile>
     <ClCompile Include="MapperTests\ReligionDefinitionMapper\ReligionDefinitionMapperTests.cpp">
       <Filter>MapperTests\ReligionDefinitionMapperTests</Filter>
     </ClCompile>

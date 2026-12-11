@@ -128,6 +128,7 @@ void EU4::FlagFoundry::craftFlag(const std::shared_ptr<Country>& country) const
 	auto generatedCoa = flagCrafter.craftFlagFromCoA(*coa);
 	try
 	{
+		generatedCoa = resizeToEU4Flag(generatedCoa);
 		generatedCoa.magick("TGA");
 		generatedCoa.write("flags.tmp/" + country->getTag() + ".tga");
 	}
@@ -135,6 +136,19 @@ void EU4::FlagFoundry::craftFlag(const std::shared_ptr<Country>& country) const
 	{
 		Log(LogLevel::Error) << "Failed exporting flag: " << e.what();
 	}
+}
+
+Magick::Image EU4::FlagFoundry::resizeToEU4Flag(const Magick::Image& flag)
+{
+	// Our canvas is the size of the CK3 pattern, which can be 128x128 or 256x256. EU4 wants its flags at 128x128.
+	if (flag.size().width() == 128 && flag.size().height() == 128)
+		return flag;
+
+	auto resizedFlag = flag;
+	auto geometry = Magick::Geometry(128, 128);
+	geometry.aspect(true);
+	resizedFlag.resize(geometry); // Plain resize averages the pixels when shrinking, unlike adaptiveResize.
+	return resizedFlag;
 }
 
 void EU4::FlagFoundry::craftRebelFlag(const Configuration& theConfiguration, const GeneratedReligion& religion, const Mods& mods) const

@@ -97,6 +97,7 @@
     <ClCompile Include="CK3WorldTests\TitleTests\TitleTests.cpp" />
     <ClCompile Include="ConfigurationTests\ConfigurationTests.cpp" />
     <ClCompile Include="EU4WorldTests\FlagFoundryTests\FlagCrafterTests.cpp" />
+    <ClCompile Include="EU4WorldTests\FlagFoundryTests\FlagFoundryTests.cpp" />
     <ClCompile Include="EU4WorldTests\FlagFoundryTests\RecolorerTests.cpp" />
     <ClCompile Include="EU4WorldTests\CountryTests\MonarchNamesTests.cpp" />
     <ClCompile Include="EU4WorldTests\IdeaTests\NationalIdeasTests.cpp" />
