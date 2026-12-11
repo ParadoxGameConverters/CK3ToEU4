@@ -418,3 +418,34 @@ TEST(EU4World_FlagCrafterTests, deeperSubsAreDrawnFirst)
 	EXPECT_EQ(pixelAt(flag, 64, 64), pixelAt(flag, 20, 20)); // overlap is red
 	EXPECT_EQ(pixelAt(flag, 110, 110), (std::array<int, 3>{0, 0, 200}));
 }
+
+TEST(EU4World_FlagCrafterTests, emblemsWithMissingTexturesAreNotDrawn)
+{
+	const auto warehouse = std::make_shared<EU4::Warehouse>();
+	warehouse->loadImageFolders({"FlagFoundry"});
+	EU4::FlagCrafter flagCrafter;
+	flagCrafter.loadWarehouse(warehouse);
+
+	std::stringstream input;
+	input << "pattern = pattern_solid.dds\n";
+	input << "color1 = { 94 193 11 }\n";
+	input << "colored_emblem = {\n";
+	input << "texture = nonexistent_texture.dds\n";
+	input << "color1 = { 250 99 243 }\n";
+	input << "}\n";
+	input << "colored_emblem = {\n"; // no texture at all
+	input << "color1 = { 250 99 243 }\n";
+	input << "}\n";
+	const CK3::CoatOfArms coa(input, 79);
+
+	std::stringstream input2;
+	input2 << "pattern = pattern_solid.dds\n";
+	input2 << "color1 = { 94 193 11 }\n";
+	const CK3::CoatOfArms plainCoa(input2, 80);
+
+	const auto flag = flagCrafter.craftFlagFromCoA(coa);
+	const auto plainFlag = flagCrafter.craftFlagFromCoA(plainCoa);
+
+	ASSERT_TRUE(flag.compare(plainFlag)); // Just the green pattern, no black squares.
+	EXPECT_EQ(pixelAt(flag, 64, 64), (std::array<int, 3>{94, 193, 11}));
+}

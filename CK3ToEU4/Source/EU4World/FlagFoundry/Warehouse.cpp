@@ -97,9 +97,8 @@ std::vector<std::pair<CK3::Emblem, Magick::Image>> EU4::Warehouse::getTextures(c
 	{
 		if (!emblem.getTexture())
 		{
-			// This is a broken texture. Return black image.
-			Log(LogLevel::Warning) << "Emblem is missing a texture. Defaulting to black.";
-			toReturn.emplace_back(std::pair(emblem, Magick::Image(Magick::Geometry(128, 128), Magick::ColorRGB(0, 0, 0))));
+			// This is a broken texture. We won't draw it.
+			Log(LogLevel::Warning) << "Emblem is missing a texture. Skipping it.";
 			continue;
 		}
 
@@ -149,8 +148,7 @@ std::vector<std::pair<CK3::Emblem, Magick::Image>> EU4::Warehouse::getTextures(c
 			}
 			if (actualFolder.empty())
 			{
-				Log(LogLevel::Warning) << "Emblem uses invalid texture: " << newImageBlock.patternName << ", defaulting to black.";
-				toReturn.emplace_back(std::pair(emblem, Magick::Image(Magick::Geometry(128, 128), Magick::ColorRGB(0, 0, 0))));
+				Log(LogLevel::Warning) << "Emblem uses invalid texture: " << newImageBlock.patternName << ", skipping it.";
 				continue;
 			}
 			try
@@ -159,8 +157,7 @@ std::vector<std::pair<CK3::Emblem, Magick::Image>> EU4::Warehouse::getTextures(c
 			}
 			catch (std::exception& e)
 			{
-				Log(LogLevel::Warning) << "Emblem uses invalid texture: " << newImageBlock.patternName << ", defaulting to black. (" << e.what() << ")";
-				toReturn.emplace_back(std::pair(emblem, Magick::Image(Magick::Geometry(128, 128), Magick::ColorRGB(0, 0, 0))));
+				Log(LogLevel::Warning) << "Emblem uses invalid texture: " << newImageBlock.patternName << ", skipping it. (" << e.what() << ")";
 				continue;
 			}
 		}
