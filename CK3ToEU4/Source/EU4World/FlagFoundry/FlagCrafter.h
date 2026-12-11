@@ -29,10 +29,11 @@ class FlagCrafter
 		 const std::vector<std::pair<CK3::Emblem, Magick::Image>>& emblems) const;
 	[[nodiscard]] std::pair<Magick::Image, Magick::Image> processSubsOnImage(const std::pair<Magick::Image, Magick::Image>& imagePair,
 		 const std::vector<std::pair<CK3::CoatOfArms, Magick::Image>>& subs) const;
-	[[nodiscard]] std::pair<Magick::Image, Magick::Image> imposeEmblemInstancesOnImage(const std::pair<Magick::Image, Magick::Image>& imagePair,
-		 const std::vector<CK3::EmblemInstance>& instances,
+	[[nodiscard]] static std::pair<Magick::Image, Magick::Image> imposeEmblemInstanceOnImage(const std::pair<Magick::Image, Magick::Image>& imagePair,
+		 const CK3::EmblemInstance& instance,
 		 const Magick::Image& emblem,
-		 const std::vector<int>& masks) const;
+		 const std::vector<int>& masks);
+	static void sortInstancesByDepth(std::vector<std::pair<CK3::EmblemInstance, size_t>>& instances);
 
 	std::shared_ptr<Warehouse> warehouse;
 };

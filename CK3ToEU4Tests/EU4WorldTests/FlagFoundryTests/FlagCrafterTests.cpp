@@ -3,7 +3,19 @@
 #include "../CK3ToEU4/Source/EU4World/FlagFoundry/Warehouse.h"
 #include "Magick++.h"
 #include "gtest/gtest.h"
+#include <cmath>
 #include <fstream>
+
+namespace
+{
+std::array<int, 3> pixelAt(const Magick::Image& image, const size_t x, const size_t y)
+{
+	const Magick::ColorRGB color = image.pixelColor(static_cast<ssize_t>(x), static_cast<ssize_t>(y));
+	return {static_cast<int>(std::lround(color.red() * 255.0)),
+		 static_cast<int>(std::lround(color.green() * 255.0)),
+		 static_cast<int>(std::lround(color.blue() * 255.0))};
+}
+} // namespace
 
 TEST(EU4World_FlagCrafterTests, emblemOverlayOnPattern)
 {
@@ -275,4 +287,134 @@ TEST(EU4World_FlagCrafterTests, almeriaTheFinalTestFromHell)
 
 	laFabricaDeColor.clear();
 	ASSERT_TRUE(orig.compare(test));
+}
+
+
+TEST(EU4World_FlagCrafterTests, deeperEmblemInstancesAreDrawnFirst)
+{
+	const auto warehouse = std::make_shared<EU4::Warehouse>();
+	warehouse->loadImageFolders({"FlagFoundry"});
+	EU4::FlagCrafter flagCrafter;
+	flagCrafter.loadWarehouse(warehouse);
+
+	// Green square is defined first, but it sits deeper, so CK3 draws it behind the magenta one.
+	std::stringstream input;
+	input << "pattern = pattern_solid.dds\n";
+	input << "color1 = { 94 193 11 }\n";
+	input << "colored_emblem = {\n";
+	input << "texture = texture_solid2.dds\n";
+	input << "color1 = { 0 200 0 }\n";
+	input << "instance = { position = { 0.4 0.5 } scale = { 0.5 0.5 } depth = 1.01 }\n";
+	input << "}\n";
+	input << "colored_emblem = {\n";
+	input << "texture = texture_solid2.dds\n";
+	input << "color1 = { 200 0 200 }\n";
+	input << "instance = { position = { 0.6 0.5 } scale = { 0.5 0.5 } }\n";
+	input << "}\n";
+	const CK3::CoatOfArms coa(input, 79);
+
+	// This is the same flag with the magenta square simply defined last.
+	std::stringstream input2;
+	input2 << "pattern = pattern_solid.dds\n";
+	input2 << "color1 = { 94 193 11 }\n";
+	input2 << "colored_emblem = {\n";
+	input2 << "texture = texture_solid2.dds\n";
+	input2 << "color1 = { 0 200 0 }\n";
+	input2 << "instance = { position = { 0.4 0.5 } scale = { 0.5 0.5 } }\n";
+	input2 << "}\n";
+	input2 << "colored_emblem = {\n";
+	input2 << "texture = texture_solid2.dds\n";
+	input2 << "color1 = { 200 0 200 }\n";
+	input2 << "instance = { position = { 0.6 0.5 } scale = { 0.5 0.5 } }\n";
+	input2 << "}\n";
+	const CK3::CoatOfArms coa2(input2, 80);
+
+	// And this one has the green square defined last, but deeper.
+	std::stringstream input3;
+	input3 << "pattern = pattern_solid.dds\n";
+	input3 << "color1 = { 94 193 11 }\n";
+	input3 << "colored_emblem = {\n";
+	input3 << "texture = texture_solid2.dds\n";
+	input3 << "color1 = { 200 0 200 }\n";
+	input3 << "instance = { position = { 0.6 0.5 } scale = { 0.5 0.5 } }\n";
+	input3 << "}\n";
+	input3 << "colored_emblem = {\n";
+	input3 << "texture = texture_solid2.dds\n";
+	input3 << "color1 = { 0 200 0 }\n";
+	input3 << "instance = { position = { 0.4 0.5 } scale = { 0.5 0.5 } depth = 1.01 }\n";
+	input3 << "}\n";
+	const CK3::CoatOfArms coa3(input3, 81);
+
+	const auto deepGreenFirst = flagCrafter.craftFlagFromCoA(coa);
+	const auto magentaLast = flagCrafter.craftFlagFromCoA(coa2);
+	const auto deepGreenLast = flagCrafter.craftFlagFromCoA(coa3);
+
+	ASSERT_TRUE(deepGreenFirst.compare(magentaLast));
+	ASSERT_TRUE(deepGreenLast.compare(magentaLast));
+	EXPECT_EQ(pixelAt(magentaLast, 64, 64), pixelAt(magentaLast, 90, 64)); // overlap is magenta
+	EXPECT_NE(pixelAt(magentaLast, 64, 64), pixelAt(magentaLast, 38, 64)); // green shows only left of the overlap
+}
+
+TEST(EU4World_FlagCrafterTests, instancesOfOneEmblemAreDrawnInDepthOrder)
+{
+	const auto warehouse = std::make_shared<EU4::Warehouse>();
+	warehouse->loadImageFolders({"FlagFoundry"});
+	EU4::FlagCrafter flagCrafter;
+	flagCrafter.loadWarehouse(warehouse);
+
+	// The first, larger instance sits deeper, so the second, smaller one is drawn over it. In file order it would be hidden.
+	std::stringstream input;
+	input << "pattern = pattern_solid.dds\n";
+	input << "color1 = { 94 193 11 }\n";
+	input << "colored_emblem = {\n";
+	input << "texture = texture_solid2.dds\n";
+	input << "color1 = { 0 200 0 }\n";
+	input << "instance = { position = { 0.5 0.5 } scale = { 0.8 0.8 } depth = 2.01 }\n";
+	input << "instance = { position = { 0.5 0.5 } scale = { 0.2 0.2 } }\n";
+	input << "}\n";
+	input << "colored_emblem = {\n";
+	input << "texture = texture_solid2.dds\n";
+	input << "color1 = { 200 0 200 }\n";
+	input << "instance = { position = { 0.5 0.5 } scale = { 0.5 0.5 } depth = 1.01 }\n";
+	input << "}\n";
+	const CK3::CoatOfArms coa(input, 79);
+
+	const auto flag = flagCrafter.craftFlagFromCoA(coa);
+
+	const auto green = pixelAt(flag, 64, 64);		// small green square on top
+	const auto magenta = pixelAt(flag, 40, 64);	// magenta square in the middle
+	const auto bigGreen = pixelAt(flag, 20, 64); // large green square at the back
+	EXPECT_EQ(green, bigGreen);
+	EXPECT_NE(green, magenta);
+	EXPECT_GT(magenta[0], 150);
+	EXPECT_GT(green[1], 150);
+}
+
+TEST(EU4World_FlagCrafterTests, deeperSubsAreDrawnFirst)
+{
+	const auto warehouse = std::make_shared<EU4::Warehouse>();
+	warehouse->loadImageFolders({"FlagFoundry"});
+	EU4::FlagCrafter flagCrafter;
+	flagCrafter.loadWarehouse(warehouse);
+
+	// The blue sub is defined second but sits deeper, so the red sub covers the overlap.
+	std::stringstream input;
+	input << "pattern = pattern_solid.dds\n";
+	input << "color1 = { 94 193 11 }\n";
+	input << "sub = {\n";
+	input << "instance = { offset = { 0.0 0.0 } scale = { 0.6 0.6 } }\n";
+	input << "pattern = pattern_solid.dds\n";
+	input << "color1 = { 200 0 0 }\n";
+	input << "}\n";
+	input << "sub = {\n";
+	input << "instance = { offset = { 0.4 0.4 } scale = { 0.6 0.6 } depth = 1.01 }\n";
+	input << "pattern = pattern_solid.dds\n";
+	input << "color1 = { 0 0 200 }\n";
+	input << "}\n";
+	const CK3::CoatOfArms coa(input, 79);
+
+	const auto flag = flagCrafter.craftFlagFromCoA(coa);
+
+	EXPECT_EQ(pixelAt(flag, 64, 64), pixelAt(flag, 20, 20)); // overlap is red
+	EXPECT_EQ(pixelAt(flag, 110, 110), (std::array<int, 3>{0, 0, 200}));
 }

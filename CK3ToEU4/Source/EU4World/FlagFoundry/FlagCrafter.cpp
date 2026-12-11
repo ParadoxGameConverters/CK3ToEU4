@@ -6,6 +6,7 @@
 #include "Magick++.h"
 #include "OSCompatibilityLayer.h"
 #include "Warehouse.h"
+#include <algorithm>
 
 /*
  * This class operates on image pairs. First of the two is a working image, one we slice and dice and copy stuff onto.
@@ -53,24 +54,30 @@ std::pair<Magick::Image, Magick::Image> EU4::FlagCrafter::processEmblemsOnImage(
 	if (emblems.empty())
 		return imagePair;
 
-	auto workingImage = imagePair;
-
-	for (const auto& emblemPair: emblems)
+	// Gather all instances of all emblems so we can draw them in depth order.
+	std::vector<std::pair<CK3::EmblemInstance, size_t>> instances; // instance and the index of its emblem
+	for (size_t index = 0; index < emblems.size(); ++index)
 	{
-		if (emblemPair.first.getInstances().empty())
+		if (emblems[index].first.getInstances().empty())
 		{
 			// We need at least a nominal emblem instance.
 			CK3::EmblemInstance emblemInstance;
 			emblemInstance.defaultPosition();
-			std::vector<CK3::EmblemInstance> emblemVector = {emblemInstance};
-			workingImage = imposeEmblemInstancesOnImage(workingImage, emblemVector, emblemPair.second, emblemPair.first.getMask());
+			instances.emplace_back(emblemInstance, index);
 		}
 		else
 		{
-			// Run them all.
-			workingImage = imposeEmblemInstancesOnImage(workingImage, emblemPair.first.getInstances(), emblemPair.second, emblemPair.first.getMask());
+			for (const auto& instance: emblems[index].first.getInstances())
+				instances.emplace_back(instance, index);
 		}
 	}
+	sortInstancesByDepth(instances);
+
+	auto workingImage = imagePair;
+
+	// Run them all.
+	for (const auto& [instance, index]: instances)
+		workingImage = imposeEmblemInstanceOnImage(workingImage, instance, emblems[index].second, emblems[index].first.getMask());
 
 	return workingImage;
 }
@@ -81,163 +88,174 @@ std::pair<Magick::Image, Magick::Image> EU4::FlagCrafter::processSubsOnImage(con
 	if (subs.empty())
 		return imagePair;
 
-	auto workingImagePair = imagePair;
-
-	for (const auto& subPair: subs)
+	// Same as emblems, subs are drawn in depth order.
+	std::vector<std::pair<CK3::EmblemInstance, size_t>> instances; // instance and the index of its sub
+	for (size_t index = 0; index < subs.size(); ++index)
 	{
-		if (subPair.first.getInstances().empty())
+		if (subs[index].first.getInstances().empty())
 		{
 			// We need at least a nominal emblem instance.
 			CK3::EmblemInstance emblemInstance;
 			emblemInstance.defaultOffset();
-			std::vector<CK3::EmblemInstance> emblemVector = {emblemInstance};
-			workingImagePair = imposeEmblemInstancesOnImage(workingImagePair, emblemVector, subPair.second, std::vector<int>{});
+			instances.emplace_back(emblemInstance, index);
 		}
 		else
 		{
-			// Run them all.
-			workingImagePair = imposeEmblemInstancesOnImage(workingImagePair, subPair.first.getInstances(), subPair.second, std::vector<int>{});
+			for (const auto& instance: subs[index].first.getInstances())
+				instances.emplace_back(instance, index);
 		}
 	}
+	sortInstancesByDepth(instances);
+
+	auto workingImagePair = imagePair;
+
+	// Run them all.
+	for (const auto& [instance, index]: instances)
+		workingImagePair = imposeEmblemInstanceOnImage(workingImagePair, instance, subs[index].second, std::vector<int>{});
 
 	return workingImagePair;
 }
 
+void EU4::FlagCrafter::sortInstancesByDepth(std::vector<std::pair<CK3::EmblemInstance, size_t>>& instances)
+{
+	// CK3 draws instances back to front: higher depth is further back, default depth 0 is in front, and instances of equal depth
+	// keep their order from the definition.
+	std::ranges::stable_sort(instances, std::ranges::greater(), [](const auto& entry) {
+		return entry.first.getDepth();
+	});
+}
 
-std::pair<Magick::Image, Magick::Image> EU4::FlagCrafter::imposeEmblemInstancesOnImage(const std::pair<Magick::Image, Magick::Image>& imagePair,
-	 const std::vector<CK3::EmblemInstance>& instances,
+std::pair<Magick::Image, Magick::Image> EU4::FlagCrafter::imposeEmblemInstanceOnImage(const std::pair<Magick::Image, Magick::Image>& imagePair,
+	 const CK3::EmblemInstance& instance,
 	 const Magick::Image& emblem,
-	 const std::vector<int>& masks) const
+	 const std::vector<int>& masks)
 {
 	auto workingImage = imagePair.first;
 
 	const auto height = workingImage.baseRows();
 	const auto width = workingImage.baseColumns();
 
-	for (const auto& instance: instances)
+	auto workingEmblem = emblem;
+
+	// Rescale emblem
+	if (!instance.getScale().empty())
 	{
-		auto workingEmblem = emblem;
-
-		// Rescale emblem
-		if (!instance.getScale().empty())
+		if (instance.getScale().size() != 2)
 		{
-			if (instance.getScale().size() != 2)
-			{
-				Log(LogLevel::Warning) << "Invalid emblem instance scale command, array size: " << instance.getScale().size();
-				continue;
-			}
-			auto scaleX = instance.getScale()[0];
-			auto scaleY = instance.getScale()[1];
-			if (scaleX < 0)
-			{
-				scaleX = 0 - scaleX;
-				workingEmblem.flop();
-			}
-			if (scaleY < 0)
-			{
-				scaleY = 0 - scaleY;
-				workingEmblem.flip();
-			}
-			const auto targetWidth = scaleX * static_cast<double>(width);
-			const auto targetHeight = scaleY * static_cast<double>(height);
-			auto geometry = Magick::Geometry(static_cast<size_t>(targetWidth), static_cast<size_t>(targetHeight));
-			geometry.aspect(true);
-			workingEmblem.adaptiveResize(geometry);
+			Log(LogLevel::Warning) << "Invalid emblem instance scale command, array size: " << instance.getScale().size();
+			return imagePair;
 		}
-
-		// Rotate emblem
-		if (instance.getRotation() != 0.0)
+		auto scaleX = instance.getScale()[0];
+		auto scaleY = instance.getScale()[1];
+		if (scaleX < 0)
 		{
-			workingEmblem.backgroundColor(Magick::Color("none"));
-			workingEmblem.rotate(instance.getRotation());
+			scaleX = 0 - scaleX;
+			workingEmblem.flop();
 		}
-
-		// Position and clip emblem
-		if (!instance.getPosition().empty()) // We won't paste anything without a position - which should only happen on user error.
+		if (scaleY < 0)
 		{
-			if (instance.getPosition().size() != 2)
-			{
-				Log(LogLevel::Warning) << "Invalid emblem instance position command, array size: " << instance.getPosition().size();
-				continue;
-			}
-			const auto targetX =
-				 static_cast<size_t>(instance.getPosition()[0] * static_cast<double>(width) - static_cast<double>(workingEmblem.size().width()) / 2.0);
-			const auto targetY =
-				 static_cast<size_t>(instance.getPosition()[1] * static_cast<double>(height) - static_cast<double>(workingEmblem.size().height()) / 2.0);
+			scaleY = 0 - scaleY;
+			workingEmblem.flip();
+		}
+		const auto targetWidth = scaleX * static_cast<double>(width);
+		const auto targetHeight = scaleY * static_cast<double>(height);
+		auto geometry = Magick::Geometry(static_cast<size_t>(targetWidth), static_cast<size_t>(targetHeight));
+		geometry.aspect(true);
+		workingEmblem.adaptiveResize(geometry);
+	}
 
-			// Now it's time for a mask.
-			if (masks.size() == 3)
+	// Rotate emblem
+	if (instance.getRotation() != 0.0)
+	{
+		workingEmblem.backgroundColor(Magick::Color("none"));
+		workingEmblem.rotate(instance.getRotation());
+	}
+
+	// Position and clip emblem
+	if (!instance.getPosition().empty()) // We won't paste anything without a position - which should only happen on user error.
+	{
+		if (instance.getPosition().size() != 2)
+		{
+			Log(LogLevel::Warning) << "Invalid emblem instance position command, array size: " << instance.getPosition().size();
+			return imagePair;
+		}
+		const auto targetX =
+			 static_cast<size_t>(instance.getPosition()[0] * static_cast<double>(width) - static_cast<double>(workingEmblem.size().width()) / 2.0);
+		const auto targetY =
+			 static_cast<size_t>(instance.getPosition()[1] * static_cast<double>(height) - static_cast<double>(workingEmblem.size().height()) / 2.0);
+
+		// Now it's time for a mask.
+		if (masks.size() == 3)
+		{
+			// Masks are 3-int vectors containing nothing but { 0|1, 0|2, 0|3 }, telling us which color of original pattern to use to clip emblem.
+			// We support any number of masks. The same emblem will be sliced 3 times if needed and portions pasted separately.
+			for (auto mask: masks)
 			{
-				// Masks are 3-int vectors containing nothing but { 0|1, 0|2, 0|3 }, telling us which color of original pattern to use to clip emblem.
-				// We support any number of masks. The same emblem will be sliced 3 times if needed and portions pasted separately.
-				for (auto mask: masks)
+				if (mask == 1)
 				{
-					if (mask == 1)
-					{
-						// clip against red. Translation: Show only those parts of the emblem that match the pattern's original red.
-						// We know this to be in fact greeninverse channel of the pattern.
-						auto greenInverse = imagePair.second;
-						greenInverse.channel(MagickCore::GreenChannel);
-						greenInverse.negate();
-						// Create a faux new image, transparent, and put emblem into proper position
-						auto faux = Magick::Image(Magick::Geometry(workingImage.size().width(), workingImage.size().height()), Magick::Color("transparent"));
-						faux.composite(workingEmblem, targetX, targetY, MagickCore::OverCompositeOp);
-						// Extract the alpha channel and exclude whatever is supposed to be masked
-						auto fauxAlpha = faux;
-						fauxAlpha.channel(MagickCore::AlphaChannel);
-						fauxAlpha.composite(greenInverse, "0x0", MagickCore::DarkenCompositeOp);
-						// Put the alpha channel back in
-						faux.composite(fauxAlpha, "0x0", MagickCore::CopyAlphaCompositeOp);
-						// And paste the faux layer onto the horse.
-						workingImage.composite(faux, "0x0", MagickCore::OverCompositeOp);
-					}
-					else if (mask == 2)
-					{
-						// identical to before but with green channel.
-						auto green = imagePair.second;
-						green.channel(MagickCore::GreenChannel);
-						auto faux = Magick::Image(Magick::Geometry(workingImage.size().width(), workingImage.size().height()), Magick::Color("transparent"));
-						faux.composite(workingEmblem, targetX, targetY, MagickCore::OverCompositeOp);
-						auto fauxAlpha = faux;
-						fauxAlpha.channel(MagickCore::AlphaChannel);
-						fauxAlpha.composite(green, "0x0", MagickCore::DarkenCompositeOp);
-						faux.composite(fauxAlpha, "0x0", MagickCore::CopyAlphaCompositeOp);
-						workingImage.composite(faux, "0x0", MagickCore::OverCompositeOp);
-					}
-					else if (mask == 3)
-					{
-						// ditto, blue channel.
-						auto blue = imagePair.second;
-						blue.channel(MagickCore::BlueChannel);
-						auto faux = Magick::Image(Magick::Geometry(workingImage.size().width(), workingImage.size().height()), Magick::Color("transparent"));
-						faux.composite(workingEmblem, targetX, targetY, MagickCore::OverCompositeOp);
-						auto fauxAlpha = faux;
-						fauxAlpha.channel(MagickCore::AlphaChannel);
-						fauxAlpha.composite(blue, "0x0", MagickCore::DarkenCompositeOp);
-						faux.composite(fauxAlpha, "0x0", MagickCore::CopyAlphaCompositeOp);
-						workingImage.composite(faux, "0x0", MagickCore::OverCompositeOp);
-					}
+					// clip against red. Translation: Show only those parts of the emblem that match the pattern's original red.
+					// We know this to be in fact greeninverse channel of the pattern.
+					auto greenInverse = imagePair.second;
+					greenInverse.channel(MagickCore::GreenChannel);
+					greenInverse.negate();
+					// Create a faux new image, transparent, and put emblem into proper position
+					auto faux = Magick::Image(Magick::Geometry(workingImage.size().width(), workingImage.size().height()), Magick::Color("transparent"));
+					faux.composite(workingEmblem, targetX, targetY, MagickCore::OverCompositeOp);
+					// Extract the alpha channel and exclude whatever is supposed to be masked
+					auto fauxAlpha = faux;
+					fauxAlpha.channel(MagickCore::AlphaChannel);
+					fauxAlpha.composite(greenInverse, "0x0", MagickCore::DarkenCompositeOp);
+					// Put the alpha channel back in
+					faux.composite(fauxAlpha, "0x0", MagickCore::CopyAlphaCompositeOp);
+					// And paste the faux layer onto the horse.
+					workingImage.composite(faux, "0x0", MagickCore::OverCompositeOp);
+				}
+				else if (mask == 2)
+				{
+					// identical to before but with green channel.
+					auto green = imagePair.second;
+					green.channel(MagickCore::GreenChannel);
+					auto faux = Magick::Image(Magick::Geometry(workingImage.size().width(), workingImage.size().height()), Magick::Color("transparent"));
+					faux.composite(workingEmblem, targetX, targetY, MagickCore::OverCompositeOp);
+					auto fauxAlpha = faux;
+					fauxAlpha.channel(MagickCore::AlphaChannel);
+					fauxAlpha.composite(green, "0x0", MagickCore::DarkenCompositeOp);
+					faux.composite(fauxAlpha, "0x0", MagickCore::CopyAlphaCompositeOp);
+					workingImage.composite(faux, "0x0", MagickCore::OverCompositeOp);
+				}
+				else if (mask == 3)
+				{
+					// ditto, blue channel.
+					auto blue = imagePair.second;
+					blue.channel(MagickCore::BlueChannel);
+					auto faux = Magick::Image(Magick::Geometry(workingImage.size().width(), workingImage.size().height()), Magick::Color("transparent"));
+					faux.composite(workingEmblem, targetX, targetY, MagickCore::OverCompositeOp);
+					auto fauxAlpha = faux;
+					fauxAlpha.channel(MagickCore::AlphaChannel);
+					fauxAlpha.composite(blue, "0x0", MagickCore::DarkenCompositeOp);
+					faux.composite(fauxAlpha, "0x0", MagickCore::CopyAlphaCompositeOp);
+					workingImage.composite(faux, "0x0", MagickCore::OverCompositeOp);
 				}
 			}
-			else
-			{
-				// No masks, straight clip.
-				workingImage.composite(workingEmblem, targetX, targetY, MagickCore::OverCompositeOp);
-			}
 		}
-
-		// Position sub
-		if (!instance.getOffset().empty()) // We won't paste anything without a position - which should only happen on user error.
+		else
 		{
-			if (instance.getOffset().size() != 2)
-			{
-				Log(LogLevel::Warning) << "Invalid emblem instance position command, array size: " << instance.getPosition().size();
-				continue;
-			}
-			const auto targetX = static_cast<size_t>(instance.getOffset()[0] * static_cast<double>(width));
-			const auto targetY = static_cast<size_t>(instance.getOffset()[1] * static_cast<double>(height));
+			// No masks, straight clip.
 			workingImage.composite(workingEmblem, targetX, targetY, MagickCore::OverCompositeOp);
 		}
+	}
+
+	// Position sub
+	if (!instance.getOffset().empty()) // We won't paste anything without a position - which should only happen on user error.
+	{
+		if (instance.getOffset().size() != 2)
+		{
+			Log(LogLevel::Warning) << "Invalid emblem instance position command, array size: " << instance.getPosition().size();
+			return imagePair;
+		}
+		const auto targetX = static_cast<size_t>(instance.getOffset()[0] * static_cast<double>(width));
+		const auto targetY = static_cast<size_t>(instance.getOffset()[1] * static_cast<double>(height));
+		workingImage.composite(workingEmblem, targetX, targetY, MagickCore::OverCompositeOp);
 	}
 	return std::pair(workingImage, imagePair.second);
 }
