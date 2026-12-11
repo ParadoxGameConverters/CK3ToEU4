@@ -133,6 +133,9 @@
     <Filter Include="TestFiles\configurables">
       <UniqueIdentifier>{3730adf2-562d-41ff-892e-7e5793d92760}</UniqueIdentifier>
     </Filter>
+    <Filter Include="TestFiles\configurables\dynastyflags">
+      <UniqueIdentifier>{5e2b7d91-0c4a-4f63-9a18-2d7f6b3c8e45}</UniqueIdentifier>
+    </Filter>
     <Filter Include="EU4WorldTests\CountryTests">
       <UniqueIdentifier>{6b1f3c2e-8d4a-4e57-9a2b-1c5d7e9f0a34}</UniqueIdentifier>
     </Filter>
@@ -600,6 +603,9 @@
     </CopyFileToFolders>
     <CopyFileToFolders Include="TestFiles\configurables\tradition_ideas.txt">
       <Filter>TestFiles\configurables</Filter>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="TestFiles\configurables\dynastyflags\12345.tga">
+      <Filter>TestFiles\configurables\dynastyflags</Filter>
     </CopyFileToFolders>
   </ItemGroup>
 </Project>

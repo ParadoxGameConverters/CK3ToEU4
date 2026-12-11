@@ -59,15 +59,9 @@ void EU4::FlagFoundry::generateFlags(const std::map<std::string, std::shared_ptr
 		// first check is for dynasty and override flags.
 		if (country.second->getHasDynastyName()) // If this is true, we have a holder, house and dynasty already.
 		{
-			const auto dynastyID = country.second->getHouse()->getDynasty().first;
 			// Do we have an appropriate flag?
-			if (commonItems::DoesFileExist("configurables/dynastyflags/" + std::to_string(dynastyID) + ".tga"))
-			{
-				std::filesystem::copy_file("configurables/dynastyflags/" + std::to_string(dynastyID) + ".tga",
-					 "flags.tmp/" + country.first + ".tga",
-					 std::filesystem::copy_options::overwrite_existing);
+			if (copyDynastyFlag(country.first, country.second->getHouse()->getDynasty().first))
 				continue; // and this country is done.
-			}
 		}
 
 		// Do we have an alternate flag source?
@@ -137,6 +131,16 @@ void EU4::FlagFoundry::craftFlag(const std::shared_ptr<Country>& country) const
 		// A broken flag is no reason to stop the conversion.
 		Log(LogLevel::Warning) << "Failed crafting flag for " << country->getTag() << ": " << e.what();
 	}
+}
+
+bool EU4::FlagFoundry::copyDynastyFlag(const std::string& tag, const long long dynastyID)
+{
+	const auto dynastyFlag = "configurables/dynastyflags/" + std::to_string(dynastyID) + ".tga";
+	if (!commonItems::DoesFileExist(dynastyFlag))
+		return false;
+
+	std::filesystem::copy_file(dynastyFlag, "flags.tmp/" + tag + ".tga", std::filesystem::copy_options::overwrite_existing);
+	return true;
 }
 
 Magick::Image EU4::FlagFoundry::resizeToEU4Flag(const Magick::Image& flag)

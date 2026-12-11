@@ -38,6 +38,7 @@ class FlagFoundry
 	void loadImageFolders(const Configuration& theConfiguration, const Mods& mods) const;
 	void extendReligionStrips(const Configuration& theConfiguration, const std::vector<GeneratedReligion>& religions, const Mods& mods) const;
 	[[nodiscard]] static Magick::Image resizeToEU4Flag(const Magick::Image& flag);
+	[[nodiscard]] static bool copyDynastyFlag(const std::string& tag, long long dynastyID);
 
   private:
 	void craftFlag(const std::shared_ptr<Country>& country) const;
