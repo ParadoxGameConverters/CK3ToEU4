@@ -198,9 +198,8 @@ void EU4::FlagFoundry::craftRebelFlag(const Configuration& theConfiguration, con
 	// Turn the Icon pure white
 	targetIcon.gamma(255);
 
-	// Now make the Icon a little smaller and flip it right-side up （85/85 instead of 100/100)
+	// Now make the Icon a little smaller （85/85 instead of 100/100)
 	targetIcon.adaptiveResize(Magick::Geometry(targetIcon.size().width() * 0.85, targetIcon.size().height() * 0.85));
-	targetIcon.flip();
 
 	// Finally, combine the images into a new one
 	baseFlag.composite(targetIcon, MagickCore::CenterGravity, MagickCore::OverCompositeOp);

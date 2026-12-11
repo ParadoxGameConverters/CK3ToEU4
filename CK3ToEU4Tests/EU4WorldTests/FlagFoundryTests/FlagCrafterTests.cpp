@@ -31,6 +31,33 @@ TEST(EU4World_FlagCrafterTests, emblemOverlayOnPattern)
 	ASSERT_TRUE(orig.compare(test));
 }
 
+TEST(EU4World_FlagCrafterTests, bc7PatternIsReadLikeAnyOtherPattern)
+{
+	const auto warehouse = std::make_shared<EU4::Warehouse>();
+	warehouse->loadImageFolders({"FlagFoundry"});
+	EU4::FlagCrafter flagCrafter;
+	flagCrafter.loadWarehouse(warehouse);
+
+	// pattern_solid_bc7.dds is the same solid red as pattern_solid.dds, but BC7 compressed (DX10 header), as modern mods ship them.
+	std::stringstream input;
+	input << "pattern = pattern_solid_bc7.dds\n";
+	input << "color1 = { 94 193 11 }\n";
+	input << "color2 = { 12 45 89 }\n";
+	input << "colored_emblem = {\n";
+	input << "texture = texture_solid.dds\n";
+	input << "color1 = { 250 99 243 }\n";
+	input << "}\n";
+	const CK3::CoatOfArms coa(input, 79);
+
+	auto flagCrafterTest = flagCrafter.craftFlagFromCoA(coa);
+	flagCrafterTest.write("flagCrafterTestBC7.dds");
+
+	const Magick::Image test("flagCrafterTestBC7.dds");
+	const Magick::Image orig("FlagFoundry/flagtest1.dds"); // Same flag as from the uncompressed pattern, not a black fallback.
+
+	ASSERT_TRUE(orig.compare(test));
+}
+
 TEST(EU4World_FlagCrafterTests, multicolorEmblemsOverlayOnMulticolorPattern)
 {
 	const auto warehouse = std::make_shared<EU4::Warehouse>();
