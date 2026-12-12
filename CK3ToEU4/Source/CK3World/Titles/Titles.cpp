@@ -43,11 +43,11 @@ void CK3::Titles::registerKeys()
 	});
 	registerRegex(R"(\d+)", [this](const std::string& ID, std::istream& theStream) {
 		// Incoming titles may not be actual titles but half-deleted junk.
-		const auto& titleBlob = commonItems::stringOfItem(theStream).getString();
+		const commonItems::stringOfItem titleBlob(theStream);
 
-		if (titleBlob.find('{') != std::string::npos)
+		if (!titleBlob.foundScalar())
 		{
-			std::stringstream tempStream(titleBlob);
+			std::stringstream tempStream(titleBlob.getString());
 			try
 			{
 				auto newTitle = std::make_shared<Title>(tempStream, std::stoll(ID));

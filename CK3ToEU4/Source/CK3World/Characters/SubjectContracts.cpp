@@ -38,10 +38,10 @@ void CK3::SubjectContracts::registerKeys()
 	contractParser.registerRegex(commonItems::catchallRegex, commonItems::ignoreItem);
 
 	databaseParser.registerRegex(R"(\d+)", [this](const std::string& contractID, std::istream& theStream) {
-		const auto questionableItem = commonItems::stringOfItem(theStream).getString();
-		if (questionableItem.find('{') == std::string::npos)
+		const commonItems::stringOfItem questionableItem(theStream);
+		if (questionableItem.foundScalar())
 			return; // 123=none
-		auto tempStream = std::stringstream(questionableItem);
+		auto tempStream = std::stringstream(questionableItem.getString());
 		parseContract(tempStream);
 		if (!contractGroup.starts_with("tributary"))
 			return;

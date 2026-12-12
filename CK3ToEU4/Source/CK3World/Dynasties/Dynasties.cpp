@@ -21,10 +21,10 @@ void CK3::Dynasties::registerKeys()
 		dynasties = Dynasties(theStream).getDynasties();
 	});
 	registerRegex(R"(\d+)", [this](const std::string& gameID, std::istream& theStream) {
-		const auto suspiciousItem = commonItems::stringOfItem(theStream).getString();
-		if (suspiciousItem.find('{') != std::string::npos)
+		const commonItems::stringOfItem suspiciousItem(theStream);
+		if (!suspiciousItem.foundScalar())
 		{
-			auto dynastyStream = std::stringstream(suspiciousItem);
+			auto dynastyStream = std::stringstream(suspiciousItem.getString());
 			const auto newDynasty = std::make_shared<Dynasty>(dynastyStream, std::stoll(gameID));
 			dynasties.insert(std::pair(newDynasty->getGameID(), newDynasty));
 		}

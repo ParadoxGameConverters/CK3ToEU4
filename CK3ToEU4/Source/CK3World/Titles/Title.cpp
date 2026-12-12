@@ -161,17 +161,16 @@ void CK3::Title::registerKeys()
 		previousHolders = Title(theStream, 0).getPreviousHolders();
 	});
 	registerRegex(R"(\d+.\d+.\d+)", [this](const std::string& unused, std::istream& theStream) {
-		const auto questionableItem = commonItems::stringOfItem(theStream).getString();
-		auto tempStream = std::stringstream(questionableItem);
-		if (questionableItem.find('{') == std::string::npos)
+		const commonItems::stringOfItem questionableItem(theStream);
+		if (questionableItem.foundScalar())
 		{
 			try
 			{
-				previousHolders.emplace_back(std::pair(commonItems::singleLlong(tempStream).getLlong(), nullptr));
+				previousHolders.emplace_back(std::pair(std::stoll(*questionableItem.getScalar()), nullptr));
 			}
 			catch (std::exception&)
 			{
-				Log(LogLevel::Warning) << "Invalid previous holder ID: " << questionableItem;
+				Log(LogLevel::Warning) << "Invalid previous holder ID: " << *questionableItem.getScalar();
 			}
 		}
 	});
