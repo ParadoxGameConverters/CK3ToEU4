@@ -17,10 +17,10 @@ CK3::Confederations::Confederations(std::istream& theStream)
 void CK3::Confederations::registerKeys()
 {
 	databaseParser.registerRegex(R"(\d+)", [this](const std::string& confederationID, std::istream& theStream) {
-		const auto questionableItem = commonItems::stringOfItem(theStream).getString();
-		auto tempStream = std::stringstream(questionableItem);
-		if (questionableItem.find('{') != std::string::npos)
+		const commonItems::stringOfItem questionableItem(theStream);
+		if (!questionableItem.foundScalar())
 		{
+			auto tempStream = std::stringstream(questionableItem.getString());
 			try
 			{
 				auto newConfederation = std::make_shared<Confederation>(tempStream, std::stoll(confederationID));
@@ -28,7 +28,7 @@ void CK3::Confederations::registerKeys()
 			}
 			catch (std::exception&)
 			{
-				Log(LogLevel::Warning) << "Invalid confederation blob: " << questionableItem << " at ID: " << confederationID;
+				Log(LogLevel::Warning) << "Invalid confederation blob: " << questionableItem.getString() << " at ID: " << confederationID;
 			}
 		}
 	});

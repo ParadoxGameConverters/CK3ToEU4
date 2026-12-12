@@ -17,10 +17,10 @@ CK3::Houses::Houses(std::istream& theStream)
 void CK3::Houses::registerKeys()
 {
 	registerRegex(R"(\d+)", [this](const std::string& ID, std::istream& theStream) {
-		const auto suspiciousItem = commonItems::stringOfItem(theStream).getString();
-		if (suspiciousItem.find('{') != std::string::npos)
+		const commonItems::stringOfItem suspiciousItem(theStream);
+		if (!suspiciousItem.foundScalar())
 		{
-			auto houseStream = std::stringstream(suspiciousItem);
+			auto houseStream = std::stringstream(suspiciousItem.getString());
 			const auto newHouse = std::make_shared<House>(houseStream, std::stoll(ID));
 			houses.insert(std::pair(newHouse->getID(), newHouse));
 		}
