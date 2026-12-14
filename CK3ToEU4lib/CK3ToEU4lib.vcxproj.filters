@@ -1,6 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="Mappers\ReformMapper">
+      <UniqueIdentifier>{c52de75d-e6be-48c3-979d-06bd82bc1251}</UniqueIdentifier>
+    </Filter>
     <Filter Include="CK3World">
       <UniqueIdentifier>{da341cfa-075c-4d9e-8708-a39515a4b8dd}</UniqueIdentifier>
     </Filter>
@@ -144,6 +147,12 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\CK3ToEU4\Source\Mappers\ReformMapper\ReformMapping.cpp">
+      <Filter>Mappers\ReformMapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\CK3ToEU4\Source\Mappers\ReformMapper\ReformMapper.cpp">
+      <Filter>Mappers\ReformMapper</Filter>
+    </ClCompile>
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\World.cpp">
       <Filter>CK3World</Filter>
     </ClCompile>
@@ -470,6 +479,12 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\CK3ToEU4\Source\Mappers\ReformMapper\ReformMapping.h">
+      <Filter>Mappers\ReformMapper</Filter>
+    </ClInclude>
+    <ClInclude Include="..\CK3ToEU4\Source\Mappers\ReformMapper\ReformMapper.h">
+      <Filter>Mappers\ReformMapper</Filter>
+    </ClInclude>
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\World.h">
       <Filter>CK3World</Filter>
     </ClInclude>

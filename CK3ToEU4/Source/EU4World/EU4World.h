@@ -14,6 +14,7 @@
 #include "../Mappers/LocalizationMapper/LocalizationMapper.h"
 #include "../Mappers/PrimaryTagMapper/PrimaryTagMapper.h"
 #include "../Mappers/ProvinceMapper/ProvinceMapper.h"
+#include "../Mappers/ReformMapper/ReformMapper.h"
 #include "../Mappers/RegionMapper/RegionMapper.h"
 #include "../Mappers/ReligionDefinitionMapper/ReligionDefinitionMapper.h"
 #include "../Mappers/ReligionGroupScraper/ReligionGroupScraper.h"
@@ -71,6 +72,9 @@ class World
 	void importAdvisers();
 	void degradeCharacterNames();
 	void resolvePersonalUnions();
+	void annexIntoPrimary(const std::pair<std::string, std::shared_ptr<Country>>& primary,
+		 const std::pair<std::string, std::shared_ptr<Country>>& junior,
+		 int& annexCounter);
 	void distributeHRESubtitles(const Configuration& theConfiguration);
 	void markHRETag(const Configuration& theConfiguration,
 		 const std::pair<std::string, std::shared_ptr<CK3::Title>>& hreTitle,
@@ -132,6 +136,7 @@ class World
 	mappers::CultureMapper cultureMapper;
 	mappers::ProvinceMapper provinceMapper;
 	mappers::GovernmentsMapper governmentsMapper;
+	mappers::ReformMapper reformMapper;
 	mappers::ReligionMapper religionMapper;
 	mappers::TitleTagMapper titleTagMapper;
 	mappers::RulerPersonalitiesMapper rulerPersonalitiesMapper;

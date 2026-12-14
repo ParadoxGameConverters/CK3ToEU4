@@ -1,6 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="MapperTests\ReformMapperTests">
+      <UniqueIdentifier>{b6162428-b8cf-431f-8f66-bb70f9eb1728}</UniqueIdentifier>
+    </Filter>
     <Filter Include="MapperTests">
       <UniqueIdentifier>{0be6794b-7d73-46ca-8d6f-af8d92d700b2}</UniqueIdentifier>
     </Filter>
@@ -150,6 +153,12 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="MapperTests\ReformMapper\ReformMappingTests.cpp">
+      <Filter>MapperTests\ReformMapperTests</Filter>
+    </ClCompile>
+    <ClCompile Include="MapperTests\ReformMapper\ReformMapperTests.cpp">
+      <Filter>MapperTests\ReformMapperTests</Filter>
+    </ClCompile>
     <ClCompile Include="ConfigurationTests\ConfigurationTests.cpp">
       <Filter>ConfigurationTests</Filter>
     </ClCompile>

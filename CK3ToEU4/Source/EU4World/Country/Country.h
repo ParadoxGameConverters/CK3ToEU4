@@ -20,6 +20,9 @@ namespace mappers
 class GovernmentsMapper;
 class ReligionMapper;
 class RegionMapper;
+class ReformMapper;
+class ReligionGroupScraper;
+struct ReformContext;
 class CultureMapper;
 class ColorScraper;
 class ProvinceMapper;
@@ -62,8 +65,10 @@ class Country
 	void setReligion(const std::string& religion);
 	void setTechGroup(const std::string& tech) { details.technologyGroup = tech; }
 	void setGFX(const std::string& gfx) { details.graphicalCulture = gfx; }
-	void assignReforms(const std::shared_ptr<mappers::RegionMapper>& regionMapper,
+	void assignReforms(const mappers::ReformMapper& reformMapper,
+		 const std::shared_ptr<mappers::RegionMapper>& regionMapper,
 		 const mappers::ReligionMapper& religionMapper,
+		 const mappers::ReligionGroupScraper& religionGroupScraper,
 		 const mappers::CultureDefinitionsMapper& cultureDefinitionMapper);
 	void initializeAdvisers(const mappers::LocalizationMapper& localizationMapper,
 		 const mappers::ReligionMapper& religionMapper,
@@ -120,9 +125,25 @@ class Country
 		 const mappers::ReligionMapper& religionMapper,
 		 const mappers::ProvinceMapper& provinceMapper,
 		 const mappers::CultureMapper& cultureMapper);
+	void setGovernment(const mappers::GovernmentsMapper& governmentsMapper);
+	void setReligionFromHolder(const mappers::ReligionMapper& religionMapper);
+	void setCapitalFromHolder(const mappers::ProvinceMapper& provinceMapper);
+	[[nodiscard]] std::string findPopeCulture() const;
+	void setCultureFromHolder(const mappers::CultureMapper& cultureMapper);
+	void resetHistoryDetails();
 	void populateCommons(const mappers::CultureMapper& cultureMapper, const mappers::LocalizationMapper& localizationMapper);
 	void populateMisc();
+	[[nodiscard]] std::string findMajorityReligion() const;
+	[[nodiscard]] mappers::ReformContext buildReformContext(const std::shared_ptr<mappers::RegionMapper>& regionMapper,
+		 const mappers::ReligionMapper& religionMapper,
+		 const mappers::ReligionGroupScraper& religionGroupScraper,
+		 const mappers::CultureDefinitionsMapper& cultureDefinitionMapper) const;
 	void populateLocs(const mappers::LocalizationMapper& localizationMapper, bool dynasticNames);
+	[[nodiscard]] bool usesDynasticName(bool dynasticNames) const;
+	bool setNameLocalization(const mappers::LocalizationMapper& localizationMapper);
+	bool setDynasticNameLocalization(const mappers::LocalizationMapper& localizationMapper, bool nameSet);
+	bool setAdjectiveLocalization(const mappers::LocalizationMapper& localizationMapper, bool dynasticName);
+	void setIdeaLocalizations();
 	void populateRulers(const mappers::ReligionMapper& religionMapper,
 		 const mappers::CultureMapper& cultureMapper,
 		 const mappers::RulerPersonalitiesMapper& rulerPersonalitiesMapper,
