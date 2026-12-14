@@ -1226,9 +1226,9 @@ void EU4::World::assignAllCountryReforms()
 {
 	for (const auto& country: countries)
 	{
-		if (!country.second->getTitle() || !country.second->getGovernmentReforms().empty())
+		if (!country.second->getTitle())
 			continue;
-		country.second->assignReforms(regionMapper, religionMapper, cultureDefinitionsMapper);
+		country.second->assignReforms(reformMapper, regionMapper, religionMapper, religionGroupScraper, cultureDefinitionsMapper);
 	}
 }
 
@@ -1266,158 +1266,107 @@ void EU4::World::degradeCharacterNames()
 		country.second->degradeCharacterNames(locDegrader);
 }
 
+namespace
+{
+using CountryEntry = std::pair<std::string, std::shared_ptr<EU4::Country>>;
+
+// The first title in the holder's domain that has an EU4 tag. All holders have a primary title, but some may have been dropped as provinceless.
+std::optional<std::string> findPrimaryTag(const std::string& countryTag, const CK3::Character& holder)
+{
+	if (!holder.getCharacterDomain() || holder.getCharacterDomain()->getDomain().empty())
+	{
+		Log(LogLevel::Warning) << countryTag << " holder has nothing in domain. Great.";
+		return std::nullopt;
+	}
+	// No warning if none is found: c_nf_ title holders have junk in their domain.
+	for (const auto& title: holder.getCharacterDomain()->getDomain() | std::views::values)
+		if (title && title->getEU4Tag())
+			return title->getEU4Tag()->first;
+	return std::nullopt;
+}
+
+std::optional<CountryEntry> choosePrimaryCountry(const std::map<std::string, std::shared_ptr<EU4::Country>>& holderCountries,
+	 const std::optional<std::string>& primaryTag)
+{
+	// The pope is always the pope, even when he holds PAP as a secondary title.
+	if (const auto& papacy = holderCountries.find("PAP"); papacy != holderCountries.end())
+		return *papacy;
+
+	if (primaryTag)
+		if (const auto& primary = holderCountries.find(*primaryTag); primary != holderCountries.end() && !primary->second->getProvinces().empty())
+			return *primary;
+
+	// We need to find another primary title. Specials first, then anything with land.
+	for (const auto& country: holderCountries)
+		if (country.second->isHREEmperor() || country.second->isHREElector())
+			return country;
+	for (const auto& country: holderCountries)
+		if (!country.second->getProvinces().empty())
+			return country;
+	return std::nullopt; // no helping this fellow.
+}
+
+bool isChristian(const CK3::Character& holder)
+{
+	const auto& faith = holder.getFaith();
+	return faith && faith->second && faith->second->getReligion().second && faith->second->getReligion().second->getName() == "christianity_religion";
+}
+} // namespace
+
+void EU4::World::annexIntoPrimary(const std::pair<std::string, std::shared_ptr<Country>>& primary,
+	 const std::pair<std::string, std::shared_ptr<Country>>& junior,
+	 int& annexCounter)
+{
+	primary.second->annexCountry(junior);
+	++annexCounter;
+	if (primary.second->isHREEmperor() && emperorTag != primary.first)
+		emperorTag = primary.first;
+}
+
 void EU4::World::resolvePersonalUnions()
 {
 	Log(LogLevel::Info) << "-> Resolving annexations and Personal Unions";
 	auto annexCounter = 0;
 	auto puCounter = 0;
-	std::map<long long, std::map<std::string, std::shared_ptr<Country>>> holderTitles;
-	std::map<long long, std::pair<std::string, std::shared_ptr<Country>>> holderPrimaryTitle;
-	std::map<long long, std::shared_ptr<CK3::Character>> relevantHolders;
+	std::map<long long, std::map<std::string, std::shared_ptr<Country>>> holderCountries;
+	std::map<long long, std::shared_ptr<CK3::Character>> holders;
 
-	// We're filling the registry first.
 	for (const auto& country: countries)
 	{
-		if (!country.second->getTitle() || !country.second->getTitle()->second)
+		const auto& title = country.second->getTitle();
+		if (!title || !title->second || !title->second->getHolder() || !title->second->getHolder()->second)
 			continue;
-		if (!country.second->getTitle()->second->getHolder() || !country.second->getTitle()->second->getHolder()->second)
-			continue;
-		// we have a holder.
-		const auto& holder = *country.second->getTitle()->second->getHolder();
-		holderTitles[holder.first].insert(country);
-		relevantHolders.insert(holder);
-		// Does he have a primary title? Of course he does. They all do, but some may have been dropped as provinceless.
-		// Look for first one that has an EU4 tag attached.
-		if (holder.second->getCharacterDomain() && !holder.second->getCharacterDomain()->getDomain().empty())
-		{
-			auto foundTag = false;
-			for (const auto& title: holder.second->getCharacterDomain()->getDomain())
-			{
-				if (!title.second)
-					continue; // this title is broken.
-				if (title.second->getEU4Tag())
-				{
-					foundTag = true;
-					holderPrimaryTitle[holder.first] = *title.second->getEU4Tag();
-					break;
-				}
-			}
-			if (!foundTag)
-			{
-				// ... mooooving on.
-				// Log(LogLevel::Warning) << country.first << " holder " << holder.first << " has no EU4tags in domain? Odd?";
-				// Commented out warning due to c_nf_ title holders with junk in their domain.
-			}
-		}
-		else
-		{
-			Log(LogLevel::Warning) << country.first << " holder " << holder.first << " has nothing in domain. Great.";
-		}
+		const auto& holder = *title->second->getHolder();
+		holderCountries[holder.first].insert(country);
+		holders.insert(holder);
 	}
 
-	// Now let's see what we have.
-	for (const auto& holderTitle: holderTitles)
+	for (const auto& [holderID, crowns]: holderCountries)
 	{
-		if (holderTitle.second.size() <= 1)
+		if (crowns.size() <= 1)
 			continue;
 
 		// multiple crowns. What's our primary?
-		auto primaryItr = holderPrimaryTitle.find(holderTitle.first);
-		std::pair<std::string, std::shared_ptr<Country>> primaryTitle;
-		if (primaryItr == holderPrimaryTitle.end() || primaryItr->second.second->getProvinces().empty())
-		{
-			// We need to find another primary title.
-			auto foundPrimary = false;
-			// First check if we can find PAP or FAP or some special flag
-			for (const auto& title: holderTitle.second)
-			{
-				if (title.first == "PAP" || title.second->isHREEmperor() || title.second->isHREElector())
-				{
-					primaryTitle = title;
-					foundPrimary = true;
-					break;
-				}
-			}
-			// If no popes or specials pick first one.
-			if (!foundPrimary)
-				for (const auto& title: holderTitle.second)
-				{
-					if (!title.second->getProvinces().empty())
-					{
-						primaryTitle = title;
-						foundPrimary = true;
-						break;
-					}
-				}
-			if (!foundPrimary)
-				continue; // no helping this fellow.
-		}
-		else
-		{
-			primaryTitle = primaryItr->second;
+		const auto& holder = holders.at(holderID);
+		const auto& primary = choosePrimaryCountry(crowns, findPrimaryTag(crowns.begin()->first, *holder));
+		if (!primary)
+			continue;
 
-			// That's lovely, but is this the special snowflake THE POPE? Does he hold PAP/FAP as secondary?
-			for (const auto& title: holderTitle.second)
-			{
-				if (title.first == "PAP")
-				{
-					primaryTitle = std::pair(title.first, title.second);
-					break;
-				}
-			}
-		}
-
-		// religion
-		auto heathen = false;
-		if (!relevantHolders[holderTitle.first]->getFaith() || !relevantHolders[holderTitle.first]->getFaith()->second ||
-			 !relevantHolders[holderTitle.first]->getFaith()->second->getReligion().second ||
-			 relevantHolders[holderTitle.first]->getFaith()->second->getReligion().second->getName() != "christianity_religion")
-			heathen = true;
-
-		// We now have a holder, his primary, and religion. Let's resolve multiple crowns.
-		if (!heathen && primaryTitle.second->getGovernment() == "monarchy")
+		// Christian monarchs get up to 3 personal unions and annex the rest. Everyone else annexes straight up.
+		const auto canUnite = isChristian(*holder) && primary->second->getGovernment() == "monarchy";
+		auto unionCount = 0;
+		for (const auto& crown: crowns)
 		{
-			auto unionCount = 0;
-			for (const auto& title: holderTitle.second)
+			if (crown.first == primary->first || crown.second->getProvinces().empty())
+				continue;
+			if (canUnite && unionCount < 3)
 			{
-				if (title.first == primaryTitle.first)
-					continue;
-				if (title.second->getProvinces().empty())
-					continue;
-				// Craft a relation. Going up to a max of 3 unions.
-				if (unionCount <= 2)
-				{
-					diplomacy.addAgreement(std::make_shared<Agreement>(primaryTitle.first, title.first, "union", primaryTitle.second->getConversionDate()));
-					++unionCount;
-					++puCounter;
-				}
-				else
-				{
-					// too many unions.
-					primaryTitle.second->annexCountry(title);
-					++annexCounter;
-					if (primaryTitle.second->isHREEmperor() && emperorTag != primaryTitle.first)
-						emperorTag = primaryTitle.first;
-				}
+				diplomacy.addAgreement(std::make_shared<Agreement>(primary->first, crown.first, "union", primary->second->getConversionDate()));
+				++unionCount;
+				++puCounter;
 			}
-		}
-		else
-		{
-			// heathens annex straight up.
-			for (const auto& title: holderTitle.second)
-			{
-				if (title.first == primaryTitle.first)
-					continue;
-				if (title.second->getProvinces().empty())
-					continue;
-				// Yum.
-				primaryTitle.second->annexCountry(title);
-				++annexCounter;
-				if (primaryTitle.first == "PAP")
-					Log(LogLevel::Debug) << primaryTitle.first << " is annexing " << title.first;
-				if (primaryTitle.second->isHREEmperor() && emperorTag != primaryTitle.first)
-					emperorTag = primaryTitle.first;
-			}
+			else
+				annexIntoPrimary(*primary, crown, annexCounter);
 		}
 	}
 	Log(LogLevel::Info) << "<> Annexed " << annexCounter << " and PUed " << puCounter << " countries.";

@@ -61,6 +61,8 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="MapperTests\ReformMapper\ReformMappingTests.cpp" />
+    <ClCompile Include="MapperTests\ReformMapper\ReformMapperTests.cpp" />
     <ClCompile Include="..\commonItems\external\googletest\googletest\src\gtest-all.cc" />
     <ClCompile Include="..\commonItems\external\googletest\googletest\src\gtest_main.cc" />
     <ClCompile Include="CK3WorldTests\CharacterTests\CharacterDomainTests.cpp" />

@@ -7,6 +7,8 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\CK3ToEU4\Source\Mappers\ReformMapper\ReformMapping.cpp" />
+    <ClCompile Include="..\CK3ToEU4\Source\Mappers\ReformMapper\ReformMapper.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\Characters\Character.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\Characters\CharacterDomain.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\CK3World\Characters\Characters.cpp" />
@@ -117,6 +119,8 @@
     <ClCompile Include="..\CK3ToEU4\Source\Mappers\VassalSplitoffMapper\VassalSplitoffMapper.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\CK3ToEU4\Source\Mappers\ReformMapper\ReformMapping.h" />
+    <ClInclude Include="..\CK3ToEU4\Source\Mappers\ReformMapper\ReformMapper.h" />
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\Characters\Character.h" />
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\Characters\CharacterDomain.h" />
     <ClInclude Include="..\CK3ToEU4\Source\CK3World\Characters\Characters.h" />
