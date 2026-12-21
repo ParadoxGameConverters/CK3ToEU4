@@ -466,14 +466,14 @@
 	link = { ck3 = 1439 ck3 = 7966 eu4 = 739 } # Kashgar, Terek Pass -> Kashgar
 	link = { ck3 = 11142 eu4 = 638 } # Kutai Jauh -> Kutai
 	link = { ck3 = 2112 eu4 = 96 } # Zeeland -> Zeeland
-	link = { ck3 = 2082 ck3 = 2686 ck3 = 2699 eu4 = 94 } # Luxembourg, Chiny, Vianden -> Luxemburg
-	link = { ck3 = 2094 ck3 = 2097 eu4 = 93 } # Stavelot, Liege -> Liège
+	link = { ck3 = 2082 ck3 = 2089 eu4 = 94 } # Luxembourg, Vianden -> Luxemburg
+	link = { ck3 = 2094 ck3 = 2096 eu4 = 93 } # Stavelot, Liege -> Liege
 	link = { ck3 = 357 ck3 = 361 eu4 = 9 } # Halsingland, Medelpad -> Halsingland
-	link = { ck3 = 2670 eu4 = 86 } # Münster -> Munster
+	link = { ck3 = 2670 ck3 = 2672 eu4 = 86 } # Münster, Soest -> Munster
 	link = { ck3 = 2087 eu4 = 85 } # Cologne -> Koln
 	link = { ck3 = 2433 ck3 = 2676 eu4 = 84 } # Berg, Mark -> Berg
 	link = { ck3 = 2851 ck3 = 2689 eu4 = 83 } # Nassau, Sayn -> Nassau
-	link = { ck3 = 2083 ck3 = 13344 eu4 = 80 } # Trier, Echternach -> Trier
+	link = { ck3 = 2083 ck3 = 2085 eu4 = 80 } # Trier, Echternach -> Trier
 	link = { ck3 = 2869 eu4 = 79 } # Würzburg -> Wurzburg
 	link = { ck3 = 2692 eu4 = 78 } # Mainz -> Mainz
 	link = { ck3 = 5134 eu4 = 771 } # Vitebsk -> Vitebsk
@@ -492,7 +492,7 @@
 	link = { ck3 = 2748 eu4 = 70 } # Württemberg -> Stuttgart
 	link = { ck3 = 316 eu4 = 7 } # Skara -> Skaraborg
 	link = { ck3 = 10073 eu4 = 693 } # Taiyuan -> Taiyuan
-	link = { ck3 = 2673 ck3 = 2674 eu4 = 69 } # Dortmund, Soest -> Dortmund
+	link = { ck3 = 2673 eu4 = 69 } # Dortmund -> Dortmund
 	link = { ck3 = 9765 eu4 = 685 } # Yangzhou -> Yangzhou
 	link = { ck3 = 8841 eu4 = 684 } # Hangzhou -> Hangzhou
 	link = { ck3 = 10216 ck3 = 10219 ck3 = 10220 eu4 = 679 } # Chengdu, Pengzhou, Qiongzhou -> Chengdu
@@ -508,7 +508,7 @@
 	link = { ck3 = 11089 eu4 = 652 } # Maguindanao -> Maguindanao
 	link = { ck3 = 11085 eu4 = 651 } # Sulu -> Sulu
 	link = { ck3 = 11226 eu4 = 650 } # Tidore -> Tidore
-	link = { ck3 = 2945 ck3 = 2780 eu4 = 65 } # München, Andechs -> München
+	link = { ck3 = 2780 ck3 = 2943 ck3 = 2947 eu4 = 65 } # Andechs, München, Falkenstein -> Munchen
 	link = { ck3 = 11229 eu4 = 649 } # Ternate -> Ternate
 	link = { ck3 = 11218 eu4 = 647 } # Seram -> Ceram
 	link = { ck3 = 11119 ck3 = 9681 eu4 = 640 } # Sambas, Riau -> Sambas
@@ -566,21 +566,21 @@
 	link = { ck3 = 2704 eu4 = 4767 } # Saarbrücken -> Zweibrucken
 	link = { ck3 = 465 eu4 = 4753 } # Zadar -> Zadar
 	link = { ck3 = 3157 eu4 = 4748 } # Brandenburg -> Brandenburg
-	link = { ck3 = 2826 ck3 = 2818 eu4 = 48 } # Kołobrzeg, Wolin -> Kolberg
-	link = { ck3 = 2472 ck3 = 13284 ck3 = 13286 eu4 = 4740 } # Como, Valtellina, Bormio -> Como
+	link = { ck3 = 2818 ck3 = 2824 eu4 = 48 } # Wolin, Kolobrzeg -> Kolberg
+	link = { ck3 = 2472 eu4 = 4740 } # Como -> Como
 	link = { ck3 = 602 eu4 = 474 } # Yaitsk -> Yaik
 	link = { ck3 = 2659 eu4 = 4735 } # Arborea -> Arborea
 	link = { ck3 = 2529 eu4 = 4730 } # Bologna -> Bologna
 	link = { ck3 = 2503 eu4 = 4729 } # Padua -> Padova
 	link = { ck3 = 2474 ck3 = 2483 eu4 = 4728 } # Pavia, Tortona -> Pavia
 	link = { ck3 = 3051 ck3 = 3044 ck3 = 3046 eu4 = 4723 } # Opole, Bethen, Nysa -> Opole
-	link = { ck3 = 2034 ck3 = 8719 eu4 = 4720 } # Geneva, Faucigny -> Geneva
+	link = { ck3 = 2034 eu4 = 4720 eu4 = 1867 } # Geneva -> Geneva, Vaud
 	link = { ck3 = 2960 eu4 = 4709 } # Passau -> Passau
 	link = { ck3 = 499 eu4 = 4704 } # Tarnovgrad -> Tirnovo
 	link = { ck3 = 3770 eu4 = 4702 } # Serres -> Siroz
 	link = { ck3 = 481 eu4 = 4701 } # Korinthos -> Corinth
 	link = { ck3 = 487 eu4 = 4700 } # Lesbos -> Lesbos
-	link = { ck3 = 2811 eu4 = 4745 } # Rügen -> Rügen
+	link = { ck3 = 2811 eu4 = 4745 } # Rügen -> Rugen
 	link = { ck3 = 2810 eu4 = 47 } # Stralsund -> Stralsund
 	link = { ck3 = 474 eu4 = 4698 } # Cephalonia -> Cephalonia
 	link = { ck3 = 2285 eu4 = 4697 } # La Marche -> La Marche
@@ -645,7 +645,7 @@
 	link = { ck3 = 2273 eu4 = 4389 } # Touraine -> Touraine
 	link = { ck3 = 2322 ck3 = 2181 eu4 = 4388 } # Chartres, Beaumont -> Chartres
 	link = { ck3 = 2165 eu4 = 4384 } # Rennes -> Rennais
-	link = { ck3 = 2416 ck3 = 2422 eu4 = 4381 } # Oversticht, Drenthe -> Oversticht
+	link = { ck3 = 2416 ck3 = 2419 eu4 = 4381 } # Oversticht, Drenthe -> Oversticht
 	link = { ck3 = 16 eu4 = 4378 } # Desmond -> Desmond
 	link = { ck3 = 41 eu4 = 4377 } # Ossory -> Ormond
 	link = { ck3 = 1613 eu4 = 4376 } # Leicestershire -> Leicester
@@ -696,7 +696,7 @@
 	link = { ck3 = 668 eu4 = 421 } # Shirvan -> Shirvan
 	link = { ck3 = 7968 eu4 = 4209 } # Maralbeshi -> Maralbexi
 	link = { ck3 = 9255 eu4 = 4205 } # Nagqu -> Nagchu
-	link = { ck3 = 3201 eu4 = 42 } # Warmia -> Warmia
+	link = { ck3 = 3204 eu4 = 42 } # Warmia -> Warmia
 	link = { ck3 = 8973 eu4 = 4197 } # Huangzhou -> Huangzhou
 	link = { ck3 = 10379 eu4 = 4196 } # Haizhou -> Haizhou
 	link = { ck3 = 10665 eu4 = 4191 } # Shimotsuke -> Shimotsuke
@@ -766,7 +766,7 @@
 	link = { ck3 = 4550 eu4 = 355 } # Syrte -> Sirt
 	link = { ck3 = 4557 eu4 = 354 } # Tripolitana -> Tripoli
 	link = { ck3 = 4621 eu4 = 351 } # Biskra -> Biskra
-	link = { ck3 = 88 ck3 = 91 eu4 = 35 } # Saaremaa, Hiiumaa -> Ösel
+	link = { ck3 = 88 ck3 = 91 eu4 = 35 } # Saaremaa, Hiiumaa -> Osel
 	link = { ck3 = 4724 eu4 = 348 } # Sous -> Sus
 	link = { ck3 = 4713 eu4 = 344 } # Marrakesh -> Marrakech
 	link = { ck3 = 4688 eu4 = 343 } # Fes -> Fez
@@ -793,21 +793,21 @@
 	link = { ck3 = 181 eu4 = 30 } # Viipuri -> Viborg
 	link = { ck3 = 4185 eu4 = 2999 } # Hormuz -> Hormuz
 	link = { ck3 = 5000 ck3 = 4995 ck3 = 5003 ck3 = 4997 eu4 = 2998 } # Buzau, Ialomita, Braila, Calara0i -> Buzau
-	link = { ck3 = 2827 ck3 = 3189 ck3 = 2828 eu4 = 2995 } # Białogarda, Słupsk, Sławno -> Stolp
+	link = { ck3 = 2827 ck3 = 3189 ck3 = 2828 ck3 = 3190 eu4 = 2995 } # Bialogarda, Slupsk, Slawno, Szczytno -> Stolp
 	link = { ck3 = 2817 eu4 = 2994 } # Wolgast -> Wolgast
 	link = { ck3 = 1937 ck3 = 1891 eu4 = 2990 } # Teruel, Albarracin -> Teruel
 	link = { ck3 = 1859 ck3 = 1879 eu4 = 2988 } # Tarragona, Lleida -> Tarragona
 	link = { ck3 = 1869 ck3 = 1868 ck3 = 1870 eu4 = 2987 } # Urgell, Cerdaña, Pallas -> Urgell
 	link = { ck3 = 2653 ck3 = 2655 eu4 = 2986 } # Cagliari, Tortoli -> Cagliari
-	link = { ck3 = 2628 ck3 = 2625 eu4 = 2984 } # Cosenza, Rossano -> Cosenza
-	link = { ck3 = 2612 ck3 = 2611 ck3 = 8754 eu4 = 2983 } # Salerno, Amalfi, Policastro -> Salerno
+	link = { ck3 = 2628 ck3 = 2625 ck3 = 2613 eu4 = 2984 } # Cosenza, Rossano, Policastro -> Cosenza
+	link = { ck3 = 2612 ck3 = 789 eu4 = 2983 } # Salerno, Amalfi -> Salerno
 	link = { ck3 = 2638 ck3 = 2642 eu4 = 2982 } # Siracusa, Caltagirone -> Syracuse
 	link = { ck3 = 2467 eu4 = 2981 } # Monferrato -> Montferrat
 	link = { ck3 = 2537 ck3 = 2531 eu4 = 2980 } # Lucca, Luni -> Lucca
 	link = { ck3 = 5196 eu4 = 298 } # Kursk -> Kursk
 	link = { ck3 = 2470 eu4 = 2979 } # Novara -> Novara
 	link = { ck3 = 2554 ck3 = 2551 eu4 = 2978 } # Arezzo, Casentino -> Arezzo
-	link = { ck3 = 2555 ck3 = 2547 eu4 = 2977 } # Urbino, Rimini -> Urbino
+	link = { ck3 = 2547 ck3 = 2552 ck3 = 2582 eu4 = 2977 } # Rimini, Urbino, Civitas Castelli -> Urbino
 	link = { ck3 = 2101 eu4 = 2975 eu4 = 1742 } # Cleves -> Kleves, Upper Guelders
 	link = { ck3 = 2841 ck3 = 2844 eu4 = 2972 } # Paderborn, Lippe -> Paderborn
 	link = { ck3 = 3047 eu4 = 2970 } # Hradec -> Hradecko
@@ -815,8 +815,8 @@
 	link = { ck3 = 5063 eu4 = 2961 } # Lviv -> Lwow
 	link = { ck3 = 532 eu4 = 2960 } # Sacz -> Nowy Sacz
 	link = { ck3 = 587 eu4 = 4251 } # Mozhaysk -> Mozhaisk
-	link = { ck3 = 2941 eu4 = 2957 } # Regensburg -> Regensburg
-	link = { ck3 = 2883 eu4 = 2955 } # Ingolstadt -> Ingolstadt
+	link = { ck3 = 2940 ck3 = 2779 eu4 = 2957 } # Regensburg, Rottenburg -> Regensburg
+	link = { ck3 = 2882 eu4 = 2955 } # Ingolstadt -> Ingolstadt
 	link = { ck3 = 4562 eu4 = 2954 eu4 = 353 } # Djerba -> Djerba, Tataouine
 	link = { ck3 = 570 eu4 = 295 eu4 = 4252 } # Moskva -> Moskva, Kolomna
 	link = { ck3 = 5173 eu4 = 294 eu4 = 4248 eu4 = 4249 } # Tver -> Tver, Kashin, Zubtsov
@@ -849,14 +849,14 @@
 	link = { ck3 = 9856 eu4 = 2741 } # Tamna -> Jeju
 	link = { ck3 = 5146 eu4 = 274 } # Pskov -> Pskov
 	link = { ck3 = 12841 eu4 = 2725 } # Aru -> Aru
-	link = { ck3 = 149 ck3 = 165 eu4 = 272 } # Kernave, Kreva -> Vilna
+	link = { ck3 = 165 ck3 = 131 eu4 = 272 } # Kreva, Kernave -> Vilna
 	link = { ck3 = 11216 eu4 = 2717 eu4 = 645 } # Buru-Sula -> Sula, Buru
 	link = { ck3 = 11188 eu4 = 2716 } # Butun -> Buton
 	link = { ck3 = 11208 eu4 = 2713 } # Gorontalo -> Gorontalo
 	link = { ck3 = 11156 eu4 = 2703 } # Lahad Datu -> Lehad Datu
 	link = { ck3 = 11069 eu4 = 2702 } # Butuan -> Butuan
 	link = { ck3 = 11061 eu4 = 2700 } # Panay -> Panay
-	link = { ck3 = 130 ck3 = 162 eu4 = 270 } # Trakai, Dainava -> Trakai
+	link = { ck3 = 130 ck3 = 160 eu4 = 270 } # Trakai, Dainava -> Trakai
 	link = { ck3 = 178 eu4 = 27 } # Finland -> Abo
 	link = { ck3 = 11006 eu4 = 2698 } # Pangasinan -> Pangasinan
 	link = { ck3 = 11020 eu4 = 2697 } # Tondo -> Tondo
@@ -881,7 +881,7 @@
 	link = { ck3 = 528 eu4 = 258 } # Sieradz -> Sieradz
 	link = { ck3 = 529 eu4 = 256 } # Plock -> Plock
 	link = { ck3 = 4909 eu4 = 255 } # Kalisz -> Kalisz
-	link = { ck3 = 4900 ck3 = 4912 ck3 = 4902 eu4 = 254 } # Poznań, Wschowa, Czarnków -> Poznan
+	link = { ck3 = 4900 ck3 = 4912 ck3 = 3151 eu4 = 254 } # Poznan, Wschowa, Czarnków -> Poznan
 	link = { ck3 = 1692 eu4 = 253 } # Outer Hebrides -> Outer Hebrides
 	link = { ck3 = 1709 eu4 = 252 } # Inverness -> Inverness
 	link = { ck3 = 369 eu4 = 25 } # Gotland -> Gotland
@@ -1001,7 +1001,7 @@
 	link = { ck3 = 1301 eu4 = 4466 } # Mahoba -> Mahoba
 	link = { ck3 = 1269 eu4 = 2050 } # Canda -> Chanda
 	link = { ck3 = 826 eu4 = 2041 } # Manipur -> Manipur
-	link = { ck3 = 2030 ck3 = 2064 ck3 = 2066 ck3 = 2033 ck3 = 2027 eu4 = 204 } # Graisivaudan, Valentinois, Diois, Viennois, Embrunais -> Dauphiné
+	link = { ck3 = 2030 ck3 = 2064 ck3 = 2066 ck3 = 2033 ck3 = 2027 eu4 = 204 } # Graisivaudan, Valentinois, Diois, Viennois, Embrunais -> Dauphine
 	link = { ck3 = 865 eu4 = 2038 } # Midnapore -> Midnapore
 	link = { ck3 = 1144 eu4 = 2037 } # Orangallu -> Warangal
 	link = { ck3 = 2065 eu4 = 203 } # Lyon -> Lyonnais
@@ -1035,7 +1035,7 @@
 	link = { ck3 = 4943 ck3 = 4946 eu4 = 1938 } # Lomza, Zakroczym -> Wizna
 	link = { ck3 = 2418 eu4 = 1931 } # Ostfriesland -> East Frisia
 	link = { ck3 = 216 eu4 = 1930 } # Aland -> Aland
-	link = { ck3 = 2075 eu4 = 193 } # Besancon -> Franche-Comte
+	link = { ck3 = 2075 ck3 = 2077 eu4 = 193 } # Besancon, Luxeuil -> Franche-Comte
 	link = { ck3 = 2380 ck3 = 2374 eu4 = 192 } # Dijon, Langres -> Dijonnais
 	link = { ck3 = 2307 eu4 = 191 } # Nevers -> Nivernais
 	link = { ck3 = 4588 eu4 = 1882 } # Annaba -> Annaba
@@ -1043,18 +1043,18 @@
 	link = { ck3 = 2698 eu4 = 188 } # Metz -> Metz
 	link = { ck3 = 2171 eu4 = 1879 } # Alençon -> Alencon
 	link = { ck3 = 2741 eu4 = 1876 } # Frankfurt -> Frankfurt
-	link = { ck3 = 2043 eu4 = 1875 } # Cuneo -> Cuneo
+	link = { ck3 = 2043 eu4 = 1875 } # Saluzzo -> Cuneo
 	link = { ck3 = 2793 eu4 = 1874 } # Bremen -> Bremen
 	link = { ck3 = 2766 eu4 = 1872 } # Ulm -> Ulm
-	link = { ck3 = 2053 eu4 = 1870 } # Sankt Gallen -> St Gallen
+	link = { ck3 = 2053 eu4 = 1870 } # Konstanz -> St Gallen
 	link = { ck3 = 2778 ck3 = 2782 eu4 = 1868 } # Augsburg, Schongau -> Augsburg
-	link = { ck3 = 2098 eu4 = 1866 } # Namur -> Namur
+	link = { ck3 = 2098 ck3 = 2091 eu4 = 1866 } # Namur, Bouillon -> Namur
 	link = { ck3 = 3835 ck3 = 3839 ck3 = 3842 eu4 = 1864 } # Somogy, Tolna, Baranya -> Somogy
 	link = { ck3 = 3110 ck3 = 3119 ck3 = 3092 eu4 = 1863 } # Graz, Mürzzuschlag, Pitten -> Graz
 	link = { ck3 = 2491 eu4 = 1862 } # Cremona -> Cremona
 	link = { ck3 = 1621 eu4 = 1861 } # Derby -> Derby
 	link = { ck3 = 1522 ck3 = 1518 eu4 = 1860 } # Norfolk, Suffolk -> Norfolk
-	link = { ck3 = 2361 eu4 = 186 } # Reims -> Reims
+	link = { ck3 = 2361 ck3 = 2367 eu4 = 186 } # Reims, Chalons -> Reims
 	link = { ck3 = 3198 eu4 = 1859 } # Chelmno -> Chelmno
 	link = { ck3 = 2822 eu4 = 1858 } # Szczecin -> Stettin
 	link = { ck3 = 600 eu4 = 1856 } # Abkhazia -> Abkhazia
@@ -1063,7 +1063,7 @@
 	link = { ck3 = 5930 ck3 = 5941 eu4 = 1849 } # Hama, Suriya -> Hama
 	link = { ck3 = 10670 eu4 = 1843 } # Kozuke -> Kozuke
 	link = { ck3 = 97 eu4 = 1842 } # Virumaa -> Narva
-	link = { ck3 = 2831 eu4 = 1841 } # Pomesania -> Marienburg
+	link = { ck3 = 2831 ck3 = 2835 eu4 = 1841 } # Pomesania, Pogesania -> Marienburg
 	link = { ck3 = 2315 eu4 = 184 } # Orléans -> Orleanais
 	link = { ck3 = 10685 eu4 = 1839 } # Suruga -> Suruga
 	link = { ck3 = 10676 ck3 = 10674 ck3 = 10678 eu4 = 1837 } # Etchu, Noto, Kaga -> Etchu
@@ -1074,7 +1074,7 @@
 	link = { ck3 = 2333 ck3 = 2355 eu4 = 183 } # Isle de France, Meaux -> Paris
 	link = { ck3 = 3222 ck3 = 1469 eu4 = 1829 } # Quanzhou, Xinghua -> Quanzhou
 	link = { ck3 = 3504 ck3 = 3521 eu4 = 1828 } # Donji Kraji, Pset -> Donji Kraji
-	link = { ck3 = 502 eu4 = 1827 } # Raka -> Raska
+	link = { ck3 = 502 eu4 = 1827 } # Raška -> Raska
 	link = { ck3 = 3541 eu4 = 1826 } # Lika -> Lika
 	link = { ck3 = 10574 ck3 = 10578 eu4 = 1825 } # Aki, Bingo -> Aki
 	link = { ck3 = 8831 ck3 = 8823 eu4 = 1824 } # Wenzhou, Ningzhou -> Wenzhou
@@ -1086,8 +1086,8 @@
 	link = { ck3 = 2391 ck3 = 2397 eu4 = 181 } # Rethel, Vermandois -> Rethel
 	link = { ck3 = 2276 ck3 = 2277 ck3 = 2313 eu4 = 179 } # Berry, Issoudun, Sancerre -> Berry
 	link = { ck3 = 580 eu4 = 301 } # Ryazan -> Ryazan
-	link = { ck3 = 2804 eu4 = 45 } # Lübeck -> Lübeck
-	link = { ck3 = 2801 ck3 = 13332 eu4 = 1775 } # Kiel, Eutin -> Holstein
+	link = { ck3 = 2804 eu4 = 45 } # Lübeck -> Lubeck
+	link = { ck3 = 2801 ck3 = 2800 eu4 = 1775 } # Kiel, Eutin -> Holstein
 	link = { ck3 = 2500 eu4 = 1774 } # Treviso -> Treviso
 	link = { ck3 = 476 ck3 = 477 eu4 = 1773 } # Achaia, Messenia -> Achaea
 	link = { ck3 = 3815 ck3 = 3831 eu4 = 1772 } # Pozsony, Nitra -> Pozsony
@@ -1096,7 +1096,7 @@
 	link = { ck3 = 500 eu4 = 1765 } # Sredets -> Sofia
 	link = { ck3 = 3628 eu4 = 1764 } # Burgas -> Burgas
 	link = { ck3 = 2084 eu4 = 1760 } # Koblenz -> Koblenz
-	link = { ck3 = 2898 eu4 = 1758 } # Hannover -> Hanover
+	link = { ck3 = 2897 eu4 = 1758 } # Hannover -> Hanover
 	link = { ck3 = 5838 eu4 = 1755 eu4 = 4129 eu4 = 1964 } # Ustyug -> Ustyug, Ust-Vym, Ust-Sysolsk
 	link = { ck3 = 581 eu4 = 1754 } # Murom -> Murom
 	link = { ck3 = 5824 eu4 = 314 } # Vologda -> Vologda
@@ -1107,10 +1107,10 @@
 	link = { ck3 = 1977 eu4 = 1748 } # Jaén -> Jaen
 	link = { ck3 = 1832 eu4 = 1747 } # Caceres -> Caceres
 	link = { ck3 = 2103 eu4 = 4770 } # Guelders -> Den Bosch
-	link = { ck3 = 2426 ck3 = 2429 eu4 = 99 } # Arnheim, Zutphen -> Gelre
+	link = { ck3 = 2429 eu4 = 99 } # Zutphen -> Gelre
 	link = { ck3 = 2106 eu4 = 1744 } # Antwerpen -> Antwerpen
-	link = { ck3 = 13360 eu4 = 95 } # Taxandria -> Breda
-	link = { ck3 = 2118 eu4 = 1743 } # Cambray -> Cambray
+	link = { ck3 = 2100 eu4 = 95 } # Taxandria -> Breda
+	link = { ck3 = 2118 ck3 = 2121 eu4 = 1743 } # Cambray, Avesnes -> Cambray
 	link = { ck3 = 2092 eu4 = 1878 eu4 = 4768 } # Aachen -> Aachen, Julich
 	link = { ck3 = 2141 ck3 = 2140 ck3 = 2198 eu4 = 174 } # Bordeaux, Albret, Marsan -> Bordeaux
 	link = { ck3 = 2012 eu4 = 173 } # Labourd -> Labourd
@@ -1128,17 +1128,17 @@
 	link = { ck3 = 494 eu4 = 149 } # Adrianopolis -> Edirne
 	link = { ck3 = 489 ck3 = 488 eu4 = 147 } # Thessalia, Demetrias -> Thessaly
 	link = { ck3 = 482 eu4 = 146 } # Attica -> Athens
-	link = { ck3 = 3706 eu4 = 144 } # Epeiros -> Epirus
+	link = { ck3 = 472 eu4 = 144 } # Epeiros -> Epirus
 	link = { ck3 = 3711 eu4 = 143 } # Avlonas -> Vlore
 	link = { ck3 = 65 eu4 = 14 } # Fyn -> Fyn
 	link = { ck3 = 468 eu4 = 137 } # Ragusa -> Ragusa
 	link = { ck3 = 3817 ck3 = 3820 ck3 = 3827 eu4 = 135 } # Sopron, Vas, Kolon -> Sopron
 	link = { ck3 = 3084 eu4 = 134 } # Wien -> Wien
-	link = { ck3 = 3861 ck3 = 533 eu4 = 1318 } # Spi, ari -> Spis
+	link = { ck3 = 3861 ck3 = 533 eu4 = 1318 } # Spiš, Šariš -> Spis
 	link = { ck3 = 461 eu4 = 131 } # Zagreb -> Zagreb
 	link = { ck3 = 61 ck3 = 60 eu4 = 13 } # Slesvig, Ribe -> Slesvig
 	link = { ck3 = 2646 eu4 = 126 } # Malta -> Malta
-	link = { ck3 = 2635 eu4 = 125 } # Palermo -> Palermo
+	link = { ck3 = 2634 eu4 = 125 } # Palermo -> Palermo
 	link = { ck3 = 2636 eu4 = 4736 } # Trapani -> Trapani
 	link = { ck3 = 1360 eu4 = 1248 } # Maldives -> Maldives
 	link = { ck3 = 2633 ck3 = 2639 eu4 = 124 } # Messina, Catania -> Messina
@@ -1154,7 +1154,7 @@
 	link = { ck3 = 8350 eu4 = 1213 } # Showa -> Shewa
 	link = { ck3 = 8398 eu4 = 1212 } # Zaila -> Zeila
 	link = { ck3 = 8394 eu4 = 1211 } # Harar -> Harer
-	link = { ck3 = 2608 ck3 = 2606 eu4 = 121 } # Napoli, Capua -> Napoli
+	link = { ck3 = 2608 ck3 = 2602 eu4 = 121 } # Napoli, Capua -> Napoli
 	link = { ck3 = 8462 eu4 = 1205 } # Mogadishu -> Mogadishu
 	link = { ck3 = 12775 eu4 = 1204 } # Lamu -> Lamu
 	link = { ck3 = 12780 eu4 = 1203 } # Malindi -> Malindi
@@ -1162,8 +1162,8 @@
 	link = { ck3 = 12792 ck3 = 12791 eu4 = 1201 } # Zanzibar, Pemba -> Zanzibar
 	link = { ck3 = 12788 eu4 = 1200 } # Tanga -> Tanga
 	link = { ck3 = 63 eu4 = 12 } # Sjælland -> Sjalland
-	link = { ck3 = 2594 ck3 = 2597 eu4 = 119 } # Ancona, Fermo -> Ancona
-	link = { ck3 = 2574 ck3 = 2571 ck3 = 2575 eu4 = 118 } # Vaticano, Viterbo, Roma -> Roma
+	link = { ck3 = 2597 ck3 = 2587 eu4 = 119 } # Fermo, Ancona -> Ancona
+	link = { ck3 = 2571 ck3 = 2575 ck3 = 2573 eu4 = 118 } # Viterbo, Roma, Vaticano -> Roma
 	link = { ck3 = 6521 eu4 = 1161 } # Bauchi -> Bauchi
 	link = { ck3 = 2543 eu4 = 116 } # Firenze -> Firenze
 	link = { ck3 = 6804 ck3 = 6808 ck3 = 6842 eu4 = 1159 } # Baguirmi, Tendukheda, Dár Rashíd -> Bagirmi
@@ -1206,7 +1206,7 @@
 	link = { ck3 = 2495 eu4 = 110 } # Trent -> Trentino
 	link = { ck3 = 7775 ck3 = 7767 ck3 = 7777 ck3 = 7727 ck3 = 7764 eu4 = 1060 } # Erhüü, Kitoï, Olkhon, Ryty, Kada -> Irkutsk
 	link = { ck3 = 2534 ck3 = 2530 eu4 = 106 } # Modena, Guastalla -> Modena
-	link = { ck3 = 2488 ck3 = 2532 eu4 = 105 } # Piacenza, Parma -> Parma
+	link = { ck3 = 2488 ck3 = 2490 eu4 = 105 } # Piacenza, Parma -> Parma
 	link = { ck3 = 2479 eu4 = 104 } # Lombardia -> Milan
 	link = { ck3 = 10752 eu4 = 1030 } # Owari -> Owari
 	link = { ck3 = 10680 eu4 = 1029 } # Kai -> Kai
@@ -1217,8 +1217,10 @@
 	link = { ck3 = 10829 eu4 = 1022 eu4 = 4822 } # Indrapura -> Indrapura, Amaravati
 	link = { ck3 = 10598 ck3 = 10601 eu4 = 1021 } # Settsu, Kawachi -> Settsu
 	link = { ck3 = 2059 eu4 = 202 } # Venaissin -> Avignon
+	link = { ck3 = 2017 eu4 = 201 } # Arles -> Aix
+	link = { ck3 = 2018 eu4 = 4696 } # Provence -> Toulon
 	link = { ck3 = 2020 eu4 = 102 } # Nice -> Nice
-	link = { ck3 = 2061 ck3 = 2025 eu4 = 2991 } # Forcalquier, Castellane -> Forcalquier
+	link = { ck3 = 2025 ck3 = 2060 eu4 = 2991 } # Castellane, Forcalquier -> Forcalquier
 	link = { ck3 = 10593 eu4 = 1019 } # Harima -> Harima
 	link = { ck3 = 10623 ck3 = 10641 ck3 = 10627 eu4 = 1018 } # Izumo, Oki, Hoki -> Izumo
 	link = { ck3 = 10570 ck3 = 10566 eu4 = 1017 } # Suo, Nagato -> Suo
@@ -1241,7 +1243,7 @@
 	link = { ck3 = 1137 ck3 = 1333 eu4 = 4503 } # Mansura, Siwistan -> Mansura
 	link = { ck3 = 10975 ck3 = 10897 eu4 = 583 } # Hsenwi, Jingmadian -> Hsenwi
 	link = { ck3 = 10805 eu4 = 1823 } # Stung Treng -> Stung Treng
-	link = { ck3 = 2099 ck3 = 13362 eu4 = 2974 } # Maastricht, Loon -> Loon
+	link = { ck3 = 2099 ck3 = 13361 eu4 = 2974 } # Maastricht, Loon -> Loon
 	link = { ck3 = 1299 ck3 = 1298 eu4 = 740 } # Candhoba, Chanderi -> Chanderi
 	link = { ck3 = 2746 eu4 = 74 } # Baden -> Baden
 	link = { ck3 = 2750 eu4 = 72 } # Breisgau -> Breisgau
@@ -1250,7 +1252,7 @@
 	link = { ck3 = 1459 ck3 = 7619 ck3 = 7623 ck3 = 1452 ck3 = 7639 eu4 = 716 } # Arzhan, Tapsa, Azas, Eastern Tannu, Stoyanka -> Tannu Uriankhai
 	link = { ck3 = 7492 eu4 = 714 } # Hoboksar -> Hoboksar
 	link = { ck3 = 9509 eu4 = 709 } # Alxa -> Alxa
-	link = { ck3 = 2986 eu4 = 67 } # Parsberg -> Nurnberg
+	link = { ck3 = 2986 eu4 = 67 } # Sulzbach -> Nurnberg
 	link = { ck3 = 1470 eu4 = 669 } # Fuzhou -> Fuzhou
 	link = { ck3 = 10961 eu4 = 601 } # Sukhothai -> Sukhothai
 	link = { ck3 = 1204 eu4 = 539 eu4 = 4418 } # Nellore -> Tondainadu, Nellore
@@ -1301,7 +1303,7 @@
 	link = { ck3 = 3642 eu4 = 3001 } # Skopje -> Skopje
 	link = { ck3 = 5217 eu4 = 4116 } # Odoyev -> Oka
 	link = { ck3 = 5350 eu4 = 299 } # Voronezh -> Voronezh
-	link = { ck3 = 2566 ck3 = 2584 eu4 = 2976 } # Orvieto, Civitas Castelli -> Perugia
+	link = { ck3 = 2566 eu4 = 2976 } # Orvieto -> Perugia
 	link = { ck3 = 5051 eu4 = 2962 } # Peresopnytsia -> Rowne
 	link = { ck3 = 556 eu4 = 291 eu4 = 290 } # Samar -> Kharkov, Poltava
 	link = { ck3 = 563 ck3 = 597 eu4 = 286 } # Tana, Azak -> Azov
@@ -1347,7 +1349,6 @@
 	link = { ck3 = 1168 eu4 = 2061 } # Katehar -> Katehar
 	link = { ck3 = 1169 eu4 = 2059 } # Kalpi -> Kalpi
 	link = { ck3 = 1143 ck3 = 1265 eu4 = 2035 } # Kalyani, Sagar -> Gulbarga
-	link = { ck3 = 2018 ck3 = 2017 eu4 = 201 eu4 = 4696 } # Provence, Arles -> Aix, Toulon
 	link = { ck3 = 4446 eu4 = 455 } # Ghardaman -> Kyzylkum
 	link = { ck3 = 5410 eu4 = 2415 } # Atkara -> Etkara
 	link = { ck3 = 7119 ck3 = 901 ck3 = 900 eu4 = 1970 } # Sighnaq, Jend, Yangikent -> Syghnak
@@ -1358,12 +1359,12 @@
 	link = { ck3 = 5087 eu4 = 1942 } # Zhytomyr -> Zhytomyr
 	link = { ck3 = 161 ck3 = 5043 eu4 = 1937 } # Grodno, Volkovysk -> Grodno
 	link = { ck3 = 156 ck3 = 157 eu4 = 1936 } # Kimenava, Yatvyagi -> Kovno
-	link = { ck3 = 2614 ck3 = 2621 ck3 = 2623 eu4 = 1933 } # Apulia, Taranto, Bari -> Bari
+	link = { ck3 = 2621 ck3 = 2614 ck3 = 2622 eu4 = 1933 } # Taranto, Apulia, Bari -> Bari
 	link = { ck3 = 2281 ck3 = 2306 eu4 = 190 } # Bourbon, Jaligny -> Bourbonnais
 	link = { ck3 = 2081 eu4 = 187 } # Bar -> Barrois
 	link = { ck3 = 2037 eu4 = 165 } # Bern -> Bern
 	link = { ck3 = 2125 ck3 = 2115 eu4 = 90 } # Yperen, Brugge -> Bruges
-	link = { ck3 = 2114 eu4 = 1865 } # Brugge -> Ghent
+	link = { ck3 = 2114 eu4 = 1865 } # Gent -> Ghent
 	link = { ck3 = 5919 eu4 = 1855 } # Beirut -> Sidon
 	link = { ck3 = 5961 ck3 = 5921 ck3 = 5922 eu4 = 1854 } # Jaffa, Acre, Tiberias -> Jaffa
 	link = { ck3 = 471 eu4 = 1853 } # Ohrid -> Kastoria
@@ -1386,7 +1387,7 @@
 	link = { ck3 = 6433 ck3 = 8514 eu4 = 1217 } # Fazughli, Gumuz -> Fazughli
 	link = { ck3 = 8498 eu4 = 2778 } # Gode -> Werder
 	link = { ck3 = 12784 eu4 = 1202 } # Mombasa -> Mombasa
-	link = { ck3 = 2560 ck3 = 2562 ck3 = 2570 eu4 = 117 } # Siena, Grosseto, Soana -> Siena
+	link = { ck3 = 2560 ck3 = 2562 ck3 = 2569 eu4 = 117 } # Siena, Grosseto, Soana -> Siena
 	link = { ck3 = 6511 ck3 = 6504 eu4 = 1157 } # Bornu, Yau -> Borno
 	link = { ck3 = 6540 ck3 = 6545 eu4 = 1150 } # Sokoto, Kaduna -> Zamfara
 	link = { ck3 = 6543 eu4 = 1154 } # Zaria -> Zazzau
@@ -1406,7 +1407,7 @@
 	link = { ck3 = 7690 ck3 = 7697 ck3 = 7552 eu4 = 1057 } # Uda, Kotokel, Selenga -> Ude
 	link = { ck3 = 2041 eu4 = 103 } # Turin -> Turin
 	link = { ck3 = 2466 eu4 = 101 } # Genoa -> Genoa
-	link = { ck3 = 2465 eu4 = 2992 } # Savona -> Albenga
+	link = { ck3 = 2022 eu4 = 2992 } # Savona -> Albenga
 	link = { autogenerated = yes ck3 = 9581 eu4 = 568 } # Ramu -> Chittagong
 	link = { autogenerated = yes ck3 = 925 eu4 = 550 } # Bandhugadha -> Mahakoshal
 	link = { autogenerated = yes ck3 = 923 eu4 = 551 } # Tummana -> Mandla
@@ -1438,7 +1439,7 @@
 	link = { autogenerated = yes ck3 = 3520 eu4 = 4750 } # Antipatreia -> Kruje
 	link = { autogenerated = yes ck3 = 3518 eu4 = 4756 } # Krajina -> Bjelovar
 	link = { autogenerated = yes ck3 = 3509 eu4 = 4755 } # Soli -> Podrinje
-	link = { autogenerated = yes ck3 = 3000 eu4 = 4717 } # Lobdaburg -> Bayreuth
+	link = { autogenerated = yes ck3 = 3000 eu4 = 4717 } # Lobdeburg -> Bayreuth
 	link = { autogenerated = yes ck3 = 1774 eu4 = 4787 } # Elvas -> Ribatejo
 	link = { autogenerated = yes ck3 = 1618 eu4 = 4785 } # Nottinghamshire -> Sheffield
 	link = { autogenerated = yes ck3 = 1352 eu4 = 4463 } # Sarasvati -> Bhatnair
@@ -1452,19 +1453,19 @@
 	link = { autogenerated = yes ck3 = 11115 eu4 = 4803 } # Sintang -> Meliau
 	link = { autogenerated = yes ck3 = 10835 eu4 = 605 } # Baigaur -> Prey Nokor
 	link = { autogenerated = yes ck3 = 10828 eu4 = 2373 } # Simhapura -> Hue
-	link = { autogenerated = yes ck3 = 2424 eu4 = 98 } # Nedersticht -> Utrecht
+	link = { ck3 = 2424 ck3 = 2425 eu4 = 98 } # Nedersticht, Arnheim -> Utrecht
 	link = { autogenerated = yes ck3 = 2405 eu4 = 97 } # Westfriesland -> Amsterdam
 	link = { autogenerated = yes ck3 = 2105 eu4 = 92 } # Brabant -> Brussels
-	link = { autogenerated = yes ck3 = 2117 ck3 = 13357 eu4 = 91 } # Hainaut, Avesnes -> Hainaut
+	link = { autogenerated = yes ck3 = 2117 eu4 = 91 } # Hainaut -> Hainaut
 	link = { autogenerated = yes ck3 = 2132 ck3 = 2184 eu4 = 89 } # Boulogne, Amiens -> Picardie
-	link = { autogenerated = yes ck3 = 13345 eu4 = 88 } # Artois -> Artois
+	link = { ck3 = 2134 eu4 = 88 } # Artois -> Artois
 	link = { autogenerated = yes ck3 = 2129 eu4 = 87 } # Guînes -> Calais
 	link = { autogenerated = yes ck3 = 2680 ck3 = 2843 eu4 = 82 } # Arnsberg, Waldeck -> Westfalen
 	link = { autogenerated = yes ck3 = 2857 eu4 = 81 } # Marburg -> Oberhessen
 	link = { autogenerated = yes ck3 = 351 ck3 = 345 ck3 = 354 eu4 = 8 } # Övre Dalarna, Dalabergslagen, Gestrikalandia -> Dalaskogen
 	link = { autogenerated = yes ck3 = 6891 ck3 = 6860 ck3 = 6865 eu4 = 774 } # Qimr, Dár Sila, Masalit -> Al-Junaynah
 	link = { autogenerated = yes ck3 = 2743 eu4 = 77 } # Vaihingen -> Heidelberg
-	link = { autogenerated = yes ck3 = 3204 ck3 = 3208 ck3 = 3211 ck3 = 3205 eu4 = 767 } # Warmia, Sudovian, Galindia, Bartia -> Ortelsburg
+	link = { ck3 = 3208 ck3 = 3211 ck3 = 3205 eu4 = 767 } # Sudovian, Galindia, Bartia -> Ortelsburg
 	link = { autogenerated = yes ck3 = 9846 eu4 = 738 } # Siraya -> Sakam
 	link = { autogenerated = yes ck3 = 9905 ck3 = 9880 ck3 = 9923 eu4 = 735 } # Gaeseong, Chunju, Yangju -> Hanseong
 	link = { autogenerated = yes ck3 = 11841 ck3 = 9865 ck3 = 9873 eu4 = 732 } # Nánhai, Deungju, Gyoju -> Hamheung
@@ -1572,7 +1573,7 @@
 	link = { autogenerated = yes ck3 = 1349 eu4 = 512 } # Vikramapura -> Jangladesh
 	link = { autogenerated = yes ck3 = 1303 eu4 = 505 } # Ranikot -> Sehwan
 	link = { autogenerated = yes ck3 = 1297 eu4 = 504 } # Debul -> Thatta
-	link = { autogenerated = yes ck3 = 3152 eu4 = 49 } # Santok -> Neumark
+	link = { ck3 = 3152 ck3 = 3183 eu4 = 49 } # Santok, Walcz -> Neumark
 	link = { autogenerated = yes ck3 = 11203 eu4 = 4845 } # Sampaga -> Mamuju
 	link = { autogenerated = yes ck3 = 11441 eu4 = 4841 eu4 = 589 } # Haripuñjaya -> Lamphun, Chiang Mai
 	link = { autogenerated = yes ck3 = 10940 eu4 = 4838 } # Ubon Ratchathani -> Roi Et
@@ -1606,24 +1607,24 @@
 	link = { autogenerated = yes ck3 = 2440 eu4 = 4775 } # Osnabrück -> Ravensberg
 	link = { autogenerated = yes ck3 = 2919 ck3 = 2911 ck3 = 2918 eu4 = 4773 } # Gleichenstein, Hildesheim, Goslar -> Gottingen
 	link = { autogenerated = yes ck3 = 2794 eu4 = 4771 } # Verden -> Verden
-	link = { autogenerated = yes ck3 = 2846 eu4 = 4772 } # Wölpe -> Celle
+	link = { ck3 = 2845 eu4 = 4772 } # Wölpe -> Celle
 	link = { autogenerated = yes ck3 = 7315 ck3 = 7286 ck3 = 7300 ck3 = 7308 ck3 = 7311 ck3 = 7313 eu4 = 477 } # Targyl, Kulan Utmas, Arkalyk, Betpa, Manaka, Bulat -> Nadym
-	link = { autogenerated = yes ck3 = 2080 ck3 = 2091 ck3 = 2367 ck3 = 2395 eu4 = 4766 } # Briey, Bouillon, Chalons, Verdun -> Verdun
+	link = { ck3 = 2393 ck3 = 2095 eu4 = 4766 } # Verdun, Chiny -> Verdun
 	link = { autogenerated = yes ck3 = 2717 eu4 = 4765 } # Colmar -> Mulhouse
-	link = { autogenerated = yes ck3 = 2072 ck3 = 2458 eu4 = 4764 } # Salins, Dole -> Salins
+	link = { ck3 = 2072 ck3 = 2073 eu4 = 4764 } # Salins, Dole -> Salins
 	link = { autogenerated = yes ck3 = 3089 eu4 = 4762 } # Sankt Pölten -> Wienerwald
 	link = { autogenerated = yes ck3 = 3072 ck3 = 3093 eu4 = 4761 } # Linz, Amstetten -> Traungau
-	link = { autogenerated = yes ck3 = 2971 eu4 = 4760 } # Schaumberg -> Innbaiern
+	link = { ck3 = 2970 eu4 = 4760 } # Schaumberg -> Innbaiern
 	link = { autogenerated = yes ck3 = 7277 ck3 = 7271 ck3 = 7289 eu4 = 476 } # Qyzylteniz, Ulytau, Jasky Kart -> Kypshak
 	link = { autogenerated = yes ck3 = 3114 ck3 = 3083 eu4 = 4759 } # Kammersberg, Villach -> Oberkarnten
 	link = { autogenerated = yes ck3 = 2952 eu4 = 4758 } # Brixen -> Etschtal
 	link = { autogenerated = yes ck3 = 3589 eu4 = 4757 } # Zlatibor -> Kolubara
 	link = { autogenerated = yes ck3 = 3574 eu4 = 4754 } # Pomorje -> Kotor
-	link = { autogenerated = yes ck3 = 464 ck3 = 3536 eu4 = 4752 } # Gacka, Modru -> Rijeka
+	link = { autogenerated = yes ck3 = 464 ck3 = 3536 eu4 = 4752 } # Gacka, Modruš -> Rijeka
 	link = { autogenerated = yes ck3 = 3100 eu4 = 4751 } # Kranj -> Cilli
 	link = { autogenerated = yes ck3 = 2812 eu4 = 4749 } # Werle -> Neubrandenburg
-	link = { autogenerated = yes ck3 = 3186 ck3 = 3188 eu4 = 4747 } # Wałcz, Szczecinek -> Dramburg
-	link = { autogenerated = yes ck3 = 13448 ck3 = 3155 eu4 = 4746 } # Nowogard, Pyrzyce -> Wolgast
+	link = { ck3 = 3184 eu4 = 4747 } # Szczecinek -> Dramburg
+	link = { ck3 = 2836 ck3 = 2825 eu4 = 4746 } # Nowogard, Pyrzyce -> Stargard
 	link = { autogenerated = yes ck3 = 3015 ck3 = 3012 ck3 = 3024 ck3 = 3027 eu4 = 4744 } # Osterland, Wolkenstein, Brene, Meissen -> Zwickau
 	link = { autogenerated = yes ck3 = 2999 ck3 = 3014 eu4 = 4743 } # Orlamünde, Naumburg -> Weimar
 	link = { autogenerated = yes ck3 = 2931 eu4 = 4742 } # Blankenburg -> Goslar
@@ -1631,8 +1632,8 @@
 	link = { autogenerated = yes ck3 = 2507 eu4 = 4738 } # Aquileia -> Trieste
 	link = { autogenerated = yes ck3 = 2637 eu4 = 4737 } # Castrogiovanni -> Girgenti
 	link = { autogenerated = yes ck3 = 2607 ck3 = 2609 eu4 = 4734 } # Alife, Benevento -> Avellino
-	link = { autogenerated = yes ck3 = 2603 eu4 = 4733 } # Lanciano -> Molise
-	link = { autogenerated = yes ck3 = 2589 ck3 = 2593 ck3 = 2590 eu4 = 4732 } # Segni, Gaeta, Tuscolo -> Terracina
+	link = { autogenerated = yes ck3 = 2603 eu4 = 4733 } # Teate -> Molise
+	link = { ck3 = 2589 ck3 = 2590 ck3 = 2592 eu4 = 4732 } # Segni, Tuscolo, Gaeta -> Terracina
 	link = { autogenerated = yes ck3 = 5504 eu4 = 473 } # Jambalar -> Samara
 	link = { autogenerated = yes ck3 = 2040 eu4 = 4727 } # Canavese -> Saluzzo
 	link = { autogenerated = yes ck3 = 4159 eu4 = 4726 } # Prerov -> Hradiste
@@ -1643,12 +1644,12 @@
 	link = { autogenerated = yes ck3 = 2872 eu4 = 4715 } # Hohenlohe -> Rothenburg
 	link = { autogenerated = yes ck3 = 2724 eu4 = 4714 } # Speyer -> Durlach
 	link = { autogenerated = yes ck3 = 2763 ck3 = 2756 eu4 = 4713 } # Zollern, Hohenberg -> Urach
-	link = { autogenerated = yes ck3 = 2761 ck3 = 2757 eu4 = 4712 } # Grünningen, Furstenberg -> Constance
+	link = { autogenerated = yes ck3 = 2761 ck3 = 2757 eu4 = 4712 } # Grünningen, Nellenburg -> Constance
 	link = { autogenerated = yes ck3 = 2885 ck3 = 2775 ck3 = 2876 ck3 = 2878 eu4 = 4711 } # Nördlingen, Burgau, Nürnberg, Eichstätt -> Donauworth
-	link = { autogenerated = yes ck3 = 2786 eu4 = 4710 } # Ravensburg -> Bregenz
+	link = { ck3 = 2785 eu4 = 4710 } # Ravensburg -> Bregenz
 	link = { autogenerated = yes ck3 = 7068 ck3 = 621 ck3 = 623 ck3 = 7070 eu4 = 471 } # Namastau, Akkityk, Aralkizil, Kos-Buwak -> Alimuly
-	link = { autogenerated = yes ck3 = 2957 ck3 = 2939 eu4 = 4708 } # Geisenhausen, Rottenburg -> Freising
-	link = { autogenerated = yes ck3 = 2956 ck3 = 2976 ck3 = 2981 eu4 = 4707 } # Falkenstein, Berchtesgaden, Burghausen -> Rosenheim
+	link = { autogenerated = yes ck3 = 2957 eu4 = 4708 } # Geisenhausen -> Freising
+	link = { autogenerated = yes ck3 = 2976 ck3 = 2981 eu4 = 4707 } # Berchtesgaden, Burghausen -> Wasserburg
 	link = { autogenerated = yes ck3 = 510 eu4 = 4706 } # Constanta -> Tolcu
 	link = { autogenerated = yes ck3 = 492 ck3 = 3618 eu4 = 4705 } # Mosynopolis, Zherkovo -> Gumulcine
 	link = { autogenerated = yes ck3 = 3614 ck3 = 3648 ck3 = 3652 ck3 = 3654 eu4 = 4703 } # Rhodopes, Strumica, Pirin, Velbazhd -> Kostendil
@@ -1944,21 +1945,21 @@
 	link = { autogenerated = yes ck3 = 745 eu4 = 318 } # Ionia -> Sugla
 	link = { autogenerated = yes ck3 = 743 ck3 = 5551 eu4 = 317 } # Nikaea, Mysia -> Hudavendigar
 	link = { autogenerated = yes ck3 = 741 ck3 = 5567 eu4 = 316 } # Bithynia, Tarsos -> Kocaeli
-	link = { autogenerated = yes ck3 = 394 ck3 = 384 ck3 = 396 eu4 = 315 } # Aviovara, Suondavara, Kárájohka -> Finnmark
+	link = { autogenerated = yes ck3 = 394 ck3 = 384 ck3 = 396 eu4 = 315 } # Aviovara, Suondavara, Kárášjohka -> Finnmark
 	link = { autogenerated = yes ck3 = 5807 eu4 = 313 } # Povenets -> Soroka
 	link = { autogenerated = yes ck3 = 5143 eu4 = 311 } # Rusa -> Kholm
 	link = { autogenerated = yes ck3 = 3564 ck3 = 3557 ck3 = 3581 eu4 = 3002 } # Vrhbosna, Zelengora, Podrinje -> Visoki
 	link = { autogenerated = yes ck3 = 311 ck3 = 307 ck3 = 309 ck3 = 314 ck3 = 332 eu4 = 3 } # Njudung, Möre, Sevede, Öland, Kinda -> Kalmar
-	link = { autogenerated = yes ck3 = 3192 ck3 = 3196 ck3 = 3194 eu4 = 2997 } # Szczytno, Świecie, Tczew -> Tuchola
+	link = { ck3 = 3194 ck3 = 3193 eu4 = 2997 } # Tczew, Swiecie -> Tuchola
 	link = { autogenerated = yes ck3 = 2806 ck3 = 2807 ck3 = 2808 eu4 = 2996 } # Ratzeburg, Mecklenburg, Schwerin -> Wismar
 	link = { autogenerated = yes ck3 = 3160 eu4 = 2993 } # Prenzlau -> Uckermark
 	link = { autogenerated = yes ck3 = 1810 ck3 = 1890 eu4 = 2989 } # Najera, Tudela -> Rioja
 	link = { autogenerated = yes ck3 = 2605 ck3 = 2610 eu4 = 2985 } # Loritello, Capitanate -> Capitanata
 	link = { autogenerated = yes ck3 = 2430 eu4 = 2973 eu4 = 56 } # Tecklenburg -> Meppen, Osnabruck
-	link = { autogenerated = yes ck3 = 2837 eu4 = 2971 } # Minden -> Hoya
+	link = { ck3 = 2837 eu4 = 2971 } # Minden -> Hoya
 	link = { autogenerated = yes ck3 = 3142 ck3 = 3153 eu4 = 2969 } # Lubusz, Cedynia -> Sternberg
 	link = { autogenerated = yes ck3 = 4150 eu4 = 2968 } # Doudleby -> Budejovice
-	link = { autogenerated = yes ck3 = 4132 eu4 = 2967 } # atec -> Eger
+	link = { autogenerated = yes ck3 = 4132 eu4 = 2967 } # Žatec -> Eger
 	link = { autogenerated = yes ck3 = 3065 ck3 = 3064 ck3 = 3066 eu4 = 2966 } # Schweibus, Grunberg, Sprottau -> Glogau
 	link = { autogenerated = yes ck3 = 2899 ck3 = 2894 eu4 = 2964 } # Stendal, Dannenberg -> Altmark
 	link = { autogenerated = yes ck3 = 4915 eu4 = 2963 } # Krajna -> Notec
@@ -2001,7 +2002,7 @@
 	link = { autogenerated = yes ck3 = 9887 ck3 = 9889 ck3 = 9891 ck3 = 9894 eu4 = 2744 } # Jangjeong, Yeongju, Gwiju, Taeju -> Yeongbyeon
 	link = { autogenerated = yes ck3 = 11844 eu4 = 2743 } # Fengzhou -> Gyeongseong
 	link = { autogenerated = yes ck3 = 11846 eu4 = 2742 } # South Lóngyuán -> Yukjin
-	link = { autogenerated = yes ck3 = 136 ck3 = 133 eu4 = 273 } # Jersika, Sēlpils -> Latgalia
+	link = { autogenerated = yes ck3 = 136 ck3 = 133 eu4 = 273 } # Jersika, Selpils -> Latgalia
 	link = { autogenerated = yes ck3 = 12842 eu4 = 2723 eu4 = 2724 } # Papua Selatan -> Yos Sudarso, Asmat
 	link = { autogenerated = yes ck3 = 12838 eu4 = 2718 } # Sran -> Fak-Fak
 	link = { autogenerated = yes ck3 = 11176 eu4 = 2715 eu4 = 4798 eu4 = 642 } # Luwu -> Palopo, Wajo, Kolaka
@@ -2320,7 +2321,7 @@
 	link = { autogenerated = yes ck3 = 1294 eu4 = 2053 } # Satyapura -> Patan
 	link = { autogenerated = yes ck3 = 1136 eu4 = 2052 } # Dvaraka -> Halar
 	link = { autogenerated = yes ck3 = 1135 eu4 = 2051 } # Valabhi -> Gohilvad
-	link = { autogenerated = yes ck3 = 2029 ck3 = 2455 eu4 = 205 eu4 = 4719 } # Maurienne, Savoie -> Chambery, Annecy
+	link = { ck3 = 2029 ck3 = 2069 eu4 = 205 } # Maurienne, Savoie -> Chambery
 	link = { autogenerated = yes ck3 = 1156 eu4 = 2049 } # Kodalaka Mandala -> Khurda
 	link = { autogenerated = yes ck3 = 1228 eu4 = 2048 } # Swetaka Mandala -> Jeypore
 	link = { autogenerated = yes ck3 = 877 eu4 = 2047 eu4 = 4489 } # Mithila -> Tirhut, Hajipur
@@ -2357,16 +2358,17 @@
 	link = { autogenerated = yes ck3 = 7830 eu4 = 1947 eu4 = 540 } # Tiruvannamalai -> Gingee, Cuddalore
 	link = { autogenerated = yes ck3 = 7879 eu4 = 1946 } # Karahataka -> Satara
 	link = { autogenerated = yes ck3 = 5257 eu4 = 1943 } # Ladyzyn -> Bratslav
-	link = { autogenerated = yes ck3 = 104 ck3 = 107 eu4 = 1935 } # Semigallia, Mežotne -> Mitau
+	link = { ck3 = 104 ck3 = 105 eu4 = 1935 } # Semigallia, Mežotne -> Mitau
 	link = { autogenerated = yes ck3 = 108 eu4 = 38 } # Riga -> Riga
-	link = { autogenerated = yes ck3 = 2631 ck3 = 2617 eu4 = 1934 } # Camarda, Acerenza -> Lucania
+	link = { ck3 = 2631 ck3 = 2616 eu4 = 1934 } # Camarda, Acerenza -> Lucania
 	link = { autogenerated = yes ck3 = 12782 ck3 = 12779 eu4 = 1925 } # Mto Galana, Mto Tana -> Tana
 	link = { autogenerated = yes ck3 = 443 ck3 = 210 ck3 = 213 eu4 = 19 } # Oulu, Pietarsaari, Mustasaari -> Osterbotten
-	link = { autogenerated = yes ck3 = 2078 ck3 = 2079 ck3 = 2192 ck3 = 2710 ck3 = 2384 eu4 = 189 } # Nancy, Vaucouleurs, Luxeuil, Puttlingen, Neufchâteau -> Lothringen
+	link = { ck3 = 2078 ck3 = 2079 ck3 = 2710 ck3 = 2384 ck3 = 2080 eu4 = 189 } # Nancy, Vaucouleurs, Puttlingen, Neufchâteau, Briey -> Lothringen
 	link = { autogenerated = yes ck3 = 2302 ck3 = 2347 ck3 = 2349 eu4 = 1877 } # Mâcon, Chalon, Avalois -> Charolais
-	link = { autogenerated = yes ck3 = 2052 eu4 = 1873 eu4 = 4722 } # Grisons -> Chur, Illanz
-	link = { autogenerated = yes ck3 = 2038 eu4 = 1871 } # Aosta -> Wallis
-	link = { autogenerated = yes ck3 = 2071 eu4 = 1867 } # Bresse -> Vaud
+	link = { ck3 = 13285 ck3 = 13282 eu4 = 4722 } # Bormio, Valtellina -> Illanz
+	link = { ck3 = 2052 eu4 = 1873 } # Grisons -> Chur
+	link = { ck3 = 2038 ck3 = 2036 eu4 = 1871 } # Aosta, Faucigny -> Wallis
+	link = { ck3 = 2071 eu4 = 4719 } # Bresse -> Bresse
 	link = { autogenerated = yes ck3 = 10790 ck3 = 10787 eu4 = 1852 } # Simenas, Menas -> Tokachi
 	link = { autogenerated = yes ck3 = 11909 eu4 = 1850 } # Dìngli -> Yaran
 	link = { autogenerated = yes ck3 = 754 ck3 = 5663 eu4 = 1848 } # Pisidia, Selge -> Hamid
@@ -2385,16 +2387,16 @@
 	link = { autogenerated = yes ck3 = 2251 ck3 = 2249 ck3 = 2284 eu4 = 180 } # Poitiers, Lusignan, Bellac -> Haut-Poitou
 	link = { autogenerated = yes ck3 = 381 ck3 = 374 ck3 = 430 eu4 = 18 } # Ubmejeiednuo, Pite, Sjeltie -> Lappland
 	link = { autogenerated = yes ck3 = 5357 ck3 = 5355 eu4 = 1778 } # Kozlov, Matya -> Kasimov
-	link = { autogenerated = yes ck3 = 414 ck3 = 390 ck3 = 402 ck3 = 405 ck3 = 407 ck3 = 411 ck3 = 415 ck3 = 454 eu4 = 1777 } # Kintu, Sombio, Skolt, East Kiilt, Akkel, Jovvkuj, Ter, Koutajoki -> Kola
+	link = { autogenerated = yes ck3 = 414 ck3 = 390 ck3 = 402 ck3 = 405 ck3 = 407 ck3 = 411 ck3 = 415 ck3 = 454 eu4 = 1777 } # Kintuš, Sombio, Skolt, East Kiilt, Akkel, Jovvkuj, Ter, Koutajoki -> Kola
 	link = { autogenerated = yes ck3 = 218 ck3 = 418 eu4 = 1776 } # Viena, Kitka -> White Karelia
 	link = { autogenerated = yes ck3 = 4129 ck3 = 4134 eu4 = 1771 } # Litomerice, Boleslav -> Erz
 	link = { autogenerated = yes ck3 = 3075 ck3 = 3079 ck3 = 3080 eu4 = 1770 } # Krems, Hohenau, Znojmo -> Manhartsberg
-	link = { autogenerated = yes ck3 = 3608 ck3 = 3528 eu4 = 1767 } # Vukovár, Poega -> Slavonia
+	link = { autogenerated = yes ck3 = 3608 ck3 = 3528 eu4 = 1767 } # Vukovár, Požega -> Slavonia
 	link = { autogenerated = yes ck3 = 3140 eu4 = 1763 } # Spreewald -> Niederlausitz
 	link = { autogenerated = yes ck3 = 2858 eu4 = 1762 } # Kassel -> Niederhessen
 	link = { autogenerated = yes ck3 = 2701 ck3 = 2731 eu4 = 1761 } # Kaiserslautern, Worms -> Pfalz
 	link = { autogenerated = yes ck3 = 3178 eu4 = 1759 } # Jüterbog -> Potsdam
-	link = { autogenerated = yes ck3 = 2990 eu4 = 1757 } # Leuchtenburg -> Oberpfalz
+	link = { autogenerated = yes ck3 = 2990 eu4 = 1757 } # Leuchtenberg -> Oberpfalz
 	link = { autogenerated = yes ck3 = 5012 ck3 = 512 eu4 = 1756 } # Chilia, Cetatea Alba -> Bessarabia
 	link = { autogenerated = yes ck3 = 2155 ck3 = 2157 eu4 = 170 } # Cornouaille, Léon -> Finistere
 	link = { autogenerated = yes ck3 = 233 ck3 = 235 eu4 = 17 } # Vestfold, Heiðmörk -> Akershus
@@ -2410,9 +2412,9 @@
 	link = { autogenerated = yes ck3 = 491 ck3 = 3781 ck3 = 490 eu4 = 148 } # Chalkidike, Veria, Thessalonika -> Macedonia
 	link = { autogenerated = yes ck3 = 478 eu4 = 145 } # Laconia -> Morea
 	link = { autogenerated = yes ck3 = 3710 eu4 = 142 } # Corfu -> Corfu
-	link = { autogenerated = yes ck3 = 3598 eu4 = 141 } # umadija -> Smederevo
+	link = { autogenerated = yes ck3 = 3598 eu4 = 141 } # Šumadija -> Smederevo
 	link = { autogenerated = yes ck3 = 463 ck3 = 3515 ck3 = 504 eu4 = 140 } # Usora, Vrbas, Rama -> Bosnia
-	link = { autogenerated = yes ck3 = 3500 ck3 = 466 eu4 = 139 } # Zavrje, Zachlumia -> Hum
+	link = { autogenerated = yes ck3 = 3500 ck3 = 466 eu4 = 139 } # Završje, Zachlumia -> Hum
 	link = { autogenerated = yes ck3 = 469 eu4 = 138 } # Duklja -> Zeta
 	link = { autogenerated = yes ck3 = 3553 ck3 = 3548 ck3 = 467 eu4 = 136 } # Paganija, Knin, Cetina -> Split
 	link = { autogenerated = yes ck3 = 3073 eu4 = 133 } # Freistadt -> Ob der Enns
@@ -2486,4 +2488,4 @@
 	link = { ck3 = 341 ck3 = 336 eu4 = 1 } # Uppland, Södermannaland -> Stockholm
 	link = { ck3 = 6473 ck3 = 6475 ck3 = 6480 ck3 = 6476 eu4 = 1111 } # Tiris, Azukki, Amatlus, Wadan -> Arguin
 	link = { eu4 = 4155 eu4 = 4156 eu4 = 2334 eu4 = 1795 eu4 = 1794 eu4 = 1793 eu4 = 4154 eu4 = 4161 eu4 = 4162 eu4 = 4160 eu4 = 4763 eu4 = 4159 eu4 = 4169 eu4 = 4569 eu4 = 4167 eu4 = 4168 eu4 = 2251 eu4 = 1796 eu4 = 1798 eu4 = 1799 eu4 = 4322 eu4 = 4321 eu4 = 1779 eu4 = 4276 eu4 = 4179 eu4 = 4172 eu4 = 4177 eu4 = 4170 eu4 = 2200 eu4 = 1785 eu4 = 1787 eu4 = 2129 eu4 = 4522 eu4 = 1786 eu4 = 1784 eu4 = 1788 eu4 = 4402 eu4 = 2194 eu4 = 4401 eu4 = 4844 eu4 = 4843 eu4 = 4808 eu4 = 2740 eu4 = 4807 eu4 = 1789 eu4 = 4657 eu4 = 4403 eu4 = 1654 eu4 = 2425 eu4 = 2426 eu4 = 1781 eu4 = 1782 eu4 = 1783 eu4 = 1327 eu4 = 1653 eu4 = 4178 eu4 = 4137 eu4 = 4136 eu4 = 4138 eu4 = 1326 eu4 = 1261 eu4 = 1262 eu4 = 1325 eu4 = 4235 eu4 = 4157 eu4 = 4146 eu4 = 4153 eu4 = 2953 eu4 = 1977 eu4 = 1250 eu4 = 1251 eu4 = 1883 eu4 = 1885 eu4 = 1884 eu4 = 4139 eu4 = 1260 eu4 = 1891 eu4 = 1976 eu4 = 1899 eu4 = 1648 eu4 = 4328 eu4 = 1888 eu4 = 4400 eu4 = 1950 eu4 = 3593 eu4 = 3595 eu4 = 3594 eu4 = 3592 } # NOTHING -> The Carpathians, The Caucasus, Badiyat ash Sham, East Sahara, Central Sahara, El Djouf, The Pyrenees, The Alps, The Alps, The Alps, The Alps, The Alps, Aures, High Atlas, High Atlas, High Atlas, Guinea, Central Africa, Imatong, Urgoma, Egyptian Desert, Egyptian Desert, Rub' al Khali, Jabal Tubaiq, Hakkari Mountains, Zagros, Alborz, Zagros, Suleiman Range, Pamir, Himalaya, Changtang, Aqenganggyai, Takla Makan, Tian Shan, Arunachal, Gaoligong Mountains, Qilian, Arakan Mountains, Dawna Hills, Annamite Mountains, Sumatra, Borneo, North Borneo, Papua, Changbai Mountains, Hengduan Mountains, Lake Bajkal, Nenets, Yamal, Western Siberia, Central Siberia, Eastern Siberia, Aral Sea, Lake Balchasj, Pontic Mountains, Alakol, Zaysan, Issyk-Kul, Caspian Sea, Ladoga, Onega, Lake Balaton, Vistula Lagoon, The Alps, Langfjella, The Scandes, Hjalmaren, Malaren, Vanern, Vattern, Western Finnish Lakes, Central Finnish Lakes, East Finnish Lakes, Oulujarvi, Lake Peipus, Lake Tuz, Dead Sea, Tana Lake, Lake Chad, Chagai, Kara Sea, Naga Hills, Meghalaya, Kunlun Shan, The Caucasus, Thar Desert, Hindu Kush
-} #EU4 Impassables and lakes
+}
