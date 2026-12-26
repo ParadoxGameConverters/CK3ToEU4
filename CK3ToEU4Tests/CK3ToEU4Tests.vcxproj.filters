@@ -390,6 +390,9 @@
     <ClCompile Include="MapperTests\DynamicIdeasMapperTests\DynamicIdeasMapperTests.cpp">
       <Filter>MapperTests\DynamicIdeasMapperTests</Filter>
     </ClCompile>
+    <ClCompile Include="EU4WorldTests\CountryTests\CountryTests.cpp">
+      <Filter>EU4WorldTests\CountryTests</Filter>
+    </ClCompile>
     <ClCompile Include="EU4WorldTests\CountryTests\MonarchNamesTests.cpp">
       <Filter>EU4WorldTests\CountryTests</Filter>
     </ClCompile>

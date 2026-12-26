@@ -42,6 +42,7 @@ class Character: commonItems::parser
 	[[nodiscard]] const auto& getSpouse() const { return spouse; }
 	[[nodiscard]] const auto& getSuzerain() const { return suzerain; }
 	[[nodiscard]] const auto& getHouse() const { return house; }
+	[[nodiscard]] auto isLowborn() const { return lowborn; }
 	[[nodiscard]] const auto& getTraits() const { return traits; }
 	[[nodiscard]] const auto& getClaims() const { return claims; }
 
@@ -99,6 +100,7 @@ class Character: commonItems::parser
 	std::optional<std::pair<long long, std::shared_ptr<Character>>> spouse;
 	std::optional<std::pair<long long, std::shared_ptr<Character>>> suzerain; // Tributary overlord
 	std::pair<long long, std::shared_ptr<House>> house;
+	bool lowborn = true; // Has no house. A house ID of 0 won't tell, there is a house with that ID.
 	std::map<int, std::string> traits;
 	std::map<long long, std::shared_ptr<Title>> claims;
 

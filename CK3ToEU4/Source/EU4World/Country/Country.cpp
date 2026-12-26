@@ -615,8 +615,8 @@ void EU4::Country::convertHeirs(const mappers::ReligionMapper& religionMapper,
 	{
 		for (const auto& heir: title->second->getHeirs())
 		{
-			if (!heir.second || !heir.second->getHouse().second)
-				continue;
+			if (!heir.second || heir.second == details.holder)
+				continue; // Elected rulers may be listed as their own heirs.
 			if (heir.second->isDead())
 				continue; // This one is dead. Next, please.
 
@@ -641,23 +641,26 @@ void EU4::Country::convertHeirs(const mappers::ReligionMapper& religionMapper,
 				details.heir.monarchName = details.heir.name + roman;
 			}
 
-			std::string dynastyName;
-			const auto& prefix = heir.second->getHouse().second->getPrefix();
-			if (const auto& prefixLoc = localizationMapper.getLocBlockForKey(prefix); prefixLoc)
-				dynastyName = prefixLoc->english;
-			if (!heir.second->getHouse().second->getLocalizedName().empty())
+			if (heir.second->getHouse().second) // The lowborn have no dynasty.
 			{
-				dynastyName += heir.second->getHouse().second->getLocalizedName();
-			}
-			else
-			{
-				const auto& dynasty = heir.second->getHouse().second->getName();
-				if (const auto& dynastyLoc = localizationMapper.getLocBlockForKey(dynasty); dynastyLoc)
-					dynastyName += dynastyLoc->english;
+				std::string dynastyName;
+				const auto& prefix = heir.second->getHouse().second->getPrefix();
+				if (const auto& prefixLoc = localizationMapper.getLocBlockForKey(prefix); prefixLoc)
+					dynastyName = prefixLoc->english;
+				if (!heir.second->getHouse().second->getLocalizedName().empty())
+				{
+					dynastyName += heir.second->getHouse().second->getLocalizedName();
+				}
 				else
-					dynastyName += dynasty; // There may be errors here with unresolved keys but it's not our fault.
+				{
+					const auto& dynasty = heir.second->getHouse().second->getName();
+					if (const auto& dynastyLoc = localizationMapper.getLocBlockForKey(dynasty); dynastyLoc)
+						dynastyName += dynastyLoc->english;
+					else
+						dynastyName += dynasty; // There may be errors here with unresolved keys but it's not our fault.
+				}
+				details.heir.dynasty = dynastyName;
 			}
-			details.heir.dynasty = dynastyName;
 
 			details.heir.adm = std::min((heir.second->getSkills().stewardship + heir.second->getSkills().learning) / 2, 6);
 			details.heir.dip = std::min((heir.second->getSkills().diplomacy + heir.second->getSkills().intrigue) / 2, 6);
@@ -717,8 +720,7 @@ void EU4::Country::convertSpouse(const mappers::ReligionMapper& religionMapper,
 	 const date& theConversionDate,
 	 const date& startDate)
 {
-	if (details.holder->getSpouse() && details.holder->getSpouse()->second && details.holder->getSpouse()->second->getHouse().second &&
-		 !details.holder->isDead()) // making sure she's alive.
+	if (details.holder->getSpouse() && details.holder->getSpouse()->second && !details.holder->isDead()) // making sure she's alive.
 	{
 		const auto spouse = details.holder->getSpouse()->second;
 
@@ -727,23 +729,26 @@ void EU4::Country::convertSpouse(const mappers::ReligionMapper& religionMapper,
 			actualName = queenNameLoc->english;
 		details.queen.name = actualName;
 
-		std::string dynastyName;
-		const auto& prefix = spouse->getHouse().second->getPrefix();
-		if (const auto& prefixLoc = localizationMapper.getLocBlockForKey(prefix); prefixLoc)
-			dynastyName = prefixLoc->english;
-		if (!spouse->getHouse().second->getLocalizedName().empty())
+		if (spouse->getHouse().second)
 		{
-			dynastyName += spouse->getHouse().second->getLocalizedName();
-		}
-		else
-		{
-			const auto& dynasty = spouse->getHouse().second->getName();
-			if (const auto& dynastyLoc = localizationMapper.getLocBlockForKey(dynasty); dynastyLoc)
-				dynastyName += dynastyLoc->english;
+			std::string dynastyName;
+			const auto& prefix = spouse->getHouse().second->getPrefix();
+			if (const auto& prefixLoc = localizationMapper.getLocBlockForKey(prefix); prefixLoc)
+				dynastyName = prefixLoc->english;
+			if (!spouse->getHouse().second->getLocalizedName().empty())
+			{
+				dynastyName += spouse->getHouse().second->getLocalizedName();
+			}
 			else
-				dynastyName += dynasty; // There may be errors here with unresolved keys but it's not our fault.
+			{
+				const auto& dynasty = spouse->getHouse().second->getName();
+				if (const auto& dynastyLoc = localizationMapper.getLocBlockForKey(dynasty); dynastyLoc)
+					dynastyName += dynastyLoc->english;
+				else
+					dynastyName += dynasty; // There may be errors here with unresolved keys but it's not our fault.
+			}
+			details.queen.dynasty = dynastyName;
 		}
-		details.queen.dynasty = dynastyName;
 
 		details.queen.adm = std::min((spouse->getSkills().stewardship + spouse->getSkills().learning) / 3, 6);
 		details.queen.dip = std::min((spouse->getSkills().diplomacy + spouse->getSkills().intrigue) / 3, 6);
