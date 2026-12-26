@@ -34,6 +34,7 @@ void CK3::Character::registerKeys()
 	});
 	registerKeyword("dynasty_house", [this](const std::string& unused, std::istream& theStream) {
 		house = std::pair(commonItems::singleLlong(theStream).getLlong(), nullptr);
+		lowborn = false;
 	});
 	registerKeyword("skill", [this](const std::string& unused, std::istream& theStream) {
 		const auto& skillList = commonItems::intList(theStream).getInts();

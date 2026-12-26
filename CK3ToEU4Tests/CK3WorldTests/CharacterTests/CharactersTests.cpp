@@ -156,6 +156,26 @@ TEST(CK3World_CharactersTests, housesCanBeLinked)
 	ASSERT_EQ("dynn_Fournier", c2->second->getHouse().second->getName());
 }
 
+TEST(CK3World_CharactersTests, theLowbornAreNotOfHouseZero)
+{
+	std::stringstream input;
+	input << "0={name=\"dynn_Orsini\"}\n";
+	const CK3::Houses houses(input);
+
+	std::stringstream input2;
+	input2 << "1={dynasty_house = 0}\n";
+	input2 << "2={first_name = Bob}\n"; // <- No house
+	CK3::Characters characters;
+	characters.loadCharacters(input2);
+	characters.linkHouses(houses);
+
+	const auto& c1 = characters.getCharacters().find(1);
+	const auto& c2 = characters.getCharacters().find(2);
+
+	ASSERT_EQ("dynn_Orsini", c1->second->getHouse().second->getName());
+	EXPECT_FALSE(c2->second->getHouse().second);
+}
+
 TEST(CK3World_CharactersTests, linkingMissingHouseThrowsException)
 {
 	std::stringstream input;

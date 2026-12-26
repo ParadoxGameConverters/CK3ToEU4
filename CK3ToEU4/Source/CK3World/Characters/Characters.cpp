@@ -93,6 +93,8 @@ void CK3::Characters::linkHouses(const Houses& houses)
 	const auto& houseData = houses.getHouses();
 	for (const auto& character: characters)
 	{
+		if (character.second->isLowborn())
+			continue;
 		const auto& houseDataItr = houseData.find(character.second->getHouse().first);
 		if (houseDataItr != houseData.end())
 		{
