@@ -18,7 +18,7 @@
 #	unique_modifiers =  {
 #		#For unique mechanics such as "uses_karma = yes"
 #	}
-#	not_unique_modifiers =  {
+#	non_unique_modifiers =  {
 #		 #For not unique mechanics such as "declare_war_in_regency = yes"
 #	}
 #}
@@ -81,7 +81,7 @@ tenet_communal_identity = {
 }
 
 tenet_communion = {
-	not_unique_modifiers = {
+	non_unique_modifiers = {
 		misguided_heretic = yes
 	}
 }
@@ -345,7 +345,7 @@ tenet_adorcism = {
 }
 
 tenet_ancestor_worship = {
-	not_unique_modifiers = {
+	non_unique_modifiers = {
 		ancestors = yes
 	}
 }
@@ -376,7 +376,7 @@ tenet_human_sacrifice = {
 	country_as_secondary = {
 		land_morale = 0.1
 	}
-	not_unique_modifiers = {
+	non_unique_modifiers = {
 		declare_war_in_regency = yes
 	}
 }
@@ -459,7 +459,7 @@ tenet_gruesome_festivals = {
 	country_as_secondary = {
 		infantry_power = 0.05
 	}
-	not_unique_modifiers = {
+	non_unique_modifiers = {
 		declare_war_in_regency = yes
 	}
 }
@@ -903,8 +903,6 @@ doctrine_gender_male_dominated = {
 doctrine_gender_equal = {
 	country = {
 		female_advisor_chance = 0.5
-	}
-	not_unique_modifiers = {
 		may_recruit_female_generals = yes
 	}
 }
@@ -912,8 +910,6 @@ doctrine_gender_equal = {
 doctrine_gender_female_dominated = {
 	country = {
 		female_advisor_chance = 0.9
-	}
-	not_unique_modifiers = {
 		may_recruit_female_generals = yes
 	}
 }
@@ -1045,16 +1041,24 @@ doctrine_pilgrimage_mandatory_hajj = {
 doctrine_pilgrimage_local_rites = {
 }
 doctrine_temple_authority = {
-	tolerance_own = 2
+	country = {
+		tolerance_own = 2
+	}
 }
 temple_authority_toric_doctrine = {
-	tolerance_own = 2
+	country = {
+		tolerance_own = 2
+	}
 }
 temple_authority_kohanim_doctrine = {
-	tolerance_own = 2
+	country = {
+		tolerance_own = 2
+	}
 }
 temple_authority_samaritan_torah_doctrine = {
-	tolerance_own = 2
+	country = {
+		tolerance_own = 2
+	}
 }
 ##Clerical Gender
 doctrine_clerical_gender_male_only = {
@@ -1239,28 +1243,28 @@ special_doctrine_immaterial_harmony = {
 }
 
 special_doctrine_is_gnostic_faith = {
-	not_unique_modifiers = {
-		misguided_heretic = yes	
-		allowed_conversion = {
-			bogomilist
-			mandeaism
-			manichean
-			valentinianism
-			sethianism
-			priscillianism
-			cainitism
-		}
+	allowed_conversion = {
+		bogomilist
+		mandeaism
+		manichean
+		valentinianism
+		sethianism
+		priscillianism
+		cainitism
+	}
+	non_unique_modifiers = {
+		misguided_heretic = yes
 	}
 }
 
 ##Special Tolerance
 special_doctrine_ecumenical_christian  = {
-	not_unique_modifiers = {
+	non_unique_modifiers = {
 		misguided_heretic = yes
 	}
 }
 special_doctrine_ecumenical_miaphysite  = {
-	not_unique_modifiers = {
+	non_unique_modifiers = {
 		misguided_heretic = yes
 	}
 }
@@ -1303,10 +1307,6 @@ west_african_unreformed_faith_doctrine = {
 }
 ##Divine Destiny
 divine_destiny_doctrine = {
-	not_unique_modifiers = {
-		allow_normal_conversion = yes
-		force_conversion_gives_global_holy_war_released_modifier = yes
-	}
 }
 ##Adoptionist School
 special_doctrine_adoptionist_school_elipandic_doctrine = {
@@ -1326,7 +1326,7 @@ special_doctrine_adoptionist_school_radical_doctrine = {
 	unique_modifiers = {
 		fervor = yes
 	}
-	not_unique_modifiers = {
+	non_unique_modifiers = {
 		declare_war_in_regency = yes
 	}
 }
@@ -1667,7 +1667,9 @@ muhammad_succession_batriya_doctrine = {
 }
 
 temple_authority_rabbinic_doctrine = {
-	tolerance_own = 2
+	country = {
+		tolerance_own = 2
+	}
 }
 
 temple_authority_messiah_doctrine = {
@@ -1681,7 +1683,7 @@ doctrine_christology_doctrine_arianism = {
 	unique_modifiers =  {
 		fervor = yes
 	}
-	not_unique_modifiers = {
+	non_unique_modifiers = {
 		misguided_heretic = yes
 	}
 }
@@ -1690,23 +1692,23 @@ doctrine_christology_adoptionism = {
 	unique_modifiers =  {
 		fervor = yes
 	}
-	not_unique_modifiers = {
+	non_unique_modifiers = {
 		misguided_heretic = yes
 	}
 }
 
 doctrine_christology_docetism = {
-	not_unique_modifiers = {
-		misguided_heretic = yes	
-		allowed_conversion = {
-			bogomilist
-			mandeaism
-			manichean
-			valentinianism
-			sethianism
-			priscillianism
-			cainitism
-		}
+	allowed_conversion = {
+		bogomilist
+		mandeaism
+		manichean
+		valentinianism
+		sethianism
+		priscillianism
+		cainitism
+	}
+	non_unique_modifiers = {
+		misguided_heretic = yes
 	}
 }
 
@@ -1714,7 +1716,7 @@ doctrine_christology_diophysite = {
 }
 
 doctrine_christology_miaphysite = {
-	not_unique_modifiers = {
+	non_unique_modifiers = {
 		misguided_heretic = yes
 	}
 }
@@ -1726,7 +1728,7 @@ doctrine_christology_monothelite = {
 }
 
 doctrine_christology_nestorian = {
-	not_unique_modifiers = {
+	non_unique_modifiers = {
 		misguided_heretic = yes
 	}
 }
@@ -2119,7 +2121,7 @@ special_doctrine_is_barghawata_faith = {
 }
 
 special_doctrine_is_coptic_faith = {
-	not_unique_modifiers = {
+	non_unique_modifiers = {
 		misguided_heretic = yes
 	}
 }
@@ -2143,18 +2145,18 @@ special_doctrine_is_buddhist_faith = {
 }
 
 special_doctrine_is_manichaean_faith = {
-	not_unique_modifiers = {
+	allowed_conversion = {
+		bogomilist
+		mandeaism
+		manichean
+		valentinianism
+		sethianism
+		priscillianism
+		cainitism
+	}
+	non_unique_modifiers = {
 		misguided_heretic = yes
 		can_have_secondary_religion = yes
-		allowed_conversion = {
-			bogomilist
-			mandeaism
-			manichean
-			valentinianism
-			sethianism
-			priscillianism
-			cainitism
-		}
 	}
 }
 
@@ -2180,7 +2182,7 @@ tenet_ora_et_labora = {
 	}
 }
 tenet_hyperdulia = {
-	not_unique_modifiers = {
+	country = {
 		may_recruit_female_generals = yes
 	}
 }
