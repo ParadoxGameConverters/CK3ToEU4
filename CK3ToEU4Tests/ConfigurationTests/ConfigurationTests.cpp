@@ -146,3 +146,20 @@ TEST(CK3ToEU4_ConfigurationTests, AfricaCanBeSet)
 
 	EXPECT_EQ(Configuration::AFRICA::VANILLIZE, testConfiguration.getAfrica());
 }
+
+TEST(CK3ToEU4_ConfigurationTests, CelestialEmperorDefaultsToBeijing)
+{
+	std::stringstream input("");
+	const Configuration testConfiguration(input);
+
+	EXPECT_EQ(Configuration::CELESTIAL::BEIJING, testConfiguration.getCelestial());
+}
+
+TEST(CK3ToEU4_ConfigurationTests, CelestialEmperorCanBeSet)
+{
+	std::stringstream input;
+	input << "celestial_emperor = \"3\"";
+	const Configuration testConfiguration(input);
+
+	EXPECT_EQ(Configuration::CELESTIAL::CANTON, testConfiguration.getCelestial());
+}
