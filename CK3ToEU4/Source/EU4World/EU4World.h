@@ -3,6 +3,7 @@
 #include "../CK3World/Cultures/Culture.h"
 #include "../CK3World/World.h"
 #include "../Mappers/AfricanPassesMapper/AfricanPassesMapper.h"
+#include "../Mappers/AfricanRegionsMapper/AfricanRegionsMapper.h"
 #include "../Mappers/BuildingFocusMapper/BuildingFocusMapper.h"
 #include "../Mappers/CultureDefinitionsMapper/CultureDefinitionsMapper.h"
 #include "../Mappers/CultureMapper/CultureMapper.h"
@@ -48,6 +49,7 @@ class World
 	void verifyAllCountyMappings(const std::map<std::string, std::shared_ptr<CK3::Title>>& ck3Titles) const;
 	void importVanillaCountries(const std::filesystem::path& eu4Path, bool invasion);
 	void loadCountriesFromSource(std::istream& theStream, const std::filesystem::path& sourcePath, bool isVanillaSource);
+	void reserveAfricanTags(const Configuration& theConfiguration);
 	void importCK3Countries(const CK3::World& sourceWorld, Configuration::STARTDATE startDateOption, date startDate, bool dynasticNames);
 	void importCK3Country(const std::pair<std::string, std::shared_ptr<CK3::Title>>& title,
 		 const CK3::World& sourceWorld,
@@ -55,11 +57,13 @@ class World
 		 date startDate,
 		 bool dynasticNames);
 	void importVanillaProvinces(const std::filesystem::path& eu4Path, bool invasion);
+	void retainVanillaAfrica(const Configuration& theConfiguration);
 	void importCK3Provinces(Configuration::DISCOVEREDBY discoveredBy);
 	[[nodiscard]] std::optional<std::pair<std::string, std::shared_ptr<CK3::Title>>> determineProvinceSource(
 		 const std::map<std::string, std::shared_ptr<CK3::Title>>& ck3Titles) const;
 
 	// processing
+	void redistributeAfricanExclaves();
 	void alterProvinceDevelopment(bool absoluteSwitch);
 	[[nodiscard]] std::tuple<double, double, double> sumBaroniesForDevelopment(const std::map<long long, std::shared_ptr<CK3::Title>>& baronies) const;
 	[[nodiscard]] double calculateProvinceDevFactor(const std::shared_ptr<Province>& province) const;
@@ -129,6 +133,9 @@ class World
 	std::map<std::string, std::shared_ptr<Country>> countries;
 	std::set<std::string> specialCountryTags; // tags we loaded from own sources and must not output into 00_country_tags.txt
 	std::vector<NationalIdeas> dynamicNationalIdeas;
+	std::map<std::string, int> vanillaCapitals; // by tag, before CK3 countries move them
+	std::set<std::string> vanillaAfricanTags;	  // countries we're keeping as they are in vanilla
+	std::set<int> vanillaAfricanProvinces;		  // provinces CK3 will not affect
 
 	mappers::LocalizationMapper localizationMapper;
 	mappers::PrimaryTagMapper primaryTagMapper;
@@ -147,6 +154,7 @@ class World
 	mappers::IslamOverrideMapper islamOverrideMapper;
 	mappers::LocDegraderMapper locDegrader;
 	mappers::AfricanPassesMapper africanPassesMapper;
+	mappers::AfricanRegionsMapper africanRegionsMapper;
 	mappers::CultureDefinitionsMapper cultureDefinitionsMapper;
 	mappers::DynamicIdeasMapper dynamicIdeasMapper;
 	mappers::StartDateMapper startDateMapper;

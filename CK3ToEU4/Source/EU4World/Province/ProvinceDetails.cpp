@@ -1,8 +1,10 @@
 #include "ProvinceDetails.h"
 #include "CommonRegexes.h"
+#include "Date.h"
 #include "Log.h"
 #include "OSCompatibilityLayer.h"
 #include "ParserHelpers.h"
+#include "ProvinceHistoryEntry.h"
 
 EU4::ProvinceDetails::ProvinceDetails(const std::filesystem::path& filePath)
 {
@@ -37,6 +39,7 @@ void EU4::ProvinceDetails::registerKeys()
 	registerKeyword("owner", [this](const std::string& unused, std::istream& theStream) {
 		const commonItems::singleString ownerStr(theStream);
 		owner = ownerStr.getString();
+		startingOwner = owner;
 	});
 	registerKeyword("controller", [this](const std::string& unused, std::istream& theStream) {
 		const commonItems::singleString contStr(theStream);
@@ -185,6 +188,11 @@ void EU4::ProvinceDetails::registerKeys()
 		const commonItems::singleString effectStr(theStream);
 		datedInfo = effectStr.getString();
 	});
-	registerRegex(R"(\d+.\d+.\d+)", commonItems::ignoreItem);
+	// From all other history we only note who ends up owning the province at game start, eg. Castile on Canaries since 1402, or Adal in Dawaro since 1443.
+	registerRegex(R"(\d+.\d+.\d+)", [this](const std::string& theDate, std::istream& theStream) {
+		const ProvinceHistoryEntry entry(theStream);
+		if (!entry.getOwner().empty() && date(theDate) <= date(1444, 11, 11))
+			startingOwner = entry.getOwner();
+	});
 	registerRegex(commonItems::catchallRegex, commonItems::ignoreItem);
 }

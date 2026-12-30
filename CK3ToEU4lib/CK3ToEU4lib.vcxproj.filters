@@ -127,6 +127,9 @@
     <Filter Include="Mappers\AfricanPassesMapper">
       <UniqueIdentifier>{992a00ff-c777-4638-9dd4-7699e413b73c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Mappers\AfricanRegionsMapper">
+      <UniqueIdentifier>{4d0b1c52-6e1f-4b7a-9c35-0a7e52d9b1f4}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Mappers\CultureDefinitionsMapper">
       <UniqueIdentifier>{e02c3eec-9ece-44b7-9c39-7a6b4fb481b8}</UniqueIdentifier>
     </Filter>
@@ -294,6 +297,9 @@
     <ClCompile Include="..\CK3ToEU4\Source\EU4World\Province\ProvinceDetails.cpp">
       <Filter>EU4World\Province</Filter>
     </ClCompile>
+    <ClCompile Include="..\CK3ToEU4\Source\EU4World\Province\ProvinceHistoryEntry.cpp">
+      <Filter>EU4World\Province</Filter>
+    </ClCompile>
     <ClCompile Include="..\CK3ToEU4\Source\EU4World\Province\ProvinceModifier.cpp">
       <Filter>EU4World\Province</Filter>
     </ClCompile>
@@ -437,6 +443,9 @@
     </ClCompile>
     <ClCompile Include="..\CK3ToEU4\Source\Mappers\AfricanPassesMapper\AfricanPassesMapping.cpp">
       <Filter>Mappers\AfricanPassesMapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\CK3ToEU4\Source\Mappers\AfricanRegionsMapper\AfricanRegionsMapper.cpp">
+      <Filter>Mappers\AfricanRegionsMapper</Filter>
     </ClCompile>
     <ClCompile Include="..\CK3ToEU4\Source\Mappers\CultureDefinitionsMapper\CultureDefinitionsMapper.cpp">
       <Filter>Mappers\CultureDefinitionsMapper</Filter>
@@ -623,6 +632,9 @@
     <ClInclude Include="..\CK3ToEU4\Source\EU4World\Province\ProvinceDetails.h">
       <Filter>EU4World\Province</Filter>
     </ClInclude>
+    <ClInclude Include="..\CK3ToEU4\Source\EU4World\Province\ProvinceHistoryEntry.h">
+      <Filter>EU4World\Province</Filter>
+    </ClInclude>
     <ClInclude Include="..\CK3ToEU4\Source\EU4World\Province\ProvinceModifier.h">
       <Filter>EU4World\Province</Filter>
     </ClInclude>
@@ -769,6 +781,9 @@
     </ClInclude>
     <ClInclude Include="..\CK3ToEU4\Source\Mappers\AfricanPassesMapper\AfricanPassesMapping.h">
       <Filter>Mappers\AfricanPassesMapper</Filter>
+    </ClInclude>
+    <ClInclude Include="..\CK3ToEU4\Source\Mappers\AfricanRegionsMapper\AfricanRegionsMapper.h">
+      <Filter>Mappers\AfricanRegionsMapper</Filter>
     </ClInclude>
     <ClInclude Include="..\CK3ToEU4\Source\Mappers\CultureDefinitionsMapper\CultureDefinitionsMapper.h">
       <Filter>Mappers\CultureDefinitionsMapper</Filter>

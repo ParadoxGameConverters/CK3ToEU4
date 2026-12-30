@@ -124,6 +124,9 @@
     <Filter Include="MapperTests\AfricanPassesMapperTests">
       <UniqueIdentifier>{a2940191-13b6-4ef5-9973-8bb739bab84c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="MapperTests\AfricanRegionsMapperTests">
+      <UniqueIdentifier>{c1f6a7d3-52be-4f0e-8d11-7b9e3a640c28}</UniqueIdentifier>
+    </Filter>
     <Filter Include="MapperTests\CultureDefinitionsMapperTests">
       <UniqueIdentifier>{7a78a165-2f1d-4fa1-83b4-0b588674bf90}</UniqueIdentifier>
     </Filter>
@@ -141,6 +144,12 @@
     </Filter>
     <Filter Include="EU4WorldTests\CountryTests">
       <UniqueIdentifier>{6b1f3c2e-8d4a-4e57-9a2b-1c5d7e9f0a34}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="EU4WorldTests\ProvinceTests">
+      <UniqueIdentifier>{27b94e6c-8a03-4d5f-a1c7-f06e2d8b539e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="EU4WorldTests\DiplomacyTests">
+      <UniqueIdentifier>{e83d5a90-1f47-4c6b-b2ea-95d0c7f1364a}</UniqueIdentifier>
     </Filter>
     <Filter Include="EU4WorldTests\IdeaTests">
       <UniqueIdentifier>{9027090e-4c4c-4594-8a9d-415d5c51072f}</UniqueIdentifier>
@@ -372,6 +381,9 @@
     <ClCompile Include="MapperTests\AfricanPassesMapper\AfricanPassesMappingTests.cpp">
       <Filter>MapperTests\AfricanPassesMapperTests</Filter>
     </ClCompile>
+    <ClCompile Include="MapperTests\AfricanRegionsMapper\AfricanRegionsMapperTests.cpp">
+      <Filter>MapperTests\AfricanRegionsMapperTests</Filter>
+    </ClCompile>
     <ClCompile Include="MapperTests\CultureDefinitionsMapper\CultureDefinitionsMapperTests.cpp">
       <Filter>MapperTests\CultureDefinitionsMapperTests</Filter>
     </ClCompile>
@@ -395,6 +407,15 @@
     </ClCompile>
     <ClCompile Include="EU4WorldTests\CountryTests\MonarchNamesTests.cpp">
       <Filter>EU4WorldTests\CountryTests</Filter>
+    </ClCompile>
+    <ClCompile Include="EU4WorldTests\DiplomacyTests\DiplomacyTests.cpp">
+      <Filter>EU4WorldTests\DiplomacyTests</Filter>
+    </ClCompile>
+    <ClCompile Include="EU4WorldTests\ProvinceTests\ProvinceDetailsTests.cpp">
+      <Filter>EU4WorldTests\ProvinceTests</Filter>
+    </ClCompile>
+    <ClCompile Include="EU4WorldTests\ProvinceTests\ProvinceHistoryEntryTests.cpp">
+      <Filter>EU4WorldTests\ProvinceTests</Filter>
     </ClCompile>
     <ClCompile Include="EU4WorldTests\IdeaTests\NationalIdeasTests.cpp">
       <Filter>EU4WorldTests\IdeaTests</Filter>

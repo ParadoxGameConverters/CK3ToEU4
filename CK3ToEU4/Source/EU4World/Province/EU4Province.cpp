@@ -198,6 +198,14 @@ void EU4::Province::registerManualName(const mappers::LocDegraderMapper& locDegr
 	}
 }
 
+void EU4::Province::transferTo(const std::string& tag)
+{
+	details.owner = tag;
+	details.controller = tag;
+	details.cores.insert(tag);
+	details.isCity = true;
+}
+
 void EU4::Province::sterilize()
 {
 	details.owner.clear();

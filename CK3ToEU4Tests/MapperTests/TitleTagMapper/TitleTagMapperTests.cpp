@@ -143,3 +143,15 @@ TEST(Mappers_TitleTagMapperTests, ThePOPESubsequentTitlesGetDynamicTags)
 	ASSERT_EQ("Z03", *match5);
 	ASSERT_EQ("Z04", *match6);
 }
+
+TEST(Mappers_TitleTagMapperTests, reservedTagsAreNotGivenToTitles)
+{
+	std::stringstream input;
+	input << "link = { eu4 = MAL ck3 = k_mali capitals = { 1 2 } }\n";
+
+	mappers::TitleTagMapper theMapper(input);
+	theMapper.reserveTag("MAL");
+
+	EXPECT_EQ("Z00", *theMapper.getTagForTitle("k_mali"));
+	EXPECT_EQ("Z01", *theMapper.getTagForTitle("k_ghana", 1)); // capital match won't get it either.
+}

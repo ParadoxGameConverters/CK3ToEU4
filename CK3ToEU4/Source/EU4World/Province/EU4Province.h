@@ -41,6 +41,7 @@ class Province
 	[[nodiscard]] const auto& getHistoryProvincesFile() const { return historyProvincesFile; }
 	[[nodiscard]] const auto& getTagCountry() const { return tagCountry; }
 	[[nodiscard]] const auto& getOwner() const { return details.owner; }
+	[[nodiscard]] const auto& getStartingOwner() const { return details.startingOwner; }
 	[[nodiscard]] const auto& getReligion() const { return details.religion; }
 	[[nodiscard]] const auto& getCulture() const { return details.culture; }
 	[[nodiscard]] const auto& getSourceProvince() const { return srcProvince; }
@@ -67,6 +68,7 @@ class Province
 	void buildFort() { details.fort = true; }
 	void addDiscoveredBy(const std::string& bywhom) { details.discoveredBy.insert(bywhom); }
 	void sterilize();
+	void transferTo(const std::string& tag);
 
 	friend std::ostream& operator<<(std::ostream& output, const Province& province);
 
