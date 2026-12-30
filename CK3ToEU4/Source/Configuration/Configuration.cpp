@@ -95,6 +95,11 @@ void Configuration::registerKeys()
 		siberia = SIBERIA(std::stoi(siberiaString.getString()));
 		Log(LogLevel::Info) << "Siberia set to: " << siberiaString.getString();
 	});
+	registerKeyword("africa", [this](std::istream& theStream) {
+		const commonItems::singleString africaString(theStream);
+		africa = AFRICA(std::stoi(africaString.getString()));
+		Log(LogLevel::Info) << "Africa set to: " << africaString.getString();
+	});
 	registerKeyword("sunset", [this](const std::string& unused, std::istream& theStream) {
 		const commonItems::singleString sunsetString(theStream);
 		sunset = SUNSET(std::stoi(sunsetString.getString()));
@@ -130,7 +135,7 @@ void Configuration::registerKeys()
 		tribalConfederations = TRIBALCONFEDERATIONS(std::stoi(tribalConfederationsString.getString()));
 		Log(LogLevel::Info) << "Tribal Confederations set to: " << tribalConfederationsString.getString();
 	});
-	registerKeyword("celestial", [this](std::istream& theStream) {
+	registerKeyword("celestial_emperor", [this](std::istream& theStream) {
 		const commonItems::singleString celestialString(theStream);
 		celestial = CELESTIAL(std::stoi(celestialString.getString()));
 		Log(LogLevel::Info) << "Celestial set to: " << celestialString.getString();

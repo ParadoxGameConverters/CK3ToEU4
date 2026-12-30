@@ -129,3 +129,37 @@ TEST(CK3ToEU4_ConfigurationTests, OutputNameCanBeSet)
 
 	ASSERT_EQ(testConfiguration.getOutputName().string(), "override");
 }
+
+TEST(CK3ToEU4_ConfigurationTests, AfricaIsLeftAloneByDefault)
+{
+	std::stringstream input("");
+	const Configuration testConfiguration(input);
+
+	EXPECT_EQ(Configuration::AFRICA::LEAVE_AFRICA, testConfiguration.getAfrica());
+}
+
+TEST(CK3ToEU4_ConfigurationTests, AfricaCanBeSet)
+{
+	std::stringstream input;
+	input << "africa = \"3\"";
+	const Configuration testConfiguration(input);
+
+	EXPECT_EQ(Configuration::AFRICA::VANILLIZE, testConfiguration.getAfrica());
+}
+
+TEST(CK3ToEU4_ConfigurationTests, CelestialEmperorDefaultsToBeijing)
+{
+	std::stringstream input("");
+	const Configuration testConfiguration(input);
+
+	EXPECT_EQ(Configuration::CELESTIAL::BEIJING, testConfiguration.getCelestial());
+}
+
+TEST(CK3ToEU4_ConfigurationTests, CelestialEmperorCanBeSet)
+{
+	std::stringstream input;
+	input << "celestial_emperor = \"3\"";
+	const Configuration testConfiguration(input);
+
+	EXPECT_EQ(Configuration::CELESTIAL::CANTON, testConfiguration.getCelestial());
+}

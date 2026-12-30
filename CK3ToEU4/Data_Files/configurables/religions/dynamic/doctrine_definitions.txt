@@ -293,7 +293,7 @@ tenet_asceticism = {
 		advisor_cost = -0.2
 	}
 	country_as_secondary = {
-		advisor_cost -0.1
+		advisor_cost = -0.1
 	}
 }
 #For hindu religions only

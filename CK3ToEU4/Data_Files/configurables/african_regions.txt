@@ -1,0 +1,23 @@
+# Used by the Africa option. Names are EU4 areas, regions or superregions (map/area.txt, map/region.txt, map/superregion.txt).
+
+# Provinces in here that nobody owns in vanilla EU4 at start will be uncolonized after conversion as well.
+# This applies to both "Decolonize" and "Vanillize" options.
+
+decolonize = {
+	africa_superregion # Maghreb, Sahel, Niger, Guinea, Horn of Africa
+	southern_africa_superregion
+	egypt_region
+}
+
+# These ignore the CK3 save altogether and start as in vanilla EU4. Applies to "Vanillize" option only.
+# The border runs south of Morocco, Algeria, Libya and Egypt.
+# Vanilla countries with a capital in here keep their tags, rulers and subjects.
+
+vanillize = {
+	sahel_region # with southern Sahara
+	niger_region
+	guinea_region
+	horn_of_africa_region # with Ethiopia and Upper Nubia
+	southern_africa_superregion
+	lower_nubia_area # The only part of egypt_region that Egypt doesn't own in vanilla.
+}

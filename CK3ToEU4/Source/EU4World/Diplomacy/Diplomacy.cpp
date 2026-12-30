@@ -4,7 +4,9 @@
 #include "CK3ToEU4/Source/CK3World/Characters/Character.h"
 #include "CommonRegexes.h"
 #include "Log.h"
+#include "OSCompatibilityLayer.h"
 #include "ParserHelpers.h"
+#include <fstream>
 
 EU4::Diplomacy::Diplomacy()
 {
@@ -79,6 +81,37 @@ void EU4::Diplomacy::generateTributaries(const std::map<std::string, std::shared
 	}
 
 	Log(LogLevel::Info) << "<> Generated " << tributaryCounter << " tributaries.";
+}
+
+void EU4::Diplomacy::importVanillaAgreements(const std::filesystem::path& eu4Path, const std::set<std::string>& tags, const date& conversionDate)
+{
+	const auto agreementsBefore = agreements.size();
+	const auto diplomacyPath = eu4Path / "history/diplomacy";
+	for (const auto& fileName: commonItems::GetAllFilesInFolder(diplomacyPath))
+	{
+		std::ifstream diplomacyFile(diplomacyPath / fileName);
+		importVanillaAgreements(diplomacyFile, tags, conversionDate);
+	}
+	Log(LogLevel::Info) << "<> Imported " << agreements.size() - agreementsBefore << " vanilla agreements.";
+}
+
+void EU4::Diplomacy::importVanillaAgreements(std::istream& theStream, const std::set<std::string>& tags, const date& conversionDate)
+{
+	registerVanillaKeys(tags, conversionDate);
+	parseStream(theStream);
+	clearRegisteredKeywords();
+}
+
+void EU4::Diplomacy::registerVanillaKeys(const std::set<std::string>& tags, const date& conversionDate)
+{
+	// We need only those between given tags, and in force when vanilla starts. They then hold from our own start date.
+	registerRegex("vassal|union|alliance|guarantee|dependency", [this, tags, conversionDate](const std::string& type, std::istream& theStream) {
+		const Agreement agreement(theStream, type);
+		if (!tags.contains(agreement.getFirst()) || !tags.contains(agreement.getSecond()) || !agreement.isActiveAt(date(1444, 11, 11)))
+			return;
+		agreements.emplace_back(std::make_shared<Agreement>(agreement.getFirst(), agreement.getSecond(), type, agreement.getSubjectType(), conversionDate));
+	});
+	registerRegex(commonItems::catchallRegex, commonItems::ignoreItem);
 }
 
 void EU4::Diplomacy::updateTagsInAgreements(const std::string& oldTag, const std::string& newTag)

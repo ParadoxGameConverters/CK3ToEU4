@@ -103,9 +103,13 @@
     <ClCompile Include="EU4WorldTests\FlagFoundryTests\RecolorerTests.cpp" />
     <ClCompile Include="EU4WorldTests\CountryTests\CountryTests.cpp" />
     <ClCompile Include="EU4WorldTests\CountryTests\MonarchNamesTests.cpp" />
+    <ClCompile Include="EU4WorldTests\DiplomacyTests\DiplomacyTests.cpp" />
+    <ClCompile Include="EU4WorldTests\ProvinceTests\ProvinceDetailsTests.cpp" />
+    <ClCompile Include="EU4WorldTests\ProvinceTests\ProvinceHistoryEntryTests.cpp" />
     <ClCompile Include="EU4WorldTests\IdeaTests\NationalIdeasTests.cpp" />
     <ClCompile Include="MapperTests\AfricanPassesMapper\AfricanPassesMapperTests.cpp" />
     <ClCompile Include="MapperTests\AfricanPassesMapper\AfricanPassesMappingTests.cpp" />
+    <ClCompile Include="MapperTests\AfricanRegionsMapper\AfricanRegionsMapperTests.cpp" />
     <ClCompile Include="MapperTests\CultureDefinitionsMapper\CultureDefinitionsMapperTests.cpp" />
     <ClCompile Include="MapperTests\CultureDefinitionsMapper\CultureDefinitionTests.cpp" />
     <ClCompile Include="MapperTests\CultureDefinitionsMapper\CultureGroupDefinitionTests.cpp" />

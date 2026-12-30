@@ -71,6 +71,12 @@ class Configuration: commonItems::parser
 		CLEAR_SIBERIA = 2,
 		LEAVE_SIBERIA = 3
 	};
+	enum class AFRICA
+	{
+		LEAVE_AFRICA = 1,
+		DECOLONIZE = 2,
+		VANILLIZE = 3
+	};
 	enum class INSTITUTIONS
 	{
 		HISTORIC = 1,
@@ -111,6 +117,7 @@ class Configuration: commonItems::parser
 	[[nodiscard]] const auto& getDejure() const { return dejure; }
 	[[nodiscard]] const auto& getShatterHRELevel() const { return shatterHRELevel; }
 	[[nodiscard]] const auto& getSiberia() const { return siberia; }
+	[[nodiscard]] const auto& getAfrica() const { return africa; }
 	[[nodiscard]] const auto& getSunset() const { return sunset; }
 	[[nodiscard]] const auto& getDynamicInstitutions() const { return dynamicInstitutions; }
 	[[nodiscard]] const auto& getDevelopment() const { return development; }
@@ -144,6 +151,7 @@ class Configuration: commonItems::parser
 	SHATTER_HRE_LEVEL shatterHRELevel = SHATTER_HRE_LEVEL::DUTCHY;
 	SHATTER_LEVEL shatterLevel = SHATTER_LEVEL::DUTCHY;
 	SIBERIA siberia = SIBERIA::CLEAR_SIBERIA;
+	AFRICA africa = AFRICA::LEAVE_AFRICA;
 	SUNSET sunset = SUNSET::DISABLED;
 	INSTITUTIONS dynamicInstitutions = INSTITUTIONS::HISTORIC;
 	DEVELOPMENT development = DEVELOPMENT::IMPORT;

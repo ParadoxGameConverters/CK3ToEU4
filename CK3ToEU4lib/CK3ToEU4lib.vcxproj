@@ -65,10 +65,12 @@
     <ClCompile Include="..\CK3ToEU4\Source\EU4World\Output\outWorld.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\EU4World\Province\EU4Province.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\EU4World\Province\ProvinceDetails.cpp" />
+    <ClCompile Include="..\CK3ToEU4\Source\EU4World\Province\ProvinceHistoryEntry.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\EU4World\Province\ProvinceModifier.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\EU4World\Religion\GeneratedReligion.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\Mappers\AfricanPassesMapper\AfricanPassesMapper.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\Mappers\AfricanPassesMapper\AfricanPassesMapping.cpp" />
+    <ClCompile Include="..\CK3ToEU4\Source\Mappers\AfricanRegionsMapper\AfricanRegionsMapper.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\Mappers\CK3ReligionScraper\CK3ReligionScraper.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\Mappers\CK3ReligionScraper\CK3ReligionScraping.cpp" />
     <ClCompile Include="..\CK3ToEU4\Source\Mappers\CultureDefinitionsMapper\CultureDefinitionsMapper.cpp" />
@@ -176,11 +178,13 @@
     <ClInclude Include="..\CK3ToEU4\Source\EU4World\Output\outReligion.h" />
     <ClInclude Include="..\CK3ToEU4\Source\EU4World\Province\EU4Province.h" />
     <ClInclude Include="..\CK3ToEU4\Source\EU4World\Province\ProvinceDetails.h" />
+    <ClInclude Include="..\CK3ToEU4\Source\EU4World\Province\ProvinceHistoryEntry.h" />
     <ClInclude Include="..\CK3ToEU4\Source\EU4World\Province\ProvinceModifier.h" />
     <ClInclude Include="..\CK3ToEU4\Source\EU4World\Religion\GeneratedReligion.h" />
     <ClInclude Include="..\CK3ToEU4\Source\Helpers\rakaly.h" />
     <ClInclude Include="..\CK3ToEU4\Source\Mappers\AfricanPassesMapper\AfricanPassesMapper.h" />
     <ClInclude Include="..\CK3ToEU4\Source\Mappers\AfricanPassesMapper\AfricanPassesMapping.h" />
+    <ClInclude Include="..\CK3ToEU4\Source\Mappers\AfricanRegionsMapper\AfricanRegionsMapper.h" />
     <ClInclude Include="..\CK3ToEU4\Source\Mappers\CK3ReligionScraper\CK3ReligionScraper.h" />
     <ClInclude Include="..\CK3ToEU4\Source\Mappers\CK3ReligionScraper\CK3ReligionScraping.h" />
     <ClInclude Include="..\CK3ToEU4\Source\Mappers\CultureDefinitionsMapper\CultureDefinitionsMapper.h" />

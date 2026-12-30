@@ -40,6 +40,7 @@ class ProvinceDetails: commonItems::parser
 	int nativeFerocity = 0;
 	int nativeHostileness = 0;
 	std::string owner;
+	std::string startingOwner; // who holds the province in vanilla on 1444.11.11. CK3 imports don't touch this.
 	std::string controller;
 	std::string capital; // output with quotes!
 	std::string culture;

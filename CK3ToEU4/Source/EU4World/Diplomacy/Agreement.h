@@ -27,6 +27,9 @@ class Agreement: commonItems::parser
 	[[nodiscard]] const auto& getType() const { return type; }
 	[[nodiscard]] const auto& getSubjectType() const { return subjectType; }
 
+	[[nodiscard]] const auto& getStartDate() const { return startDate; }
+	[[nodiscard]] bool isActiveAt(const date& theDate) const { return startDate <= theDate && theDate < endDate; }
+
 	friend std::ostream& operator<<(std::ostream& output, const Agreement& agreement);
 
   private:

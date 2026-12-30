@@ -674,6 +674,13 @@ void EU4::World::outputDiplomacy(const Configuration& theConfiguration, const st
 	puppetStates.close();
 	unions.close();
 
+	if (theConfiguration.getAfrica() == Configuration::AFRICA::VANILLIZE)
+	{
+		// We already imported these agreements, and the game would load them again since it ignores replace_path for diplomacy.
+		std::ofstream diplo("output" / theConfiguration.getOutputName() / "history/diplomacy/African_alliances.txt");
+		diplo.close();
+	}
+
 	if (invasion)
 	{
 		// Blank american diplomacy

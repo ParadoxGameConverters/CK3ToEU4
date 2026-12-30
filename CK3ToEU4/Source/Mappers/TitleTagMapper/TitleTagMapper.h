@@ -12,6 +12,7 @@ class TitleTagMapper: commonItems::parser
 	TitleTagMapper();
 	explicit TitleTagMapper(std::istream& theStream); // testing
 	void registerTitle(const std::string& ck3title, const std::string& eu4tag);
+	void reserveTag(const std::string& eu4tag) { usedTags.insert(eu4tag); } // No title will get this tag.
 
 	std::optional<std::string> getTagForTitle(const std::string& ck3Title, int eu4Capital);
 	std::optional<std::string> getTagForTitle(const std::string& ck3Title);

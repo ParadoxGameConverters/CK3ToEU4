@@ -61,6 +61,7 @@ EU4::World::World(const CK3::World& sourceWorld, const Configuration& theConfigu
 
 	// And this is the cultureMapper. It's of vital importance.
 	cultureMapper.loadRegionMapper(regionMapper);
+	africanRegionsMapper.loadRegionMapper(regionMapper);
 	Log(LogLevel::Progress) << "53 %";
 
 	// Our provincemapper is useless for this game. We don't care about baronies, we want <Title> counties.
@@ -82,6 +83,9 @@ EU4::World::World(const CK3::World& sourceWorld, const Configuration& theConfigu
 	importVanillaCountries(theConfiguration.getEU4Path(), invasion);
 	Log(LogLevel::Progress) << "55 %";
 
+	// Except for African ones, if so configured.
+	reserveAfricanTags(theConfiguration);
+
 	// Which happens now. Translating incoming titles into EU4 tags, with new tags being added to our countries.
 	importCK3Countries(sourceWorld, theConfiguration.getStartDateOption(), startDateMapper.getStartDate(), dynasticNames);
 
@@ -96,8 +100,12 @@ EU4::World::World(const CK3::World& sourceWorld, const Configuration& theConfigu
 	regionMapper->linkProvinces(provinces);
 	Log(LogLevel::Progress) << "58 %";
 
+	// Parts of Africa may be exempt from the import.
+	retainVanillaAfrica(theConfiguration);
+
 	// Next we import ck provinces and translate them ontop a significant part of all imported provinces.
 	importCK3Provinces(theConfiguration.getDiscoveredBy());
+	redistributeAfricanExclaves();
 	Log(LogLevel::Progress) << "59 %";
 
 	// With Ck provinces linked to those eu4 provinces they affect, we can adjust eu4 province dev values.
@@ -170,6 +178,17 @@ EU4::World::World(const CK3::World& sourceWorld, const Configuration& theConfigu
 
 	Log(LogLevel::Info) << "-> Generating Tributaries";
 	diplomacy.generateTributaries(countries);
+
+	if (theConfiguration.getAfrica() == Configuration::AFRICA::VANILLIZE)
+	{
+		auto agreementDate = date(1444, 11, 11);
+		if (theConfiguration.getStartDateOption() == Configuration::STARTDATE::CK)
+			agreementDate = sourceWorld.getConversionDate();
+		else if (theConfiguration.getStartDateOption() == Configuration::STARTDATE::MANUAL)
+			agreementDate = startDateMapper.getStartDate();
+		Log(LogLevel::Info) << "-> Importing Vanilla African Diplomacy";
+		diplomacy.importVanillaAgreements(theConfiguration.getEU4Path(), vanillaAfricanTags, agreementDate);
+	}
 
 	Log(LogLevel::Info) << "-> Coalescing Hordes";
 	coalesceHordes();
@@ -527,6 +546,25 @@ void EU4::World::loadCountriesFromSource(std::istream& theStream, const std::fil
 	}
 }
 
+void EU4::World::reserveAfricanTags(const Configuration& theConfiguration)
+{
+	if (theConfiguration.getAfrica() != Configuration::AFRICA::VANILLIZE)
+		return;
+
+	// Vanilla African countries remain what they are, so CK3's Mali or Abyssinia can't have their tags. If those hold any land elsewhere they'll get new ones.
+	for (const auto& [tag, country]: countries)
+	{
+		if (specialCountryTags.contains(tag))
+			continue; // These are ours, not vanilla.
+		vanillaCapitals.emplace(tag, country->getCapitalID());
+		if (!africanRegionsMapper.isVanillized(country->getCapitalID()))
+			continue;
+		vanillaAfricanTags.insert(tag);
+		titleTagMapper.reserveTag(tag);
+	}
+	Log(LogLevel::Info) << "<> Reserved " << vanillaAfricanTags.size() << " vanilla African tags.";
+}
+
 void EU4::World::importCK3Countries(const CK3::World& sourceWorld, Configuration::STARTDATE startDateOption, date startDate, const bool dynasticNames)
 {
 	Log(LogLevel::Info) << "-> Importing CK3 Countries";
@@ -721,6 +759,49 @@ void EU4::World::importVanillaProvinces(const std::filesystem::path& eu4Path, bo
 	}
 }
 
+void EU4::World::retainVanillaAfrica(const Configuration& theConfiguration)
+{
+	Log(LogLevel::Info) << "-- Decolonizing Africa";
+	if (theConfiguration.getAfrica() == Configuration::AFRICA::LEAVE_AFRICA)
+	{
+		Log(LogLevel::Info) << ">< Leaving Africa alone due to Configuration.";
+		return;
+	}
+
+	// Skipping the import altogether leaves us with vanilla natives, culture, religion and development, with nothing to clean up later.
+	for (const auto& [provinceID, province]: provinces)
+	{
+		const auto vanillized = theConfiguration.getAfrica() == Configuration::AFRICA::VANILLIZE && africanRegionsMapper.isVanillized(provinceID);
+		const auto decolonized = province->getStartingOwner().empty() && africanRegionsMapper.isDecolonized(provinceID);
+		if (!vanillized && !decolonized)
+			continue;
+		vanillaAfricanProvinces.insert(provinceID);
+		// Some owners are set in province history, which we don't import.
+		if (!province->getStartingOwner().empty() && province->getOwner() != province->getStartingOwner())
+			province->transferTo(province->getStartingOwner());
+	}
+	Log(LogLevel::Info) << "<> " << vanillaAfricanProvinces.size() << " African provinces remain as in vanilla.";
+}
+
+void EU4::World::redistributeAfricanExclaves()
+{
+	// Mamluks hold Suakin in vanilla, but we have no Mamluks. Such provinces go to whoever converted into their owner's capital.
+	for (const auto& provinceID: vanillaAfricanProvinces)
+	{
+		const auto& province = provinces.at(provinceID);
+		if (province->getOwner().empty() || vanillaAfricanTags.contains(province->getOwner()))
+			continue;
+		const auto& capitalItr = vanillaCapitals.find(province->getOwner());
+		if (capitalItr == vanillaCapitals.end())
+			continue;
+		const auto& capitalProvince = provinces.find(capitalItr->second);
+		if (capitalProvince == provinces.end() || capitalProvince->second->getOwner().empty())
+			continue;
+		Log(LogLevel::Debug) << "African province " << provinceID << " goes from " << province->getOwner() << " to " << capitalProvince->second->getOwner();
+		province->transferTo(capitalProvince->second->getOwner());
+	}
+}
+
 void EU4::World::importCK3Provinces(Configuration::DISCOVEREDBY discoveredBy)
 {
 	Log(LogLevel::Info) << "-> Importing CK3 Provinces";
@@ -731,6 +812,8 @@ void EU4::World::importCK3Provinces(Configuration::DISCOVEREDBY discoveredBy)
 		const auto& ck3Titles = provinceMapper.getCK3Titles(province.first);
 		// Provinces we're not affecting will not be in this list.
 		if (ck3Titles.empty())
+			continue;
+		if (vanillaAfricanProvinces.contains(province.first))
 			continue;
 		// Next, we find what province to use as its initializing source.
 		const auto& sourceProvince = determineProvinceSource(ck3Titles);
